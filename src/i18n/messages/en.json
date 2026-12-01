@@ -38,8 +38,9 @@
     "role": "Backend Developer × LLM",
     "description": "I follow how a service flows and fix problems at the root.\nI build reliable APIs with Spring Boot and turn LLMs into real features.",
     "company": "",
-    "downloadResume": "Download Resume",
-    "viewGithub": "GitHub"
+    "viewGithub": "GitHub",
+    "sendEmail": "Email",
+    "emailCopied": "Email address copied · {email}"
   },
   "about": {
     "title": "About",

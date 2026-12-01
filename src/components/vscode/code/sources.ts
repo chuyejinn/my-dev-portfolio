@@ -28,7 +28,6 @@ export type Messages = typeof koMessages;
 export const LINKS = {
   github: 'https://github.com/chuyejinn',
   email: 'chuyejin0403@naver.com',
-  resume: '/resume/yejin-chu-resume.pdf',
 };
 
 const blank: CodeLine = [];
@@ -59,14 +58,6 @@ function readme(m: Messages): CodeLine[] {
       t('Email'),
       p(']('),
       str(`mailto:${LINKS.email}`, `mailto:${LINKS.email}`),
-      p(')'),
-    ],
-    [
-      p('- '),
-      p('['),
-      t(h.downloadResume),
-      p(']('),
-      str(LINKS.resume, LINKS.resume),
       p(')'),
     ],
     blank,

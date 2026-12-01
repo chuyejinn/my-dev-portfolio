@@ -39,8 +39,9 @@
     "role": "Backend Developer × LLM",
     "description": "서비스 흐름을 이해하고, 문제의 원인을 찾아 개선합니다.\nSpring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연결합니다.",
     "company": "",
-    "downloadResume": "이력서 다운로드",
-    "viewGithub": "GitHub"
+    "viewGithub": "GitHub",
+    "sendEmail": "Email",
+    "emailCopied": "메일 주소를 복사했어요 · {email}"
   },
   "about": {
     "title": "소개",

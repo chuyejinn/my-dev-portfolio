@@ -1,9 +1,12 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { motion, MotionConfig } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Download, Github, Mail } from 'lucide-react';
+import { Check, Github, Mail } from 'lucide-react';
+
+const EMAIL = 'chuyejin0403@naver.com';
 
 // 첫 진입 시 위에서부터 하나씩 떠오르는 등장 애니메이션
 // (헤더가 먼저 나온 뒤 BASE_DELAY부터 STAGGER 간격으로 순서대로)
@@ -25,21 +28,22 @@ function reveal(order: number) {
 
 export function Hero() {
   const t = useTranslations('hero');
+  const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<number | null>(null);
 
-  const socialLinks = [
-    {
-      icon: Github,
-      href: 'https://github.com/chuyejinn',
-      label: 'GitHub',
-      external: true,
-    },
-    {
-      icon: Mail,
-      href: 'mailto:chuyejin0403@naver.com',
-      label: 'Email',
-      external: false,
-    },
-  ];
+  // 메일 앱을 여는 것과 동시에 주소를 복사 (메일 앱이 설정되지 않은 PC 대비)
+  const copyEmail = () => {
+    navigator.clipboard
+      ?.writeText(EMAIL)
+      .then(() => {
+        setCopied(true);
+        if (copiedTimer.current) window.clearTimeout(copiedTimer.current);
+        copiedTimer.current = window.setTimeout(() => setCopied(false), 2500);
+      })
+      .catch(() => {
+        // 복사가 막힌 환경에서는 메일 앱 열기만 진행
+      });
+  };
 
   return (
     <MotionConfig reducedMotion='user'>
@@ -74,16 +78,9 @@ export function Hero() {
             {/* CTA Buttons */}
             <motion.div
               {...reveal(3)}
-              className='flex flex-col sm:flex-row items-center justify-center gap-4 mb-12'
+              className='relative flex flex-col sm:flex-row items-center justify-center gap-4 mb-12'
             >
               <Button size='lg' variant='glass' className='glass-glow' asChild>
-                <a href='/resume/yejin-chu-resume.pdf' download>
-                  <Download className='mr-2 h-4 w-4' />
-                  {t('downloadResume')}
-                </a>
-              </Button>
-
-              <Button size='lg' variant='glass' asChild>
                 <a
                   href='https://github.com/chuyejinn'
                   target='_blank'
@@ -93,35 +90,42 @@ export function Hero() {
                   {t('viewGithub')}
                 </a>
               </Button>
+
+              <Button size='lg' variant='glass' asChild>
+                <a href={`mailto:${EMAIL}`} onClick={copyEmail}>
+                  <Mail className='mr-2 h-4 w-4' />
+                  {t('sendEmail')}
+                </a>
+              </Button>
+
+              {/* 주소 복사 안내 */}
+              <div
+                aria-live='polite'
+                className='pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2'
+              >
+                <AnimatePresence>
+                  {copied && (
+                    <motion.p
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2 }}
+                      className='flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs text-foreground liquid-glass-elevated'
+                    >
+                      <Check aria-hidden className='h-3.5 w-3.5 text-point' />
+                      {t('emailCopied', { email: EMAIL })}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
             </motion.div>
-
-            {/* Social Links */}
-            <div className='flex items-center justify-center gap-4'>
-              {socialLinks.map((link, index) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                  {...reveal(4 + index * 0.5)}
-                  className='relative group p-3 rounded-full liquid-glass hover:liquid-glass-elevated hover:scale-110 transition-[scale,background-color,box-shadow]'
-                  aria-label={link.label}
-                >
-                  <link.icon className='h-5 w-5' />
-
-                  <span className='absolute -bottom-8 left-1/2 -translate-x-1/2 px-3 py-1.5 text-xs rounded-lg liquid-glass-elevated opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap'>
-                    {link.label}
-                  </span>
-                </motion.a>
-              ))}
-            </div>
           </div>
 
           {/* Scroll Indicator */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: BASE_DELAY + 6 * STAGGER }}
+            transition={{ duration: 0.8, delay: BASE_DELAY + 5 * STAGGER }}
             className='hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2'
           >
             <div className='flex flex-col items-center gap-2'>
