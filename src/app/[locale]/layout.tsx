@@ -76,8 +76,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute='class'
+            // 처음 방문은 운영체제 설정과 관계없이 다크 모드 (사용자가 바꾸면 그 선택을 기억)
             defaultTheme='dark'
-            enableSystem
+            enableSystem={false}
             disableTransitionOnChange
           >
             <TooltipProvider>

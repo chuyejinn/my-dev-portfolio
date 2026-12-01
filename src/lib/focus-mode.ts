@@ -19,16 +19,20 @@ function subscribe(callback: () => void) {
   };
 }
 
+/** 기본값은 켜짐. 사용자가 직접 끈 경우('0')에만 꺼진 상태로 기억 */
+const DEFAULT_ENABLED = true;
+
 function getSnapshot() {
   try {
-    return localStorage.getItem(STORAGE_KEY) === '1';
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === null ? DEFAULT_ENABLED : saved === '1';
   } catch {
-    return false;
+    return DEFAULT_ENABLED;
   }
 }
 
 function getServerSnapshot() {
-  return false;
+  return DEFAULT_ENABLED;
 }
 
 function updateActiveSection() {
