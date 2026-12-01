@@ -10,10 +10,12 @@ import {
   SiJavascript,
   SiJsonwebtokens,
   SiMysql,
+  SiNetlify,
   SiPython,
   SiSpring,
   SiSpringboot,
   SiSwagger,
+  SiThymeleaf,
 } from 'react-icons/si';
 import { cn } from '@/lib/utils';
 
@@ -44,6 +46,8 @@ const TECH_ICONS: Record<string, TechIconDef> = {
   'openai api': { icon: RiOpenaiFill },
   openai: { icon: RiOpenaiFill },
   gradio: { icon: SiGradio, color: '#F97316' },
+  thymeleaf: { icon: SiThymeleaf, color: '#005F0F' },
+  netlify: { icon: SiNetlify, color: '#00C7B7' },
 };
 
 function normalize(name: string) {

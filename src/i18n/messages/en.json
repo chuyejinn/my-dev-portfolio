@@ -283,32 +283,36 @@
         "description": "A personality-based recommendation web app I planned and built for visitors to a booth at the school festival",
         "role": "Planning · Development · Operation",
         "period": "2025.05",
-        "tech": ["HTML", "CSS", "JavaScript"],
+        "tech": ["Spring Boot", "Thymeleaf", "JavaScript", "Netlify"],
         "features": [
-          "Recommends a result based on 10 multiple-choice questions",
+          "Recommends one of 16 types from 8 festival-themed questions with 4 choices each",
           "Shared via QR code, with 300+ participants during the festival"
         ],
         "detail": {
-          "overview": "A personality-based recommendation web app made so visitors to our school festival booth could join in easily.\n\nI handled everything myself, from planning and design to development, QR distribution, and on-site operation, and more than 300 people took part during the festival.",
+          "overview": "A personality-based recommendation web app that visitors to our school festival booth could open with a QR code and join right away.\n\nI handled everything myself, from planning and design to development, QR distribution, and on-site operation, and more than 300 people took part during the festival.\n\nLater I cleaned up the code: I separated the scoring logic from the page code and added regression tests and a static Netlify deployment.",
           "tasks": [
-            "Built a personality test with 10 questions and 4 answer choices each",
-            "Implemented result screens with recommendations for each type",
+            "Built a personality test with 8 festival-themed questions and 4 choices each",
+            "Calculated one of 16 types from answer scores and built the result and compatibility screens",
             "Shared via QR code so visitors could open it on the spot",
-            "Handled everything myself, from planning and design to development and on-site operation"
+            "Separated the MBTI data and scoring logic from the page code",
+            "Wrote regression tests for scoring, tie-breaking, and all 16 results (JUnit, Node)",
+            "Set up a static Netlify deployment that serves the same pages without a Java server"
           ],
           "achievements": [
             "300+ participants via QR code during the festival",
             "Owned the full process from planning to development, deployment, and operation"
           ]
         },
-        "images": []
+        "images": [],
+        "github": "https://github.com/chuyejinn/festival-mbti-web"
       }
     },
     "modal": {
       "overview": "Overview",
       "tasks": "Key Work",
       "techStack": "Tech Stack",
-      "achievements": "Results"
+      "achievements": "Results",
+      "viewGithub": "View project on GitHub"
     }
   },
   "skills": {

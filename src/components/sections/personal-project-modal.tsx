@@ -19,7 +19,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { TechIcon } from '@/components/common/tech-icon';
 import { Separator } from '@/components/ui/separator';
-import { Calendar, Briefcase } from 'lucide-react';
+import { Calendar, Briefcase, Github, ExternalLink } from 'lucide-react';
 
 interface PersonalProjectModalProps {
   projectKey: string | null;
@@ -66,6 +66,9 @@ export function PersonalProjectModal({
   ) as string[];
 
   const images = t.raw(`items.${projectKey}.images`) as string[];
+  const github = t.has(`items.${projectKey}.github`)
+    ? t(`items.${projectKey}.github`)
+    : null;
 
   const hasImages = images && images.length > 0;
 
@@ -195,6 +198,24 @@ export function PersonalProjectModal({
             ))}
           </ul>
         </div>
+
+        {/* GitHub */}
+        {github && (
+          <>
+            <Separator className='my-5' />
+
+            <a
+              href={github}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted transition-colors'
+            >
+              <Github className='h-4 w-4' />
+              {t('modal.viewGithub')}
+              <ExternalLink className='h-3.5 w-3.5' />
+            </a>
+          </>
+        )}
       </DialogContent>
     </Dialog>
   );
