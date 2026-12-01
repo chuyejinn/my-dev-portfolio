@@ -40,7 +40,29 @@
     "company": "",
     "viewGithub": "GitHub",
     "sendEmail": "Email",
-    "emailCopied": "Email address copied · {email}"
+    "emailCopied": "Email address copied · {email}",
+    "stats": [
+      {
+        "value": "3",
+        "label": "Projects",
+        "detail": "HOSPIN · OLIVE YOU · Festival MBTI"
+      },
+      {
+        "value": "300+",
+        "label": "Real users",
+        "detail": "Festival web app participants"
+      },
+      {
+        "value": "30%",
+        "label": "Faster authentication",
+        "detail": "0.7s → 0.5s"
+      },
+      {
+        "value": "4 yrs",
+        "label": "Student council",
+        "detail": "From deputy manager to president"
+      }
+    ]
   },
   "about": {
     "title": "About",

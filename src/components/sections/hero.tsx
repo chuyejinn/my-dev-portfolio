@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { StatCard } from '@/components/common/stat-card';
 import { Check, Github, Mail } from 'lucide-react';
 
 const EMAIL = 'chuyejin0403@naver.com';
@@ -29,6 +30,11 @@ function reveal(order: number) {
 export function Hero() {
   const t = useTranslations('hero');
   const [copied, setCopied] = useState(false);
+  const stats = t.raw('stats') as {
+    value: string;
+    label: string;
+    detail: string;
+  }[];
   const copiedTimer = useRef<number | null>(null);
 
   // 메일 앱을 여는 것과 동시에 주소를 복사 (메일 앱이 설정되지 않은 PC 대비)
@@ -47,78 +53,101 @@ export function Hero() {
 
   return (
     <MotionConfig reducedMotion='user'>
-      <section className='relative min-h-screen flex items-center justify-center overflow-hidden pt-16'>
+      <section className='relative min-h-screen flex items-start lg:items-center justify-center overflow-hidden pt-28 pb-24 lg:py-16'>
         <div className='container mx-auto px-4'>
-          <div className='max-w-4xl mx-auto text-center'>
-            {/* Name */}
-            <motion.h1
-              {...reveal(0)}
-              className='text-5xl md:text-7xl lg:text-8xl font-bold mb-4 tracking-tight'
-            >
-              {t('name')}
-            </motion.h1>
-
-            {/* Role */}
-            <motion.h2
-              {...reveal(1)}
-              className='text-3xl md:text-4xl lg:text-5xl font-bold gradient-text mb-6'
-            >
-              {t('role')}
-            </motion.h2>
-
-            {/* Description */}
-            <motion.p
-              {...reveal(2)}
-              // whitespace-pre-line: 문구의 줄바꿈 유지 / break-keep: 단어 단위 줄바꿈
-              className='text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 text-balance break-keep whitespace-pre-line'
-            >
-              {t('description')}
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              {...reveal(3)}
-              className='relative flex flex-col sm:flex-row items-center justify-center gap-4 mb-12'
-            >
-              <Button size='lg' variant='glass' className='glass-glow' asChild>
-                <a
-                  href='https://github.com/chuyejinn'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <Github className='mr-2 h-4 w-4' />
-                  {t('viewGithub')}
-                </a>
-              </Button>
-
-              <Button size='lg' variant='glass' asChild>
-                <a href={`mailto:${EMAIL}`} onClick={copyEmail}>
-                  <Mail className='mr-2 h-4 w-4' />
-                  {t('sendEmail')}
-                </a>
-              </Button>
-
-              {/* 주소 복사 안내 */}
-              <div
-                aria-live='polite'
-                className='pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2'
+          {/* 왼쪽: 소개 / 오른쪽: 수치 카드 (좁은 화면에서는 위아래로 쌓고 가운데 정렬) */}
+          <div className='mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
+            <div className='text-center lg:text-left'>
+              {/* Name */}
+              <motion.h1
+                {...reveal(0)}
+                className='text-5xl md:text-7xl lg:text-8xl font-bold mb-4 tracking-tight'
               >
-                <AnimatePresence>
-                  {copied && (
-                    <motion.p
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2 }}
-                      className='flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs text-foreground liquid-glass-elevated'
-                    >
-                      <Check aria-hidden className='h-3.5 w-3.5 text-point' />
-                      {t('emailCopied', { email: EMAIL })}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
+                {t('name')}
+              </motion.h1>
+
+              {/* Role */}
+              <motion.h2
+                {...reveal(1)}
+                className='text-3xl md:text-4xl lg:text-[2.6rem] lg:whitespace-nowrap font-bold gradient-text mb-6'
+              >
+                {t('role')}
+              </motion.h2>
+
+              {/* Description */}
+              <motion.p
+                {...reveal(2)}
+                // whitespace-pre-line: 문구의 줄바꿈 유지 / break-keep: 단어 단위 줄바꿈
+                className='text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-8 text-balance break-keep whitespace-pre-line'
+              >
+                {t('description')}
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div
+                {...reveal(3)}
+                className='relative flex flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4'
+              >
+                <Button
+                  size='lg'
+                  variant='glass'
+                  className='glass-glow'
+                  asChild
+                >
+                  <a
+                    href='https://github.com/chuyejinn'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    <Github className='mr-2 h-4 w-4' />
+                    {t('viewGithub')}
+                  </a>
+                </Button>
+
+                <Button size='lg' variant='glass' asChild>
+                  <a href={`mailto:${EMAIL}`} onClick={copyEmail}>
+                    <Mail className='mr-2 h-4 w-4' />
+                    {t('sendEmail')}
+                  </a>
+                </Button>
+
+                {/* 주소 복사 안내 */}
+                <div
+                  aria-live='polite'
+                  className='pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 lg:left-0 lg:translate-x-0'
+                >
+                  <AnimatePresence>
+                    {copied && (
+                      <motion.p
+                        initial={{ opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2 }}
+                        className='flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs text-foreground liquid-glass-elevated'
+                      >
+                        <Check aria-hidden className='h-3.5 w-3.5 text-point' />
+                        {t('emailCopied', { email: EMAIL })}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* 수치 카드 */}
+            <div className='grid grid-cols-2 gap-4'>
+              {stats.map((stat, i) => (
+                <motion.div key={stat.label} {...reveal(1 + i * 0.6)}>
+                  <StatCard
+                    value={stat.value}
+                    label={stat.label}
+                    detail={stat.detail}
+                    delay={BASE_DELAY + (1 + i * 0.6) * STAGGER + 0.3}
+                    className='h-full'
+                  />
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           {/* Scroll Indicator */}

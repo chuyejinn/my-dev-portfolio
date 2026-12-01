@@ -68,7 +68,7 @@ export function Header() {
             {/* Logo */}
             <Link
               href='/'
-              className='text-xl font-bold gradient-text px-3 py-1 rounded-xl hover:liquid-glass-subtle transition-all'
+              className='text-xl font-bold gradient-text px-3 py-1 rounded-xl hover:liquid-glass-subtle transition-all whitespace-nowrap'
             >
               Yejin Chu
             </Link>

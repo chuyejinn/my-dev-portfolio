@@ -41,7 +41,29 @@
     "company": "",
     "viewGithub": "GitHub",
     "sendEmail": "Email",
-    "emailCopied": "메일 주소를 복사했어요 · {email}"
+    "emailCopied": "메일 주소를 복사했어요 · {email}",
+    "stats": [
+      {
+        "value": "3",
+        "label": "프로젝트",
+        "detail": "HOSPIN · OLIVE YOU · 축제 MBTI"
+      },
+      {
+        "value": "300+",
+        "label": "실사용자",
+        "detail": "축제 웹 서비스 참여"
+      },
+      {
+        "value": "30%",
+        "label": "인증 처리 시간 개선",
+        "detail": "0.7초 → 0.5초"
+      },
+      {
+        "value": "4년",
+        "label": "학생회 운영",
+        "detail": "차장부터 회장까지"
+      }
+    ]
   },
   "about": {
     "title": "소개",
