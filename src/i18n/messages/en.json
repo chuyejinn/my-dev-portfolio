@@ -2,7 +2,7 @@
   "meta": {
     "title": "Yejin Chu | Backend Developer",
     "titleTemplate": "%s | Yejin Chu",
-    "description": "Portfolio of Yejin Chu, a backend developer who understands how a service works end to end and improves it by tracing problems to their root cause.",
+    "description": "Portfolio of Yejin Chu, a backend developer who builds reliable APIs with Spring Boot and turns LLMs into real service features.",
     "shortDescription": "Portfolio of backend developer Yejin Chu",
     "siteName": "Yejin Chu Portfolio",
     "author": "Yejin Chu",
@@ -15,6 +15,10 @@
       "MySQL",
       "AWS",
       "Portfolio",
+      "LLM",
+      "OpenAI API",
+      "Tool Calling",
+      "AI Backend",
       "Yejin Chu"
     ]
   },
@@ -31,8 +35,8 @@
   },
   "hero": {
     "name": "Yejin Chu",
-    "role": "Backend Developer",
-    "description": "I'm Yejin Chu, a backend developer who looks at the whole flow of a service, finds the root cause of problems, and makes things better.",
+    "role": "Backend Developer × LLM",
+    "description": "I follow how a service flows and fix problems at the root.\nI build reliable APIs with Spring Boot and turn LLMs into real features.",
     "company": "",
     "downloadResume": "Download Resume",
     "viewGithub": "GitHub"
@@ -50,6 +54,15 @@
           "REST APIs and data processing with Spring Boot"
         ]
       },
+      "ai": {
+        "title": "LLM-Powered Feature Integration",
+        "company": "OLIVE YOU",
+        "description": "Connected an LLM to external APIs to turn free-form input into real data",
+        "metrics": [
+          "Linked free-text location input to weather and air quality API calls with OpenAI Tool Calling",
+          "Locked model output to a fixed call format with a strict function schema and forced tool choice"
+        ]
+      },
       "problemSolving": {
         "title": "Analyzing & Improving Service Flows",
         "company": "Problem Solving",
@@ -65,8 +78,7 @@
         "description": "Turned ideas into service structures and features, and built them myself",
         "metrics": [
           "Designed and developed JobFlow, a job application management service",
-          "Planned and built a web service for the student festival, shared via QR, with 300+ participants",
-          "Built an LLM Tool Calling weather module in the AI Core Engineer AX course"
+          "Planned and built a web service for the student festival, shared via QR, with 300+ participants"
         ]
       }
     },

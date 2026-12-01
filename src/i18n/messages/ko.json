@@ -2,7 +2,7 @@
   "meta": {
     "title": "추예진 | Backend Developer",
     "titleTemplate": "%s | 추예진",
-    "description": "서비스의 전체 흐름을 이해하고, 문제의 원인을 찾아 개선하는 백엔드 개발자 추예진의 포트폴리오입니다.",
+    "description": "Spring Boot로 안정적인 API를 만들고, LLM을 실제 서비스 기능으로 연결하는 백엔드 개발자 추예진의 포트폴리오입니다.",
     "shortDescription": "백엔드 개발자 추예진의 포트폴리오",
     "siteName": "추예진 Portfolio",
     "author": "추예진",
@@ -16,6 +16,10 @@
       "MySQL",
       "AWS",
       "포트폴리오",
+      "LLM",
+      "OpenAI API",
+      "Tool Calling",
+      "AI 백엔드",
       "추예진"
     ]
   },
@@ -32,8 +36,8 @@
   },
   "hero": {
     "name": "추예진",
-    "role": "Backend Developer",
-    "description": "서비스의 전체 흐름을 이해하고, 문제의 원인을 찾아 개선하는 백엔드 개발자 추예진입니다.",
+    "role": "Backend Developer × LLM",
+    "description": "서비스 흐름을 이해하고, 문제의 원인을 찾아 개선합니다.\nSpring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연결합니다.",
     "company": "",
     "downloadResume": "이력서 다운로드",
     "viewGithub": "GitHub"
@@ -51,6 +55,15 @@
           "Spring Boot 기반 REST API 및 데이터 처리"
         ]
       },
+      "ai": {
+        "title": "LLM 기반 기능 연동",
+        "company": "OLIVE YOU",
+        "description": "LLM과 외부 API를 연결해 자연어 입력을 실제 데이터로 바꾼 경험",
+        "metrics": [
+          "OpenAI Tool Calling으로 자연어 지역 입력을 날씨·대기질 API 호출로 연결",
+          "함수 스키마와 호출 강제 설정으로 모델 응답을 정해진 형식으로 고정"
+        ]
+      },
       "problemSolving": {
         "title": "서비스 흐름 분석 및 개선",
         "company": "Problem Solving",
@@ -66,8 +79,7 @@
         "description": "아이디어를 서비스 구조와 기능으로 구체화하며 직접 구현한 경험",
         "metrics": [
           "구직 지원 관리 서비스 JobFlow 설계 및 개발",
-          "학생회 축제 웹 서비스 기획·개발 및 QR 배포, 300명 이상 참여",
-          "AI코어 엔지니어 AX과정에서 LLM Tool Calling 기반 날씨 조회 모듈 개발"
+          "학생회 축제 웹 서비스 기획·개발 및 QR 배포, 300명 이상 참여"
         ]
       }
     },

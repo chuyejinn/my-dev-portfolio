@@ -65,7 +65,8 @@ export function Hero() {
             {/* Description */}
             <motion.p
               {...reveal(2)}
-              className='text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 text-balance'
+              // whitespace-pre-line: 문구의 줄바꿈 유지 / break-keep: 단어 단위 줄바꿈
+              className='text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 text-balance break-keep whitespace-pre-line'
             >
               {t('description')}
             </motion.p>

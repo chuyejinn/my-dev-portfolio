@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
   Server,
+  Sparkles,
   Search,
   Cloud,
   GitBranch,
@@ -29,6 +30,10 @@ export function About() {
     {
       key: 'backend',
       icon: Server,
+    },
+    {
+      key: 'ai',
+      icon: Sparkles,
     },
     {
       key: 'problemSolving',
@@ -56,7 +61,7 @@ export function About() {
         </motion.div>
 
         {/* Highlight Cards */}
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
           {highlights.map((highlight, index) => {
             const Icon = highlight.icon;
 
@@ -87,7 +92,7 @@ export function About() {
                     </CardHeader>
 
                     <CardContent>
-                      <p className='text-muted-foreground mb-4'>
+                      <p className='text-muted-foreground mb-4 break-keep'>
                         {t(`highlights.${highlight.key}.description`)}
                       </p>
 
