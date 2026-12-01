@@ -78,7 +78,7 @@
         "company": "Project",
         "description": "Turned ideas into service structures and features, and built them myself",
         "metrics": [
-          "Designed and developed JobFlow, a job application management service",
+          "Agreed on a shared JSON format first to integrate modules in a 4-person team project",
           "Planned and built a web service for the student festival, shared via QR, with 300+ participants"
         ]
       }
@@ -249,28 +249,6 @@
           "/images/projects/olive_you/app-screens-1.png",
           "/images/projects/olive_you/app-screens-2.png"
         ]
-      },
-      "jobflow": {
-        "title": "JobFlow",
-        "description": "A job application management service, in development, that keeps company, job posting, application, and interview information in one place",
-        "role": "Personal project · Backend",
-        "period": "2026 - Present",
-        "teamSize": "Personal project · In development",
-        "tech": ["Java 17", "Spring Boot", "JPA", "MySQL", "Gradle"],
-        "achievements": [
-          "Designed an ERD covering relationships between users, companies, job postings, applications, and interviews",
-          "Designed a backend structure for managing each user's job search data"
-        ],
-        "detail": {
-          "overview": "A personal project I started to keep scattered job postings and application status in one place while job hunting.\n\nI designed a structure that ties companies, postings, applications, and interviews to each user, and I'm building the features step by step.",
-          "tasks": [
-            "Designed an ERD linking users, companies, job postings, applications, and interviews",
-            "Defined relationships between entities and data constraints",
-            "Designed the domain structure with Spring Boot and JPA",
-            "Building CRUD features for managing each user's job search data"
-          ]
-        },
-        "images": ["/images/projects/jobflow/jobflow-erd.png"]
       }
     },
     "imageAlt": "{title} project screenshot {index}"
