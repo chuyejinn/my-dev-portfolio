@@ -59,10 +59,6 @@ export function Experience() {
                         <CardTitle className='text-xl'>
                           {t('studentCouncil.name')}
                         </CardTitle>
-
-                        <p className='text-sm text-muted-foreground mt-1'>
-                          {t('studentCouncil.organization')}
-                        </p>
                       </div>
                     </div>
 

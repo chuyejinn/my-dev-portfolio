@@ -137,7 +137,6 @@
     "subtitle": "4년간 학생회 활동을 이어가며 운영과 조율의 경험을 쌓았습니다.",
     "studentCouncil": {
       "name": "공과대학 학생회",
-      "organization": "강남대학교",
       "period": "4년간 활동",
       "positions": [
         {
@@ -349,7 +348,6 @@
   },
   "education": {
     "title": "학력",
-    "university": "강남대학교",
     "major": "ICT융합공학부",
     "period": "2022.03 - 2026.02",
     "status": "졸업",

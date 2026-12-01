@@ -63,13 +63,7 @@ export function Education() {
                 <Card className='liquid-glass overflow-hidden'>
                   <CardHeader>
                     <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-5'>
-                      <div>
-                        <CardTitle className='text-xl mb-2'>
-                          {tEdu('university')}
-                        </CardTitle>
-
-                        <p className='text-muted-foreground'>{tEdu('major')}</p>
-                      </div>
+                      <CardTitle className='text-xl'>{tEdu('major')}</CardTitle>
 
                       <div className='flex flex-wrap items-center gap-3'>
                         <div className='flex items-center gap-2 text-sm text-muted-foreground'>
@@ -108,8 +102,9 @@ export function Education() {
                               : tEdu('viewCourses')}
 
                             <ChevronDown
-                              className={`h-4 w-4 transition-transform duration-200 ${isCoursesOpen ? 'rotate-180' : ''
-                                }`}
+                              className={`h-4 w-4 transition-transform duration-200 ${
+                                isCoursesOpen ? 'rotate-180' : ''
+                              }`}
                             />
                           </Button>
                         </CollapsibleTrigger>

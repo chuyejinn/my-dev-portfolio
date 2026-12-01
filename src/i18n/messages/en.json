@@ -136,7 +136,6 @@
     "subtitle": "Four years in the student council taught me how to run events and coordinate between people.",
     "studentCouncil": {
       "name": "College of Engineering Student Council",
-      "organization": "Kangnam University",
       "period": "4 years",
       "positions": [
         {
@@ -348,7 +347,6 @@
   },
   "education": {
     "title": "Education",
-    "university": "Kangnam University",
     "major": "Division of ICT Convergence Engineering",
     "period": "2022.03 - 2026.02",
     "status": "Graduated",
