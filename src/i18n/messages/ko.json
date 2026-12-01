@@ -27,7 +27,8 @@
     "skills": "기술",
     "education": "학력",
     "contact": "연락처",
-    "switchLanguage": "Switch to English"
+    "switchLanguage": "Switch to English",
+    "ideView": "VS Code 화면으로 보기"
   },
   "hero": {
     "name": "추예진",
@@ -65,7 +66,8 @@
         "description": "아이디어를 서비스 구조와 기능으로 구체화하며 직접 구현한 경험",
         "metrics": [
           "구직 지원 관리 서비스 JobFlow 설계 및 개발",
-          "학생회 축제 웹 서비스 기획·개발 및 QR 배포, 300명 이상 참여"
+          "학생회 축제 웹 서비스 기획·개발 및 QR 배포, 300명 이상 참여",
+          "AI코어 엔지니어 AX과정에서 LLM Tool Calling 기반 날씨 조회 모듈 개발"
         ]
       }
     },
@@ -199,6 +201,43 @@
           "/images/projects/hospin/recommend-api.png"
         ]
       },
+      "olive_you": {
+        "title": "OLIVE YOU",
+        "description": "7일 피부 기록과 오늘의 얼굴 사진·날씨를 분석해 맞춤 스킨케어 루틴과 성분을 추천하는 AI 뷰티 헬스케어 서비스",
+        "role": "피부·날씨·루틴 모듈 · 모바일 UI 디자인",
+        "period": "2026.11 · 3일",
+        "teamSize": "팀 프로젝트 · 4인 · AI코어 엔지니어 AX과정",
+        "tech": [
+          "Python",
+          "OpenAI API",
+          "Gradio",
+          "Open-Meteo API",
+          "REST API"
+        ],
+        "achievements": [
+          "OpenAI Tool Calling으로 자연어 지역 입력을 날씨·대기질 API 호출로 연결",
+          "날씨 10개 조건 루틴 판단 10/10 일치, 개인 패턴 연계 검사 통과"
+        ],
+        "detail": {
+          "overview": "AI코어 엔지니어 AX과정 수업에서 4인 팀으로 3일 동안 진행한 프로젝트입니다. 사용자의 7일 피부 기록과 오늘 찍은 얼굴 사진, 지역 날씨를 분석해 아침·낮·저녁 스킨케어 루틴과 추천·주의 성분을 리포트로 보여줍니다. 저는 피부 사진 분석과 날씨 조회 API 연동, 루틴 결정 규칙, 모바일 반응형 UI 디자인을 맡았습니다. 네 영역을 나눠 개발하면서 공통 함수와 JSON 형식을 먼저 정한 것이 모듈 통합의 기준이 되었습니다.",
+          "tasks": [
+            "OpenAI Tool Calling(gpt-4.1-mini)으로 자유롭게 입력한 지역명을 위경도로 변환해 날씨 조회 함수 호출",
+            "엄격한 함수 스키마와 호출 강제 설정으로 모델 응답을 항상 정해진 형식의 함수 호출로 고정",
+            "Open-Meteo 날씨·대기질 API 연동 (기온·습도·자외선·미세먼지)",
+            "피부 분석 API(skinID) 연동 및 7개 피부 지표를 증상으로 변환하는 규칙 구현",
+            "피부 증상·날씨 기준값·7일 개인 패턴을 조합한 루틴 결정 로직과 추천 이유 생성",
+            "날씨 10개 조건 루틴 판단 테스트 10/10 일치, 7일 개인 패턴 연계 검사 통과",
+            "Gradio 기반 모바일 반응형 화면 디자인과 최종 UI 반영 (홈·리포트·7일 기록·내 화장대)",
+            "팀 공통 JSON 형식과 목업 데이터로 모듈을 독립 개발하고 통합 테스트로 연결"
+          ]
+        },
+        "github": "https://github.com/chuyejinn/olive_you",
+        "images": [
+          "/images/projects/olive_you/service-flow.png",
+          "/images/projects/olive_you/app-screens-1.png",
+          "/images/projects/olive_you/app-screens-2.png"
+        ]
+      },
       "jobflow": {
         "title": "JobFlow",
         "description": "기업·채용·지원·면접 정보를 한 곳에서 관리하기 위해 개발 중인 구직 지원 관리 서비스",
@@ -275,6 +314,10 @@
       "api": {
         "title": "API & Security",
         "items": ["REST API", "JWT", "Swagger"]
+      },
+      "ai": {
+        "title": "AI & LLM",
+        "items": ["OpenAI API", "Tool Calling", "Python", "Gradio"]
       },
       "devops": {
         "title": "DevOps",
@@ -357,5 +400,12 @@
     "title": "페이지를 찾을 수 없습니다",
     "description": "요청하신 페이지가 존재하지 않거나 이동되었을 수 있습니다.",
     "backHome": "홈으로 돌아가기"
+  },
+  "vscode": {
+    "explorer": "탐색기",
+    "openEditors": "열린 편집기",
+    "toggleExplorer": "탐색기 열기/닫기",
+    "closeTab": "{name} 닫기",
+    "backToScroll": "기본 화면으로 보기"
   }
 }

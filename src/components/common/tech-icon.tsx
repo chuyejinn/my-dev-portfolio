@@ -1,13 +1,16 @@
 import type { IconType } from 'react-icons';
 import { FaAws, FaJava } from 'react-icons/fa';
+import { RiOpenaiFill } from 'react-icons/ri';
 import {
   SiCss,
+  SiGradio,
   SiGradle,
   SiHibernate,
   SiHtml5,
   SiJavascript,
   SiJsonwebtokens,
   SiMysql,
+  SiPython,
   SiSpring,
   SiSpringboot,
   SiSwagger,
@@ -37,6 +40,10 @@ const TECH_ICONS: Record<string, TechIconDef> = {
   html: { icon: SiHtml5, color: '#E34F26' },
   css: { icon: SiCss, color: '#1572B6' },
   javascript: { icon: SiJavascript, color: '#F7DF1E' },
+  python: { icon: SiPython, color: '#3776AB' },
+  'openai api': { icon: RiOpenaiFill },
+  openai: { icon: RiOpenaiFill },
+  gradio: { icon: SiGradio, color: '#F97316' },
 };
 
 function normalize(name: string) {

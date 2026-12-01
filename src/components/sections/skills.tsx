@@ -3,7 +3,14 @@
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
-import { Code2, Database, ShieldCheck, Cloud, Wrench } from 'lucide-react';
+import {
+  Code2,
+  Database,
+  ShieldCheck,
+  Sparkles,
+  Cloud,
+  Wrench,
+} from 'lucide-react';
 
 export function Skills() {
   const t = useTranslations('skills');
@@ -20,6 +27,10 @@ export function Skills() {
     {
       key: 'api',
       icon: ShieldCheck,
+    },
+    {
+      key: 'ai',
+      icon: Sparkles,
     },
     {
       key: 'devops',

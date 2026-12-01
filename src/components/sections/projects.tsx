@@ -17,6 +17,11 @@ import { SpotlightCard } from '@/components/common/spotlight-card';
     spotlightColor: 'rgba(110, 140, 255, 0.16)',
   },
   {
+    key: 'olive_you',
+    cardVariant: 'glass' as const,
+    spotlightColor: 'rgba(120, 220, 170, 0.14)',
+  },
+  {
     key: 'jobflow',
     cardVariant: 'glass' as const,
     spotlightColor: 'rgba(110, 205, 255, 0.14)',
@@ -29,6 +34,7 @@ export function Projects() {
 
   const [previewIndexes, setPreviewIndexes] = useState<Record<string, number>>({
     hospin: 0,
+    olive_you: 0,
     jobflow: 0,
   });
 

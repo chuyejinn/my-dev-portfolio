@@ -1,13 +1,13 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
-import { type Locale } from '@/i18n/config';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
+import { useLocaleSwitch } from '@/lib/use-locale-switch';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, Menu, X, Globe } from 'lucide-react';
+import { Moon, Sun, Menu, X, Globe, CodeXml } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from 'next-themes';
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useFocusMode } from '@/lib/focus-mode';
 
@@ -17,20 +17,11 @@ export function Header() {
   const { theme = 'dark', setTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [focusMode, setFocusMode] = useFocusMode();
-  const locale = useLocale() as Locale;
-  const pathname = usePathname();
-  const router = useRouter();
-  const [isSwitchingLocale, startLocaleTransition] = useTransition();
-
-  const nextLocale: Locale = locale === 'ko' ? 'en' : 'ko';
-
-  const switchLocale = (next: Locale) => {
-    if (next === locale) return;
-    startLocaleTransition(() => {
-      // 스크롤 위치는 유지한 채 언어만 바꿈
-      router.replace(pathname, { locale: next, scroll: false });
-    });
-  };
+  const {
+    nextLocale,
+    switchLocale,
+    isSwitching: isSwitchingLocale,
+  } = useLocaleSwitch();
 
   const navItems = [
     {
@@ -92,22 +83,27 @@ export function Header() {
                   asChild
                   className='text-muted-foreground hover:text-foreground rounded-lg'
                 >
-                  <a
-                    href={item.href}
-
-                  >
-                    {item.label}
-                  </a>
+                  <a href={item.href}>{item.label}</a>
                 </Button>
               ))}
             </div>
 
             {/* Actions */}
             <div className='flex items-center gap-2'>
+              {/* View Switch: VS Code 형태로 보기 (/ide) */}
+              <Link
+                href='/ide'
+                aria-label={t('ideView')}
+                title={t('ideView')}
+                className='hidden md:flex items-center rounded-xl p-2 text-muted-foreground transition-colors hover:text-foreground hover:liquid-glass-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              >
+                <CodeXml aria-hidden className='h-4 w-4' />
+              </Link>
+
               {/* Language Switch: 지구본 + 바꿀 언어 */}
               <button
                 type='button'
-                onClick={() => switchLocale(nextLocale)}
+                onClick={() => switchLocale()}
                 aria-label={t('switchLanguage')}
                 title={t('switchLanguage')}
                 disabled={isSwitchingLocale}

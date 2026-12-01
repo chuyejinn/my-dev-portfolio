@@ -26,7 +26,8 @@
     "skills": "Skills",
     "education": "Education",
     "contact": "Contact",
-    "switchLanguage": "한국어로 보기"
+    "switchLanguage": "한국어로 보기",
+    "ideView": "View as VS Code"
   },
   "hero": {
     "name": "Yejin Chu",
@@ -64,7 +65,8 @@
         "description": "Turned ideas into service structures and features, and built them myself",
         "metrics": [
           "Designed and developed JobFlow, a job application management service",
-          "Planned and built a web service for the student festival, shared via QR, with 300+ participants"
+          "Planned and built a web service for the student festival, shared via QR, with 300+ participants",
+          "Built an LLM Tool Calling weather module in the AI Core Engineer AX course"
         ]
       }
     },
@@ -198,6 +200,43 @@
           "/images/projects/hospin/recommend-api.png"
         ]
       },
+      "olive_you": {
+        "title": "OLIVE YOU",
+        "description": "An AI beauty healthcare service that analyzes 7 days of skin logs, today's face photo, and the weather to recommend a personalized skincare routine and ingredients",
+        "role": "Skin, weather & routine modules · Mobile UI design",
+        "period": "2026.11 · 3 days",
+        "teamSize": "Team project · 4 people · AI Core Engineer AX course",
+        "tech": [
+          "Python",
+          "OpenAI API",
+          "Gradio",
+          "Open-Meteo API",
+          "REST API"
+        ],
+        "achievements": [
+          "Connected free-text location input to weather and air quality API calls with OpenAI Tool Calling",
+          "Routine decisions matched in all 10 weather conditions; passed personal-pattern integration checks"
+        ],
+        "detail": {
+          "overview": "A 3-day, 4-person team project from the AI Core Engineer AX course. It analyzes a user's 7-day skin log, a face photo taken today, and local weather to produce a report with morning, daytime, and evening skincare routines plus recommended and cautionary ingredients. I handled face photo analysis, weather API integration, the routine decision rules, and the mobile-responsive UI design. We split the work into four areas, and agreeing on shared functions and a JSON format up front became the basis for integrating the modules.",
+          "tasks": [
+            "Used OpenAI Tool Calling (gpt-4.1-mini) to turn a free-text location into coordinates and call the weather function",
+            "Locked model output to a well-formed function call with a strict function schema and forced tool choice",
+            "Integrated the Open-Meteo weather and air quality APIs (temperature, humidity, UV, fine dust)",
+            "Integrated a skin analysis API (skinID) and wrote rules that turn 7 skin metrics into symptoms",
+            "Built routine decision logic combining symptoms, weather thresholds, and 7-day personal patterns, with reasons for each recommendation",
+            "Routine decision tests matched in all 10 weather conditions; passed 7-day personal-pattern integration checks",
+            "Designed the mobile-responsive Gradio screens and applied the final UI (Home, Report, 7-Day Log, My Vanity)",
+            "Developed modules independently against a shared JSON contract and mock data, then connected them with integration tests"
+          ]
+        },
+        "github": "https://github.com/chuyejinn/olive_you",
+        "images": [
+          "/images/projects/olive_you/service-flow.png",
+          "/images/projects/olive_you/app-screens-1.png",
+          "/images/projects/olive_you/app-screens-2.png"
+        ]
+      },
       "jobflow": {
         "title": "JobFlow",
         "description": "A job application management service, in development, that keeps company, job posting, application, and interview information in one place",
@@ -274,6 +313,10 @@
       "api": {
         "title": "API & Security",
         "items": ["REST API", "JWT", "Swagger"]
+      },
+      "ai": {
+        "title": "AI & LLM",
+        "items": ["OpenAI API", "Tool Calling", "Python", "Gradio"]
       },
       "devops": {
         "title": "DevOps",
@@ -356,5 +399,12 @@
     "title": "Page not found",
     "description": "The page you requested doesn't exist or may have been moved.",
     "backHome": "Back to home"
+  },
+  "vscode": {
+    "explorer": "Explorer",
+    "openEditors": "Open editors",
+    "toggleExplorer": "Toggle explorer",
+    "closeTab": "Close {name}",
+    "backToScroll": "View the default site"
   }
 }
