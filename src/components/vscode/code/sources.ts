@@ -258,7 +258,12 @@ function projects(m: Messages): CodeLine[] {
       ],
       blank,
       [ind(4), com(`// ${pr.modal.overview}`)],
-      [ind(4), com(`// ${detail.overview}`)],
+      ...detail.overview
+        .split('\n\n')
+        .flatMap((para, i): CodeLine[] => [
+          ...(i > 0 ? [[ind(4), com('//')] as CodeLine] : []),
+          [ind(4), com(`// ${para}`)],
+        ]),
       blank,
       [ind(4), com(`// ${pr.modal.tasks}`)],
       ...javaStringList('TASKS', detail.tasks),

@@ -176,7 +176,7 @@
           "Cut authentication time from 0.7s to 0.5s (about 30% faster)"
         ],
         "detail": {
-          "overview": "A medical web service that recommends the right department based on a user's symptoms and connects them to hospital reservations. As the sole backend developer, I handled everything from data modeling and API implementation to authentication/authorization, the reservation feature, and AWS deployment.",
+          "overview": "A medical web service that recommends the right department from a user's symptoms and carries them through to a hospital reservation.\n\nAs the sole backend developer, I handled everything from data modeling to REST APIs, JWT authentication and authorization, the reservation feature, and AWS deployment.",
           "tasks": [
             "JWT-based login with role-based authentication and authorization for patients, doctors, and hospital admins",
             "Creating, viewing, and canceling reservations, plus medical record management",
@@ -218,7 +218,7 @@
           "Routine decisions matched in all 10 weather conditions; passed personal-pattern integration checks"
         ],
         "detail": {
-          "overview": "A 3-day, 4-person team project from the AI Core Engineer AX course. It analyzes a user's 7-day skin log, a face photo taken today, and local weather to produce a report with morning, daytime, and evening skincare routines plus recommended and cautionary ingredients. I handled face photo analysis, weather API integration, the routine decision rules, and the mobile-responsive UI design. We split the work into four areas, and agreeing on shared functions and a JSON format up front became the basis for integrating the modules.",
+          "overview": "An AI beauty care service that analyzes a 7-day skin log, today's face photo, and the weather to report a daily skincare routine with recommended and cautionary ingredients. Built in 3 days by a 4-person team in the AI Core Engineer AX course.\n\nI handled face photo analysis, weather lookup with LLM Tool Calling, the routine decision rules, and the mobile UI design.\n\nSplitting the work four ways, we agreed on shared functions and a JSON format first, and that agreement became what held the modules together.",
           "tasks": [
             "Used OpenAI Tool Calling (gpt-4.1-mini) to turn a free-text location into coordinates and call the weather function",
             "Locked model output to a well-formed function call with a strict function schema and forced tool choice",
@@ -249,7 +249,7 @@
           "Designed a backend structure for managing each user's job search data"
         ],
         "detail": {
-          "overview": "A personal project I started to track job postings and application status across many companies in one place while job hunting. I designed a structure that links each user's companies, job postings, applications, and interviews, and I'm building the features step by step.",
+          "overview": "A personal project I started to keep scattered job postings and application status in one place while job hunting.\n\nI designed a structure that ties companies, postings, applications, and interviews to each user, and I'm building the features step by step.",
           "tasks": [
             "Designed an ERD linking users, companies, job postings, applications, and interviews",
             "Defined relationships between entities and data constraints",
@@ -277,6 +277,7 @@
           "Shared via QR code, with 300+ participants during the festival"
         ],
         "detail": {
+          "overview": "A personality-based recommendation web app made so visitors to our school festival booth could join in easily.\n\nI handled everything myself, from planning and design to development, QR distribution, and on-site operation, and more than 300 people took part during the festival.",
           "tasks": [
             "Built a personality test with 10 questions and 4 answer choices each",
             "Implemented result screens with recommendations for each type",

@@ -52,9 +52,12 @@ export function PersonalProjectModal({
   const role = t(`items.${projectKey}.role`);
   const period = t(`items.${projectKey}.period`);
   const description = t(`items.${projectKey}.description`);
+  // 상세 소개가 없으면 카드 설명을 대신 사용
+  const overview = t.has(`items.${projectKey}.detail.overview`)
+    ? t(`items.${projectKey}.detail.overview`)
+    : description;
 
   const tech = t.raw(`items.${projectKey}.tech`) as string[];
-
 
   const tasks = t.raw(`items.${projectKey}.detail.tasks`) as string[];
 
@@ -120,7 +123,14 @@ export function PersonalProjectModal({
             {t('modal.overview')}
           </h3>
 
-          <p className='text-muted-foreground leading-relaxed'>{description}</p>
+          <div className='space-y-3 text-muted-foreground leading-relaxed break-keep'>
+            {/* 빈 줄(
+
+)로 문단 구분 */}
+            {overview.split('\n\n').map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
         </div>
 
         <Separator className='my-5' />

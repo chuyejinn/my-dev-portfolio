@@ -165,7 +165,14 @@ export function ProjectModal({
             {t('modal.overview')}
           </h3>
 
-          <p className='text-muted-foreground leading-relaxed'>{overview}</p>
+          <div className='space-y-3 text-muted-foreground leading-relaxed break-keep'>
+            {/* 빈 줄(
+
+)로 문단 구분 */}
+            {overview.split('\n\n').map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
         </div>
 
         <Separator className='my-5' />
