@@ -17,6 +17,7 @@ import {
   CarouselDots,
 } from '@/components/ui/carousel';
 import { Badge } from '@/components/ui/badge';
+import { TechIcon } from '@/components/common/tech-icon';
 import { Separator } from '@/components/ui/separator';
 import { Calendar, Briefcase, Users, Github, ExternalLink } from 'lucide-react';
 
@@ -182,7 +183,7 @@ export function ProjectModal({
                 key={index}
                 className='flex items-start gap-3 text-muted-foreground'
               >
-                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0' />
+                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-point shrink-0' />
                 <span>{task}</span>
               </li>
             ))}
@@ -200,7 +201,8 @@ export function ProjectModal({
 
           <div className='flex flex-wrap gap-2'>
             {tech.map((item) => (
-              <Badge key={item} variant='secondary' className='text-sm'>
+              <Badge key={item} variant='secondary' className='gap-1.5 text-sm'>
+                <TechIcon name={item} className='size-4' />
                 {item}
               </Badge>
             ))}
@@ -219,7 +221,7 @@ export function ProjectModal({
           <ul className='space-y-2'>
             {achievements.map((achievement, index) => (
               <li key={index} className='flex items-start gap-3'>
-                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0' />
+                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-point shrink-0' />
                 <span className='font-medium text-foreground'>
                   {achievement}
                 </span>
@@ -236,12 +238,14 @@ export function ProjectModal({
             <div>
               <h3 className='text-lg font-semibold mb-4 flex items-center gap-2'>
                 <span className='w-1 h-5 bg-primary rounded-full' />
-                문제 해결
+                {t('modal.problemSolving')}
               </h3>
 
               <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
                 <div className='rounded-xl border border-border/70 p-4'>
-                  <p className='text-sm font-semibold mb-2'>문제</p>
+                  <p className='text-sm font-semibold mb-2'>
+                    {t('modal.problem')}
+                  </p>
 
                   <p className='text-sm text-muted-foreground leading-relaxed'>
                     {problemSolving.problem}
@@ -249,7 +253,9 @@ export function ProjectModal({
                 </div>
 
                 <div className='rounded-xl border border-border/70 p-4'>
-                  <p className='text-sm font-semibold mb-2'>분석</p>
+                  <p className='text-sm font-semibold mb-2'>
+                    {t('modal.analysis')}
+                  </p>
 
                   <p className='text-sm text-muted-foreground leading-relaxed'>
                     {problemSolving.analysis}
@@ -257,7 +263,9 @@ export function ProjectModal({
                 </div>
 
                 <div className='rounded-xl border border-border/70 p-4'>
-                  <p className='text-sm font-semibold mb-2'>개선</p>
+                  <p className='text-sm font-semibold mb-2'>
+                    {t('modal.solution')}
+                  </p>
 
                   <p className='text-sm text-muted-foreground leading-relaxed'>
                     {problemSolving.solution}
@@ -265,7 +273,9 @@ export function ProjectModal({
                 </div>
 
                 <div className='rounded-xl border border-primary/30 bg-primary/5 p-4'>
-                  <p className='text-sm font-semibold mb-2'>결과</p>
+                  <p className='text-sm font-semibold mb-2'>
+                    {t('modal.result')}
+                  </p>
 
                   <p className='text-sm text-foreground leading-relaxed font-medium'>
                     {problemSolving.result}
@@ -288,7 +298,7 @@ export function ProjectModal({
               className='inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted transition-colors'
             >
               <Github className='h-4 w-4' />
-              GitHub에서 프로젝트 보기
+              {t('modal.viewGithub')}
               <ExternalLink className='h-3.5 w-3.5' />
             </a>
           </>

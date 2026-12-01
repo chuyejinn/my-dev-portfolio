@@ -1,18 +1,36 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { type Locale } from '@/i18n/config';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, Menu, X } from 'lucide-react';
+import { Moon, Sun, Menu, X, Globe } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useTheme } from 'next-themes';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { cn } from '@/lib/utils';
+import { useFocusMode } from '@/lib/focus-mode';
 
 export function Header() {
   const t = useTranslations('nav');
   const tTheme = useTranslations('theme');
   const { theme = 'dark', setTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [focusMode, setFocusMode] = useFocusMode();
+  const locale = useLocale() as Locale;
+  const pathname = usePathname();
+  const router = useRouter();
+  const [isSwitchingLocale, startLocaleTransition] = useTransition();
+
+  const nextLocale: Locale = locale === 'ko' ? 'en' : 'ko';
+
+  const switchLocale = (next: Locale) => {
+    if (next === locale) return;
+    startLocaleTransition(() => {
+      // 스크롤 위치는 유지한 채 언어만 바꿈
+      router.replace(pathname, { locale: next, scroll: false });
+    });
+  };
 
   const navItems = [
     {
@@ -46,7 +64,13 @@ export function Header() {
   ];
 
   return (
-    <header className='fixed top-0 left-0 right-0 z-50 p-4'>
+    <motion.header
+      // 첫 진입 시 위에서 내려오며 등장 (히어로 요소들보다 먼저)
+      initial={{ opacity: 0, y: -24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className='fixed top-0 left-0 right-0 z-50 p-4'
+    >
       <div className='liquid-glass-elevated mx-auto max-w-7xl'>
         <div className='px-4'>
           <nav className='flex items-center justify-between h-14'>
@@ -80,6 +104,56 @@ export function Header() {
 
             {/* Actions */}
             <div className='flex items-center gap-2'>
+              {/* Language Switch: 지구본 + 바꿀 언어 */}
+              <button
+                type='button'
+                onClick={() => switchLocale(nextLocale)}
+                aria-label={t('switchLanguage')}
+                title={t('switchLanguage')}
+                disabled={isSwitchingLocale}
+                className='flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground hover:liquid-glass-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60'
+              >
+                <Globe
+                  aria-hidden
+                  className={cn(
+                    'h-4 w-4 transition-transform duration-500',
+                    isSwitchingLocale && 'rotate-180'
+                  )}
+                />
+                <span lang={nextLocale} className='uppercase'>
+                  {nextLocale}
+                </span>
+              </button>
+
+              {/* Focus Mode (Blur) Toggle */}
+              <button
+                type='button'
+                role='switch'
+                aria-checked={focusMode}
+                aria-label={tTheme('focusMode')}
+                title={tTheme('focusMode')}
+                onClick={() => setFocusMode(!focusMode)}
+                className='group flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:liquid-glass-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              >
+                <span className='hidden sm:inline'>Blur</span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-300',
+                    focusMode
+                      ? 'border-transparent bg-point shadow-[0_0_10px_color-mix(in_srgb,var(--gradient-mid)_55%,transparent)]'
+                      : 'border-border bg-muted'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'absolute left-0.5 h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform duration-300',
+                      focusMode ? 'translate-x-4' : 'translate-x-0'
+                    )}
+                  />
+                </span>
+              </button>
+
               {/* Theme Toggle */}
               <Button
                 variant='ghost'
@@ -146,6 +220,6 @@ export function Header() {
           </div>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

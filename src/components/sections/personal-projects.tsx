@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { TechStackIcons } from '@/components/common/tech-stack-icons';
 import { ArrowUpRight } from 'lucide-react';
 import { PersonalProjectModal } from './personal-project-modal';
 import { SpotlightCard } from '@/components/common/spotlight-card';
@@ -111,25 +111,9 @@ export function PersonalProjects() {
                       </p>
 
                       {/* Tech Stack */}
-                      <div className='flex flex-wrap gap-2'>
-                        {(t.raw(`items.${project.key}.tech`) as string[]).map(
-                          (tech: string, techIndex: number) => (
-                            <Badge
-                              key={tech}
-                              variant={
-                                techIndex === 0
-                                  ? 'accent'
-                                  : techIndex < 3
-                                    ? 'flat'
-                                    : 'outline'
-                              }
-                              className='text-xs'
-                            >
-                              {tech}
-                            </Badge>
-                          )
-                        )}
-                      </div>
+                      <TechStackIcons
+                        items={t.raw(`items.${project.key}.tech`) as string[]}
+                      />
 
                       {/* Features */}
                       <ul className='space-y-2 border-l border-border/70 pl-3'>

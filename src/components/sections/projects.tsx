@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { TechStackIcons } from '@/components/common/tech-stack-icons';
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectModal } from './project-modal';
 import { SpotlightCard } from '@/components/common/spotlight-card';
@@ -113,9 +113,10 @@ export function Projects() {
                           >
                             <Image
                               src={images[currentImageIndex]}
-                              alt={`${t(
-                                `items.${project.key}.title`
-                              )} 프로젝트 화면 ${currentImageIndex + 1}`}
+                              alt={t('imageAlt', {
+                                title: t(`items.${project.key}.title`),
+                                index: currentImageIndex + 1,
+                              })}
                               fill
                               sizes='(max-width: 768px) 100vw, 520px'
                               className='object-contain transition-transform duration-500 group-hover:scale-[1.02]'
@@ -173,25 +174,9 @@ export function Projects() {
                       </p>
 
                       {/* Tech Stack */}
-                      <div className='flex flex-wrap gap-2'>
-                        {(t.raw(`items.${project.key}.tech`) as string[]).map(
-                          (tech: string, techIndex: number) => (
-                            <Badge
-                              key={tech}
-                              variant={
-                                techIndex === 0
-                                  ? 'accent'
-                                  : techIndex < 3
-                                    ? 'flat'
-                                    : 'outline'
-                              }
-                              className='text-xs'
-                            >
-                              {tech}
-                            </Badge>
-                          )
-                        )}
-                      </div>
+                      <TechStackIcons
+                        items={t.raw(`items.${project.key}.tech`) as string[]}
+                      />
 
                       {/* Achievements */}
                       <ul className='space-y-2 border-l border-border/70 pl-3'>

@@ -10,41 +10,48 @@
   --font-geist-mono:
     'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Light mode - clean white theme */
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  /* Light mode - cool blue theme */
+  --background: #f6f9ff;
+  --foreground: #0b1220;
 
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #0b1220;
 
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover-foreground: #0b1220;
 
-  --primary: #0a0a0a;
-  --primary-foreground: #fafafa;
+  --primary: #0b1220;
+  --primary-foreground: #f6f9ff;
 
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
+  --secondary: #eaf1fb;
+  --secondary-foreground: #13203a;
 
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
+  --muted: #eaf1fb;
+  --muted-foreground: #5b6b82;
 
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
+  --accent: #eaf1fb;
+  --accent-foreground: #13203a;
 
   --destructive: #ef4444;
   --destructive-foreground: #fafafa;
 
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #18181b;
+  --border: #dce5f2;
+  --input: #dce5f2;
+  --ring: #1e5bb8;
 
   --radius: 0.625rem;
 
-  /* Gradient colors - Purple monotone */
-  --gradient-start: #3425a0;
-  --gradient-mid: #4231c8;
-  --gradient-end: #7b6ae8;
+  /* Gradient colors - Cool blue (흰 배경 가독성을 위해 히어로보다 한 단계 진하게) */
+  --gradient-start: #1e5bb8;
+  --gradient-mid: #2b6cc4;
+  --gradient-end: #4a90d9;
+
+  /* Custom cursor - Light */
+  --cursor-c1: #1e5bb8;
+  --cursor-c2: #4a90d9;
+  --cursor-c3: #2b6cc4;
+  --cursor-glow-1: rgba(74, 144, 217, 0.45);
+  --cursor-glow-2: rgba(30, 91, 184, 0.2);
 
   /* Liquid Glass - Light Mode */
   --glass-bg: rgba(255, 255, 255, 0.4);
@@ -103,6 +110,13 @@
   --gradient-start: #4a90d9;
   --gradient-mid: #7cb5f7;
   --gradient-end: #a8d4ff;
+
+  /* Custom cursor - Dark */
+  --cursor-c1: #4a90d9;
+  --cursor-c2: #7cb5f7;
+  --cursor-c3: #a8d4ff;
+  --cursor-glow-1: rgba(124, 181, 247, 0.85);
+  --cursor-glow-2: rgba(74, 144, 217, 0.5);
 
   /* Liquid Glass - Dark Mode */
   --glass-bg: rgba(30, 30, 40, 0.5);
@@ -440,4 +454,71 @@ html {
 /* Dark mode spotlight color */
 .dark {
   --spotlight-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Custom cursor: 마우스 환경에서 기본 커서 숨김 (텍스트 입력 영역은 유지) */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+html.custom-cursor-active input,
+html.custom-cursor-active textarea,
+html.custom-cursor-active [contenteditable='true'] {
+  cursor: text !important;
+}
+
+/* Custom cursor: 블루 네온 그라데이션 (색은 :root / .dark 의 --cursor-* 변수) */
+.cursor-ring-border {
+  padding: 1.5px;
+  background: conic-gradient(
+    from 200deg,
+    var(--cursor-c1),
+    var(--cursor-c2),
+    var(--cursor-c3),
+    var(--cursor-c2),
+    var(--cursor-c1)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.cursor-ring-glow {
+  filter: drop-shadow(0 0 4px var(--cursor-glow-1))
+    drop-shadow(0 0 10px var(--cursor-glow-2));
+}
+.cursor-ring-fill {
+  background-color: var(--cursor-c2);
+}
+.cursor-dot {
+  background: radial-gradient(
+    circle at 35% 35%,
+    #ffffff,
+    var(--cursor-c3) 45%,
+    var(--cursor-c1)
+  );
+  box-shadow:
+    0 0 6px var(--cursor-glow-1),
+    0 0 12px var(--cursor-glow-2);
+}
+
+/* Focus mode (헤더의 Blur 스위치 → html.focus-mode)
+   지금 보고 있는 섹션만 선명하게, 나머지 섹션은 흐리고 옅게 표시 */
+html.focus-mode main section {
+  transition:
+    filter 0.5s ease,
+    opacity 0.5s ease;
+}
+html.focus-mode main section:not([data-focus-active]) {
+  filter: blur(6px);
+  opacity: 0.25;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.focus-mode main section {
+    transition: none;
+  }
 }

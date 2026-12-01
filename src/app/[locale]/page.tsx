@@ -9,6 +9,7 @@ import { Skills } from '@/components/sections/skills';
 import { Education } from '@/components/sections/education';
 import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/layout/footer';
+import { SiteBackground } from '@/components/common/site-background';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -20,6 +21,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <div className='min-h-screen'>
+      <SiteBackground />
       <Header />
       <Hero />
       <About />

@@ -1,0 +1,360 @@
+{
+  "meta": {
+    "title": "Yejin Chu | Backend Developer",
+    "titleTemplate": "%s | Yejin Chu",
+    "description": "Portfolio of Yejin Chu, a backend developer who understands how a service works end to end and improves it by tracing problems to their root cause.",
+    "shortDescription": "Portfolio of backend developer Yejin Chu",
+    "siteName": "Yejin Chu Portfolio",
+    "author": "Yejin Chu",
+    "keywords": [
+      "Backend Developer",
+      "Backend Engineer",
+      "Java",
+      "Spring Boot",
+      "JPA",
+      "MySQL",
+      "AWS",
+      "Portfolio",
+      "Yejin Chu"
+    ]
+  },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "personalProjects": "Side Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Contact",
+    "switchLanguage": "한국어로 보기"
+  },
+  "hero": {
+    "name": "Yejin Chu",
+    "role": "Backend Developer",
+    "description": "I'm Yejin Chu, a backend developer who looks at the whole flow of a service, finds the root cause of problems, and makes things better.",
+    "company": "",
+    "downloadResume": "Download Resume",
+    "viewGithub": "GitHub"
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "Core Strengths",
+    "highlights": {
+      "backend": {
+        "title": "Backend API Design & Implementation",
+        "company": "HOSPIN",
+        "description": "Owned the backend of a medical web service, from design and implementation to deployment",
+        "metrics": [
+          "Built 19 APIs covering authentication, reservations, and medical records",
+          "REST APIs and data processing with Spring Boot"
+        ]
+      },
+      "problemSolving": {
+        "title": "Analyzing & Improving Service Flows",
+        "company": "Problem Solving",
+        "description": "Traced the full request flow from authentication to reservation handling to fix a bottleneck",
+        "metrics": [
+          "Removed duplicate user lookups during authorization checks",
+          "Cut authentication time from 0.7s to 0.5s (about 30% faster)"
+        ]
+      },
+      "project": {
+        "title": "Building & Integrating Services",
+        "company": "Project",
+        "description": "Turned ideas into service structures and features, and built them myself",
+        "metrics": [
+          "Designed and developed JobFlow, a job application management service",
+          "Planned and built a web service for the student festival, shared via QR, with 300+ participants"
+        ]
+      }
+    },
+    "approach": {
+      "title": "How I Work",
+      "items": [
+        {
+          "key": "bottom_up",
+          "title": "I look for causes in the whole flow",
+          "description": "Instead of only patching the spot where a problem appears, I first check the whole path that requests and data take.",
+          "examples": [
+            "Follow logs and request flows step by step to locate the problem",
+            "Remove unnecessary processing and repeated logic once the cause is confirmed"
+          ],
+          "images": []
+        },
+        {
+          "key": "data_driven",
+          "title": "I check how features connect",
+          "description": "I don't stop at building each feature on its own; I make sure they work together naturally within the service.",
+          "examples": [
+            "Implement features with both the backend API and data structure in mind",
+            "Verify real behavior through frontend integration and in the deployed environment"
+          ],
+          "images": []
+        }
+      ]
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "Four years in the student council taught me how to run events and coordinate between people.",
+    "studentCouncil": {
+      "name": "College of Engineering Student Council",
+      "organization": "Kangnam University",
+      "period": "4 years",
+      "positions": [
+        {
+          "role": "Deputy Manager",
+          "period": "2022"
+        },
+        {
+          "role": "Director",
+          "period": "2023"
+        },
+        {
+          "role": "Vice President",
+          "period": "2024"
+        },
+        {
+          "role": "President",
+          "period": "2025"
+        }
+      ],
+      "activities": [
+        "Ran a 3-day freshman orientation for about 320 participants, managing on-site logistics and safety",
+        "Planned and ran events involving about 15–20 major-related clubs",
+        "Coordinated facility, space, and support requests between university administration and club leaders",
+        "Prepared the council's budget, settlement, and event reports, and managed operations"
+      ],
+      "achievements": [
+        "Ran freshman orientation and major campus events with no safety incidents",
+        "Served in the council for four consecutive years, growing from Deputy Manager to President"
+      ]
+    },
+    "labels": {
+      "duration": "4 yrs",
+      "roles": "Roles",
+      "activities": "Key Activities",
+      "achievements": "Achievements"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "viewMore": "View details",
+    "modal": {
+      "overview": "Overview",
+      "tasks": "Key Work",
+      "techStack": "Tech Stack",
+      "achievements": "Results",
+      "problemSolving": "Problem Solving",
+      "problem": "Problem",
+      "analysis": "Analysis",
+      "solution": "Solution",
+      "result": "Result",
+      "viewGithub": "View project on GitHub"
+    },
+    "items": {
+      "hospin": {
+        "title": "HOSPIN",
+        "description": "A medical web service that recommends the right department based on symptoms and connects users to hospital reservations",
+        "role": "Sole backend developer",
+        "period": "2025.03 - 2025.11",
+        "teamSize": "Team project",
+        "tech": [
+          "Java 17",
+          "Spring Boot 3",
+          "JPA",
+          "MySQL",
+          "JWT",
+          "Swagger",
+          "AWS EC2",
+          "AWS RDS"
+        ],
+        "achievements": [
+          "Built 19 APIs covering authentication, reservations, and medical records",
+          "Cut authentication time from 0.7s to 0.5s (about 30% faster)"
+        ],
+        "detail": {
+          "overview": "A medical web service that recommends the right department based on a user's symptoms and connects them to hospital reservations. As the sole backend developer, I handled everything from data modeling and API implementation to authentication/authorization, the reservation feature, and AWS deployment.",
+          "tasks": [
+            "JWT-based login with role-based authentication and authorization for patients, doctors, and hospital admins",
+            "Creating, viewing, and canceling reservations, plus medical record management",
+            "Doctor and department lookup, and approval/rejection by hospital admins",
+            "Department recommendations based on user symptoms",
+            "Designed and implemented 19 REST APIs",
+            "Deployed the service on AWS EC2 and RDS"
+          ],
+          "problemSolving": {
+            "problem": "When authorization and the reservation feature ran together, reservation requests were not completing as expected.",
+            "analysis": "I traced the request flow and logs step by step, from the authentication filter through authorization to reservation handling, and found that the same user data was being fetched repeatedly.",
+            "solution": "I removed the duplicate lookups in the authorization step and reworked the authentication flow so the reservation logic follows on cleanly after authentication.",
+            "result": "Authentication time dropped from 0.7s to 0.5s, about a 30% improvement."
+          }
+        },
+        "github": "https://github.com/chuyejinn",
+        "images": [
+          "/images/projects/hospin/reservation.png",
+          "/images/projects/hospin/recommend.png",
+          "/images/projects/hospin/swagger.png",
+          "/images/projects/hospin/recommend-api.png"
+        ]
+      },
+      "jobflow": {
+        "title": "JobFlow",
+        "description": "A job application management service, in development, that keeps company, job posting, application, and interview information in one place",
+        "role": "Personal project · Backend",
+        "period": "2026 - Present",
+        "teamSize": "Personal project · In development",
+        "tech": ["Java 17", "Spring Boot", "JPA", "MySQL", "Gradle"],
+        "achievements": [
+          "Designed an ERD covering relationships between users, companies, job postings, applications, and interviews",
+          "Designed a backend structure for managing each user's job search data"
+        ],
+        "detail": {
+          "overview": "A personal project I started to track job postings and application status across many companies in one place while job hunting. I designed a structure that links each user's companies, job postings, applications, and interviews, and I'm building the features step by step.",
+          "tasks": [
+            "Designed an ERD linking users, companies, job postings, applications, and interviews",
+            "Defined relationships between entities and data constraints",
+            "Designed the domain structure with Spring Boot and JPA",
+            "Building CRUD features for managing each user's job search data"
+          ]
+        },
+        "images": ["/images/projects/jobflow/jobflow-erd.png"]
+      }
+    },
+    "imageAlt": "{title} project screenshot {index}"
+  },
+  "personalProjects": {
+    "title": "Side Projects",
+    "subtitle": "Ideas I built myself and put in front of real users.",
+    "items": {
+      "festival-test": {
+        "title": "Personality-Based Recommendation Web App",
+        "description": "A personality-based recommendation web app I planned and built for visitors to a booth at the school festival",
+        "role": "Planning · Development · Operation",
+        "period": "2025.05",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "features": [
+          "Recommends a result based on 10 multiple-choice questions",
+          "Shared via QR code, with 300+ participants during the festival"
+        ],
+        "detail": {
+          "tasks": [
+            "Built a personality test with 10 questions and 4 answer choices each",
+            "Implemented result screens with recommendations for each type",
+            "Shared via QR code so visitors could open it on the spot",
+            "Handled everything myself, from planning and design to development and on-site operation"
+          ],
+          "achievements": [
+            "300+ participants via QR code during the festival",
+            "Owned the full process from planning to development, deployment, and operation"
+          ]
+        },
+        "images": []
+      }
+    },
+    "modal": {
+      "overview": "Overview",
+      "tasks": "Key Work",
+      "techStack": "Tech Stack",
+      "achievements": "Results"
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Focused on the technologies I've actually used and built with in my projects.",
+    "categories": {
+      "backend": {
+        "title": "Backend",
+        "items": ["Java 17", "Spring Boot 3", "JPA", "Gradle"]
+      },
+      "database": {
+        "title": "Database",
+        "items": ["MySQL", "H2"]
+      },
+      "api": {
+        "title": "API & Security",
+        "items": ["REST API", "JWT", "Swagger"]
+      },
+      "devops": {
+        "title": "DevOps",
+        "items": ["AWS EC2", "AWS RDS", "Docker"]
+      },
+      "tools": {
+        "title": "Tools",
+        "items": ["Git", "GitHub", "IntelliJ IDEA"]
+      }
+    }
+  },
+  "education": {
+    "title": "Education",
+    "university": "Kangnam University",
+    "major": "Division of ICT Convergence Engineering",
+    "period": "2022.03 - 2026.02",
+    "status": "Graduated",
+    "viewCourses": "View courses",
+    "hideCourses": "Hide courses",
+    "courses": {
+      "items": [
+        "Java Programming",
+        "Object-Oriented Programming",
+        "Data Structures",
+        "Web Programming",
+        "Databases",
+        "Advanced Web Programming",
+        "Introduction to Artificial Intelligence",
+        "Cloud Computing",
+        "Capstone Design (SW)"
+      ]
+    },
+    "coursesTitle": "Major Courses",
+    "coursesDescription": "Key courses covering backend development and software fundamentals"
+  },
+  "certifications": {
+    "title": "Certifications",
+    "items": [
+      {
+        "name": "ADsP (Advanced Data Analytics Semi-Professional)",
+        "org": "Korea Data Agency",
+        "date": "Acquired"
+      },
+      {
+        "name": "Engineer Information Processing",
+        "org": "HRD Korea",
+        "date": "2026",
+        "status": "Passed written exam"
+      }
+    ]
+  },
+  "language": {
+    "title": "Languages",
+    "items": [
+      {
+        "name": "English",
+        "level": "Conversational"
+      }
+    ]
+  },
+  "blog": {
+    "title": "Tech Blog",
+    "subtitle": "I keep a tech blog to record what I learn along the way.",
+    "viewAll": "View all posts"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "If you have any questions or would like to talk, feel free to reach out."
+  },
+  "footer": {
+    "copyright": "Yejin Chu. All rights reserved."
+  },
+  "theme": {
+    "light": "Light mode",
+    "dark": "Dark mode",
+    "system": "System",
+    "focusMode": "Focus mode: keep only the section you're viewing sharp"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you requested doesn't exist or may have been moved.",
+    "backHome": "Back to home"
+  }
+}

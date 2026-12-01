@@ -1,4 +1,24 @@
 {
+  "meta": {
+    "title": "추예진 | Backend Developer",
+    "titleTemplate": "%s | 추예진",
+    "description": "서비스의 전체 흐름을 이해하고, 문제의 원인을 찾아 개선하는 백엔드 개발자 추예진의 포트폴리오입니다.",
+    "shortDescription": "백엔드 개발자 추예진의 포트폴리오",
+    "siteName": "추예진 Portfolio",
+    "author": "추예진",
+    "keywords": [
+      "백엔드",
+      "백엔드 개발자",
+      "Backend Developer",
+      "Java",
+      "Spring Boot",
+      "JPA",
+      "MySQL",
+      "AWS",
+      "포트폴리오",
+      "추예진"
+    ]
+  },
   "nav": {
     "about": "소개",
     "projects": "프로젝트",
@@ -6,7 +26,8 @@
     "experience": "경험",
     "skills": "기술",
     "education": "학력",
-    "contact": "연락처"
+    "contact": "연락처",
+    "switchLanguage": "Switch to English"
   },
   "hero": {
     "name": "추예진",
@@ -109,6 +130,12 @@
         "신입생 OT와 교내 주요 행사를 안전사고 없이 운영",
         "차장부터 회장까지 역할을 넓히며 4년 연속 학생회 활동"
       ]
+    },
+    "labels": {
+      "duration": "4년",
+      "roles": "역할",
+      "activities": "주요 활동",
+      "achievements": "성과"
     }
   },
   "projects": {
@@ -118,7 +145,13 @@
       "overview": "프로젝트 소개",
       "tasks": "주요 구현",
       "techStack": "기술 스택",
-      "achievements": "성과"
+      "achievements": "성과",
+      "problemSolving": "문제 해결",
+      "problem": "문제",
+      "analysis": "분석",
+      "solution": "개선",
+      "result": "결과",
+      "viewGithub": "GitHub에서 프로젝트 보기"
     },
     "items": {
       "hospin": {
@@ -188,7 +221,8 @@
         },
         "images": ["/images/projects/jobflow/jobflow-erd.png"]
       }
-    }
+    },
+    "imageAlt": "{title} 프로젝트 화면 {index}"
   },
   "personalProjects": {
     "title": "사이드 프로젝트",
@@ -218,6 +252,12 @@
         },
         "images": []
       }
+    },
+    "modal": {
+      "overview": "프로젝트 소개",
+      "tasks": "주요 구현",
+      "techStack": "기술 스택",
+      "achievements": "성과"
     }
   },
   "skills": {
@@ -266,7 +306,9 @@
         "클라우드컴퓨팅",
         "캡스톤디자인(SW)"
       ]
-    }
+    },
+    "coursesTitle": "전공 관련 과목",
+    "coursesDescription": "백엔드 개발과 소프트웨어 기초를 학습한 주요 과목"
   },
   "certifications": {
     "title": "자격",
@@ -308,7 +350,8 @@
   "theme": {
     "light": "라이트 모드",
     "dark": "다크 모드",
-    "system": "시스템 설정"
+    "system": "시스템 설정",
+    "focusMode": "집중 모드: 보고 있는 섹션만 선명하게 보기"
   },
   "notFound": {
     "title": "페이지를 찾을 수 없습니다",

@@ -86,10 +86,12 @@ export function Education() {
                     <div className='border-t border-border/70 pt-4'>
                       <div className='flex items-center justify-between gap-4'>
                         <div>
-                          <p className='text-sm font-medium'>전공 관련 과목</p>
+                          <p className='text-sm font-medium'>
+                            {tEdu('coursesTitle')}
+                          </p>
 
                           <p className='text-xs text-muted-foreground mt-1'>
-                            백엔드 개발과 소프트웨어 기초를 학습한 주요 과목
+                            {tEdu('coursesDescription')}
                           </p>
                         </div>
 

@@ -17,6 +17,7 @@ import {
   CarouselDots,
 } from '@/components/ui/carousel';
 import { Badge } from '@/components/ui/badge';
+import { TechIcon } from '@/components/common/tech-icon';
 import { Separator } from '@/components/ui/separator';
 import { Calendar, Briefcase } from 'lucide-react';
 
@@ -116,7 +117,7 @@ export function PersonalProjectModal({
         <div className='mt-6'>
           <h3 className='text-lg font-semibold mb-3 flex items-center gap-2'>
             <span className='w-1 h-5 bg-primary rounded-full' />
-            프로젝트 소개
+            {t('modal.overview')}
           </h3>
 
           <p className='text-muted-foreground leading-relaxed'>{description}</p>
@@ -128,7 +129,7 @@ export function PersonalProjectModal({
         <div>
           <h3 className='text-lg font-semibold mb-3 flex items-center gap-2'>
             <span className='w-1 h-5 bg-primary rounded-full' />
-            주요 구현
+            {t('modal.tasks')}
           </h3>
 
           <ul className='space-y-2'>
@@ -137,7 +138,7 @@ export function PersonalProjectModal({
                 key={index}
                 className='flex items-start gap-3 text-muted-foreground'
               >
-                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0' />
+                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-point shrink-0' />
                 <span>{task}</span>
               </li>
             ))}
@@ -150,12 +151,13 @@ export function PersonalProjectModal({
         <div>
           <h3 className='text-lg font-semibold mb-3 flex items-center gap-2'>
             <span className='w-1 h-5 bg-primary rounded-full' />
-            기술 스택
+            {t('modal.techStack')}
           </h3>
 
           <div className='flex flex-wrap gap-2'>
             {tech.map((item) => (
-              <Badge key={item} variant='secondary' className='text-sm'>
+              <Badge key={item} variant='secondary' className='gap-1.5 text-sm'>
+                <TechIcon name={item} className='size-4' />
                 {item}
               </Badge>
             ))}
@@ -168,13 +170,13 @@ export function PersonalProjectModal({
         <div>
           <h3 className='text-lg font-semibold mb-3 flex items-center gap-2'>
             <span className='w-1 h-5 bg-primary rounded-full' />
-            성과
+            {t('modal.achievements')}
           </h3>
 
           <ul className='space-y-2'>
             {achievements.map((achievement, index) => (
               <li key={index} className='flex items-start gap-3'>
-                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0' />
+                <span className='mt-2 w-1.5 h-1.5 rounded-full bg-point shrink-0' />
 
                 <span className='font-medium text-foreground'>
                   {achievement}

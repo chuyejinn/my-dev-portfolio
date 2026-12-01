@@ -73,7 +73,7 @@ export function Experience() {
                         2022 - 2025
                       </span>
 
-                      <Badge variant='glass'>4년</Badge>
+                      <Badge variant='glass'>{t('labels.duration')}</Badge>
                     </div>
                   </div>
                 </CardHeader>
@@ -81,7 +81,7 @@ export function Experience() {
                 <CardContent className='pt-8'>
                   {/* Role Timeline */}
                   <div>
-                    <h3 className='font-semibold mb-7'>역할</h3>
+                    <h3 className='font-semibold mb-7'>{t('labels.roles')}</h3>
 
                     {/* Desktop Timeline */}
                     <div className='hidden md:block relative px-5'>
@@ -142,7 +142,9 @@ export function Experience() {
 
                   {/* Activities */}
                   <div>
-                    <h3 className='font-semibold mb-4'>주요 활동</h3>
+                    <h3 className='font-semibold mb-4'>
+                      {t('labels.activities')}
+                    </h3>
 
                     <ul className='space-y-3'>
                       {activities.map((activity, index) => (
@@ -150,7 +152,7 @@ export function Experience() {
                           key={index}
                           className='flex items-start gap-3 text-sm text-muted-foreground leading-relaxed'
                         >
-                          <span className='mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0' />
+                          <span className='mt-2 w-1.5 h-1.5 rounded-full bg-point shrink-0' />
                           <span>{activity}</span>
                         </li>
                       ))}
@@ -161,7 +163,9 @@ export function Experience() {
 
                   {/* Achievements */}
                   <div>
-                    <h3 className='font-semibold mb-4'>성과</h3>
+                    <h3 className='font-semibold mb-4'>
+                      {t('labels.achievements')}
+                    </h3>
 
                     <ul className='space-y-3'>
                       {achievements.map((achievement, index) => (
@@ -169,7 +173,7 @@ export function Experience() {
                           key={index}
                           className='flex items-start gap-3 text-sm'
                         >
-                          <span className='mt-2 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0' />
+                          <span className='mt-2 w-1.5 h-1.5 rounded-full bg-point shrink-0' />
 
                           <span className='font-medium'>{achievement}</span>
                         </li>
