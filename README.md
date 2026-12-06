@@ -92,6 +92,6 @@ pnpm build     # 배포용 빌드
 
 ## Contact
 
-- Email: chuyejin0403@naver.com
+- Email: chuyejin403@gmail.com
 - GitHub: https://github.com/chuyejinn
 - Portfolio: https://my-dev-portfolio-one-omega.vercel.app

@@ -27,7 +27,7 @@ export type Messages = typeof koMessages;
 
 export const LINKS = {
   github: 'https://github.com/chuyejinn',
-  email: 'chuyejin0403@naver.com',
+  email: 'chuyejin403@gmail.com',
 };
 
 const blank: CodeLine = [];
