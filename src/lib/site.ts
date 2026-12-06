@@ -1,6 +1,6 @@
 export const RESUME_PATH = '/resume/yejin-chu-resume.pdf';
-/** Resume buttons stay hidden until the PDF exists at RESUME_PATH; flip to true after adding it. */
-export const RESUME_AVAILABLE = true;
+/** No PDF is published yet: the buttons show a notice instead. Add the file at RESUME_PATH and set this to true. */
+export const RESUME_AVAILABLE = false;
 export const GITHUB_URL = 'https://github.com/chuyejinn';
 export const EMAIL = 'chuyejin0403@naver.com';
 

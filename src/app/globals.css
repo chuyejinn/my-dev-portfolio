@@ -2624,6 +2624,32 @@ button {
   color: var(--on-field-soft);
 }
 
+/* ---------- toast (resume notice) ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 120;
+  max-width: calc(100vw - 40px);
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: toast-in 360ms var(--ease-out) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+
 /* ---------- not found ---------- */
 
 .lost {

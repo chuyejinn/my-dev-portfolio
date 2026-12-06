@@ -40,7 +40,8 @@
     "menu": "메뉴",
     "darkMode": "다크 모드로 보기",
     "lightMode": "라이트 모드로 보기",
-    "capabilities": "역량"
+    "capabilities": "역량",
+    "resumeMissing": "현재 다운받을 수 있는 이력서 파일이 없습니다."
   },
   "hero": {
     "name": "추예진",

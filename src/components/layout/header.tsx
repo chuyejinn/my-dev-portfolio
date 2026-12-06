@@ -7,7 +7,7 @@ import { CodeXml, Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useLocaleSwitch } from '@/lib/use-locale-switch';
 import { useFocusMode } from '@/lib/focus-mode';
-import { RESUME_AVAILABLE, RESUME_PATH } from '@/lib/site';
+import { ResumeButton } from '@/components/common/resume-button';
 
 const noopSubscribe = () => () => {};
 
@@ -113,11 +113,7 @@ export function Header() {
             </button>
           </div>
 
-          {RESUME_AVAILABLE && (
-            <a className='btn btn--sm' href={RESUME_PATH} download>
-              {t('resume')}
-            </a>
-          )}
+          <ResumeButton className='btn btn--sm'>{t('resume')}</ResumeButton>
         </nav>
       </div>
 
@@ -135,13 +131,11 @@ export function Header() {
               </a>
             </li>
           ))}
-          {RESUME_AVAILABLE && (
-            <li>
-              <a href={RESUME_PATH} download onClick={() => setMenuOpen(false)}>
-                {t('resume')}
-              </a>
-            </li>
-          )}
+          <li>
+            <ResumeButton onNavigate={() => setMenuOpen(false)}>
+              {t('resume')}
+            </ResumeButton>
+          </li>
         </ul>
       </div>
     </header>

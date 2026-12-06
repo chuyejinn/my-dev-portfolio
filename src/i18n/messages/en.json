@@ -39,7 +39,8 @@
     "menu": "Menu",
     "darkMode": "Switch to dark mode",
     "lightMode": "Switch to light mode",
-    "capabilities": "Strengths"
+    "capabilities": "Strengths",
+    "resumeMissing": "No résumé file is available to download right now."
   },
   "hero": {
     "name": "Yejin Chu",

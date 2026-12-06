@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl';
+import { ResumeButton } from '@/components/common/resume-button';
 import { ArrowDown } from 'lucide-react';
 import { EmailButton } from '@/components/common/email-button';
-import { GITHUB_URL, RESUME_AVAILABLE, RESUME_PATH } from '@/lib/site';
+import { GITHUB_URL } from '@/lib/site';
 
 /**
  * Who she is, in one screen: name and role on the left, what she does and the
@@ -28,12 +29,10 @@ export function Hero() {
         <div className='hero__side'>
           <p className='hero__desc rise rise--3'>{t('description')}</p>
           <div className='hero__actions rise rise--4'>
-            {RESUME_AVAILABLE && (
-              <a className='btn' href={RESUME_PATH} download>
-                {t('downloadResume')}
-                <small>PDF</small>
-              </a>
-            )}
+            <ResumeButton className='btn'>
+              {t('downloadResume')}
+              <small>PDF</small>
+            </ResumeButton>
             <span className='hero__links'>
               <a
                 className='textlink'
