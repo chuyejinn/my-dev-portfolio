@@ -398,6 +398,21 @@
         "keyLabel": "Weather-condition routine tests matched",
         "gallery": [
           {
+            "src": "/images/projects/olive_you/architecture.png",
+            "alt": "OLIVE YOU system architecture: input, analyze, decide, output, with my parts — skin analysis, weather via Tool Calling, routine decision, mobile screens",
+            "caption": "System architecture · input → analyze → decide → output, orange = my parts"
+          },
+          {
+            "src": "/images/projects/olive_you/user-flow.png",
+            "alt": "OLIVE YOU user flow in five steps: photo and location input, skin and weather analysis, 7-day pattern analysis, routine decision, report",
+            "caption": "User flow · five steps from input to the daily report"
+          },
+          {
+            "src": "/images/projects/olive_you/app-screens-mobile.png",
+            "alt": "OLIVE YOU app on four phone screens: home skin environment, skin report, daily routine, 7-day log",
+            "caption": "App screens · home, skin report, daily routine, 7-day log"
+          },
+          {
             "src": "/images/projects/olive_you/service-flow.png",
             "alt": "OLIVE YOU service flow: input, analyze, decide, output, highlighting my modules — skin analysis, weather lookup, routine decision, mobile UI",
             "caption": "Service flow · my parts: skin analysis, weather via Tool Calling, routine decision, mobile UI"

@@ -399,6 +399,21 @@
         "keyLabel": "날씨 조건별 루틴 판단 테스트 일치",
         "gallery": [
           {
+            "src": "/images/projects/olive_you/architecture.png",
+            "alt": "OLIVE YOU 시스템 아키텍처. 입력, 분석, 결정, 출력 단계와 내가 맡은 피부 분석, 날씨 조회(Tool Calling), 루틴 결정, 모바일 화면",
+            "caption": "시스템 아키텍처 · 입력 → 분석 → 결정 → 출력, 주황이 내 담당"
+          },
+          {
+            "src": "/images/projects/olive_you/user-flow.png",
+            "alt": "OLIVE YOU 사용자 흐름 5단계: 사진·지역 입력, 피부·날씨 분석, 7일 패턴 분석, 루틴 결정, 리포트 확인",
+            "caption": "사용자 흐름 · 입력부터 하루 리포트까지 5단계"
+          },
+          {
+            "src": "/images/projects/olive_you/app-screens-mobile.png",
+            "alt": "휴대폰 화면 네 개에 담은 OLIVE YOU 앱: 홈 피부 환경, 피부 리포트, 하루 루틴, 7일 기록",
+            "caption": "앱 화면 · 홈, 피부 리포트, 하루 루틴, 7일 기록"
+          },
+          {
             "src": "/images/projects/olive_you/service-flow.png",
             "alt": "OLIVE YOU 서비스 흐름도. 입력, 분석, 결정, 출력 단계와 내가 맡은 피부 분석, 날씨 조회, 루틴 결정, 모바일 UI 디자인 모듈",
             "caption": "서비스 흐름 · 내 담당: 피부 분석, 날씨 조회(Tool Calling), 루틴 결정, 모바일 UI"
