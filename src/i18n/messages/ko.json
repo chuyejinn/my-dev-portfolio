@@ -391,9 +391,9 @@
         },
         "github": "https://github.com/chuyejinn/olive_you",
         "images": [
-          "/images/projects/olive_you/service-flow.png",
-          "/images/projects/olive_you/app-screens-1.png",
-          "/images/projects/olive_you/app-screens-2.png"
+          "/images/projects/olive_you/architecture.png",
+          "/images/projects/olive_you/user-flow.png",
+          "/images/projects/olive_you/app-screens-mobile.png"
         ],
         "keyFigure": "10/10",
         "keyLabel": "날씨 조건별 루틴 판단 테스트 일치",
@@ -412,21 +412,6 @@
             "src": "/images/projects/olive_you/app-screens-mobile.png",
             "alt": "휴대폰 화면 네 개에 담은 OLIVE YOU 앱: 홈 피부 환경, 피부 리포트, 하루 루틴, 7일 기록",
             "caption": "앱 화면 · 홈, 피부 리포트, 하루 루틴, 7일 기록"
-          },
-          {
-            "src": "/images/projects/olive_you/service-flow.png",
-            "alt": "OLIVE YOU 서비스 흐름도. 입력, 분석, 결정, 출력 단계와 내가 맡은 피부 분석, 날씨 조회, 루틴 결정, 모바일 UI 디자인 모듈",
-            "caption": "서비스 흐름 · 내 담당: 피부 분석, 날씨 조회(Tool Calling), 루틴 결정, 모바일 UI"
-          },
-          {
-            "src": "/images/projects/olive_you/app-screens-1.png",
-            "alt": "OLIVE YOU 앱 화면 세 장: 홈 입력, 피부 상태 리포트, 맞춤 루틴",
-            "caption": "앱 화면 ① · 홈 입력 → 피부 상태 → 맞춤 루틴"
-          },
-          {
-            "src": "/images/projects/olive_you/app-screens-2.png",
-            "alt": "OLIVE YOU 앱 화면 두 번째 묶음",
-            "caption": "앱 화면 ②"
           }
         ]
       }

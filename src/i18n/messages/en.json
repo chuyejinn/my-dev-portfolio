@@ -390,9 +390,9 @@
         },
         "github": "https://github.com/chuyejinn/olive_you",
         "images": [
-          "/images/projects/olive_you/service-flow.png",
-          "/images/projects/olive_you/app-screens-1.png",
-          "/images/projects/olive_you/app-screens-2.png"
+          "/images/projects/olive_you/architecture.png",
+          "/images/projects/olive_you/user-flow.png",
+          "/images/projects/olive_you/app-screens-mobile.png"
         ],
         "keyFigure": "10/10",
         "keyLabel": "Weather-condition routine tests matched",
@@ -411,21 +411,6 @@
             "src": "/images/projects/olive_you/app-screens-mobile.png",
             "alt": "OLIVE YOU app on four phone screens: home skin environment, skin report, daily routine, 7-day log",
             "caption": "App screens · home, skin report, daily routine, 7-day log"
-          },
-          {
-            "src": "/images/projects/olive_you/service-flow.png",
-            "alt": "OLIVE YOU service flow: input, analyze, decide, output, highlighting my modules — skin analysis, weather lookup, routine decision, mobile UI",
-            "caption": "Service flow · my parts: skin analysis, weather via Tool Calling, routine decision, mobile UI"
-          },
-          {
-            "src": "/images/projects/olive_you/app-screens-1.png",
-            "alt": "Three OLIVE YOU app screens: home input, skin report, personalized routine",
-            "caption": "App screens ① · input → skin status → routine"
-          },
-          {
-            "src": "/images/projects/olive_you/app-screens-2.png",
-            "alt": "Second set of OLIVE YOU app screens",
-            "caption": "App screens ②"
           }
         ]
       }
