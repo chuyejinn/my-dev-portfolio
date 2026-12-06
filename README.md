@@ -78,11 +78,9 @@ Spring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연�
 이력서 PDF는 현재 준비 중입니다. 버튼을 누르면 안내 문구가 뜹니다.
 파일을 `public/resume/yejin-chu-resume.pdf`에 넣고 `src/lib/site.ts`의 `RESUME_AVAILABLE`을 `true`로 바꾸면 다운로드가 동작합니다.
 
-## 참고 및 출처
+## 출처
 
-- **시작 템플릿**: [junh0328/my-dev-portfolio](https://github.com/junh0328/my-dev-portfolio) (JUNHEE LEE 님)에서 시작했습니다. 다국어·다크 모드의 기본 구조를 이 템플릿에서 가져왔고, 화면 디자인과 장식 효과(유체 배경, 리퀴드 글래스 등)는 리디자인하면서 모두 새로 바꿨습니다.
-- **참고 사이트**: [wjdtjddjq123.github.io](https://wjdtjddjq123.github.io/#/) — 지구본 언어 전환 버튼과 첫 진입 애니메이션 아이디어를 참고했습니다.
-- **직접 만든 부분**: 내용 전체, 흰색·검정·주황 디자인 시스템, 핵심 역량 섹션과 숫자 시각화, 프로젝트 상세 창, VS Code 보기 모드, Blur 집중 모드, 영문 번역, OLIVE YOU 서비스 흐름도와 앱 화면 이미지.
+오픈소스 포트폴리오 템플릿([junh0328/my-dev-portfolio](https://github.com/junh0328/my-dev-portfolio))에서 시작해, 디자인과 내용을 모두 새로 만들었습니다.
 
 ## 실행 방법
 
