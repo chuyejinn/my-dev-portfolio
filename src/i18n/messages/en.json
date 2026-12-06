@@ -31,7 +31,15 @@
     "education": "Education",
     "contact": "Contact",
     "switchLanguage": "한국어로 보기",
-    "ideView": "View as VS Code"
+    "ideView": "View as VS Code",
+    "skillsEducation": "Skills & Education",
+    "resume": "Résumé PDF",
+    "skip": "Skip to content",
+    "home": "Back to top",
+    "menu": "Menu",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "capabilities": "Strengths"
   },
   "hero": {
     "name": "Yejin Chu",
@@ -62,7 +70,80 @@
         "label": "Student council",
         "detail": "From deputy manager to president"
       }
-    ]
+    ],
+    "downloadResume": "Download résumé",
+    "flowTitle": "HOSPIN backend, from design to deployment",
+    "flowSource": "HOSPIN · 2025.03–2025.11",
+    "flow": [
+      {
+        "label": "Data design",
+        "value": "MySQL·JPA",
+        "note": "Users, bookings, medical records",
+        "target": "hospin"
+      },
+      {
+        "label": "REST API",
+        "value": "19",
+        "note": "Auth, booking, records, recommendation",
+        "target": "hospin-gallery"
+      },
+      {
+        "label": "JWT auth",
+        "value": "0.7s → 0.5s",
+        "note": "Removed duplicate permission lookups",
+        "target": "hospin-solving"
+      },
+      {
+        "label": "Booking & records",
+        "value": "Create·Read·Cancel",
+        "note": "Features split by role",
+        "target": "hospin-tasks"
+      },
+      {
+        "label": "Deployment",
+        "value": "EC2·RDS",
+        "note": "Running on AWS",
+        "target": "hospin-tasks"
+      }
+    ],
+    "core": {
+      "title": "Core strengths",
+      "hint": "Select one to see the proof",
+      "rows": [
+        {
+          "title": "Backend API design & deployment",
+          "value": "19",
+          "unit": "REST APIs",
+          "source": "HOSPIN",
+          "desc": "Owned the backend from data design through JWT auth and booking to deployment on AWS EC2·RDS.",
+          "target": "hospin"
+        },
+        {
+          "title": "Request-flow analysis & performance",
+          "value": "30%",
+          "unit": "faster authentication",
+          "source": "HOSPIN · 0.7s → 0.5s",
+          "desc": "Traced requests and logs step by step and removed duplicate user lookups in permission checks.",
+          "target": "hospin-solving"
+        },
+        {
+          "title": "LLM feature integration",
+          "value": "10/10",
+          "unit": "weather-condition tests matched",
+          "source": "OLIVE YOU",
+          "desc": "Connected free-text locations to weather and air-quality API calls with OpenAI Tool Calling.",
+          "target": "olive_you"
+        },
+        {
+          "title": "Running a service for real users",
+          "value": "300+",
+          "unit": "participants",
+          "source": "Festival web app",
+          "desc": "Planned, built, shipped by QR code and ran it on site on my own.",
+          "target": "festival-test"
+        }
+      ]
+    }
   },
   "about": {
     "title": "About",
@@ -128,12 +209,13 @@
           ],
           "images": []
         }
-      ]
+      ],
+      "lead": "Rather than patching where a problem shows up, I look at how requests and data move through the whole service first."
     }
   },
   "experience": {
     "title": "Experience",
-    "subtitle": "Four years in the student council taught me how to run events and coordinate between people.",
+    "subtitle": "The AI course I'm in now, and four years of student council.",
     "studentCouncil": {
       "name": "College of Engineering Student Council",
       "period": "4 years",
@@ -171,6 +253,23 @@
       "roles": "Roles",
       "activities": "Key Activities",
       "achievements": "Achievements"
+    },
+    "course": {
+      "name": "NVIDIA AI CAMPUS",
+      "program": "AI Core Engineer AX Course",
+      "status": "In progress",
+      "period": "Completing 2027.04",
+      "desc": "Adding AI on top of my backend experience — learning to turn LLMs into working service features.",
+      "studyLabel": "Learning",
+      "study": [
+        "LLM",
+        "AI Agent",
+        "Computer Vision",
+        "RAG"
+      ],
+      "outputLabel": "Output",
+      "output": "OLIVE YOU team project (4 people · 3 days)",
+      "outputTarget": "olive_you"
     }
   },
   "projects": {
@@ -232,7 +331,31 @@
           "/images/projects/hospin/recommend.png",
           "/images/projects/hospin/swagger.png",
           "/images/projects/hospin/recommend-api.png"
-        ]
+        ],
+        "gallery": [
+          {
+            "src": "/images/projects/hospin/swagger.png",
+            "alt": "HOSPIN Swagger docs listing APIs by controller: reservations, medical records, auth, AI recommendation, admin",
+            "caption": "Swagger docs · 19 REST APIs grouped by controller"
+          },
+          {
+            "src": "/images/projects/hospin/recommend-api.png",
+            "alt": "Swagger run of /ai/recommend sending a symptom list and receiving a recommended department",
+            "caption": "/ai/recommend · recommends a department from symptoms"
+          },
+          {
+            "src": "/images/projects/hospin/recommend.png",
+            "alt": "Service screen where choosing symptoms shows a recommended department and a booking button",
+            "caption": "Service screen · from recommendation to booking"
+          },
+          {
+            "src": "/images/projects/hospin/reservation.png",
+            "alt": "Online booking screen with a calendar for picking a visit time",
+            "caption": "Service screen · step-by-step online booking"
+          }
+        ],
+        "keyFigure": "0.7s → 0.5s",
+        "keyLabel": "Auth processing time"
       },
       "olive_you": {
         "title": "OLIVE YOU",
@@ -269,10 +392,41 @@
           "/images/projects/olive_you/service-flow.png",
           "/images/projects/olive_you/app-screens-1.png",
           "/images/projects/olive_you/app-screens-2.png"
+        ],
+        "keyFigure": "10/10",
+        "keyLabel": "Weather-condition routine tests matched",
+        "gallery": [
+          {
+            "src": "/images/projects/olive_you/service-flow.png",
+            "alt": "OLIVE YOU service flow: input, analyze, decide, output, highlighting my modules — skin analysis, weather lookup, routine decision, mobile UI",
+            "caption": "Service flow · my parts: skin analysis, weather via Tool Calling, routine decision, mobile UI"
+          },
+          {
+            "src": "/images/projects/olive_you/app-screens-1.png",
+            "alt": "Three OLIVE YOU app screens: home input, skin report, personalized routine",
+            "caption": "App screens ① · input → skin status → routine"
+          },
+          {
+            "src": "/images/projects/olive_you/app-screens-2.png",
+            "alt": "Second set of OLIVE YOU app screens",
+            "caption": "App screens ②"
+          }
         ]
       }
     },
-    "imageAlt": "{title} project screenshot {index}"
+    "imageAlt": "{title} project screenshot {index}",
+    "subtitle": "One project where I owned the backend from design to deployment, and one where I turned an LLM into a working feature.",
+    "labels": {
+      "period": "Period",
+      "role": "Role",
+      "team": "Team",
+      "tech": "Stack",
+      "close": "Close",
+      "prev": "Previous image",
+      "next": "Next image",
+      "gallery": "Docs and screens",
+      "slide": "{current} / {total}"
+    }
   },
   "personalProjects": {
     "title": "Side Projects",
@@ -283,7 +437,12 @@
         "description": "A personality-based recommendation web app I planned and built for visitors to a booth at the school festival",
         "role": "Planning · Development · Operation",
         "period": "2025.05",
-        "tech": ["Spring Boot", "Thymeleaf", "JavaScript", "Netlify"],
+        "tech": [
+          "Spring Boot",
+          "Thymeleaf",
+          "JavaScript",
+          "Netlify"
+        ],
         "features": [
           "Recommends one of 16 types from 8 festival-themed questions with 4 choices each",
           "Shared via QR code, with 300+ participants during the festival"
@@ -313,7 +472,10 @@
       "techStack": "Tech Stack",
       "achievements": "Results",
       "viewGithub": "View project on GitHub"
-    }
+    },
+    "figure": "300+",
+    "figureLabel": "People who joined via QR during the festival",
+    "figureSource": "2025.05 school festival booth · QR"
   },
   "skills": {
     "title": "Skills",
@@ -321,27 +483,52 @@
     "categories": {
       "backend": {
         "title": "Backend",
-        "items": ["Java 17", "Spring Boot 3", "JPA", "Gradle"]
+        "items": [
+          "Java 17",
+          "Spring Boot 3",
+          "JPA",
+          "Gradle"
+        ]
       },
       "database": {
         "title": "Database",
-        "items": ["MySQL", "H2"]
+        "items": [
+          "MySQL",
+          "H2"
+        ]
       },
       "api": {
         "title": "API & Security",
-        "items": ["REST API", "JWT", "Swagger"]
+        "items": [
+          "REST API",
+          "JWT",
+          "Swagger"
+        ]
       },
       "ai": {
         "title": "AI & LLM",
-        "items": ["OpenAI API", "Tool Calling", "Python", "Gradio"]
+        "items": [
+          "OpenAI API",
+          "Tool Calling",
+          "Python",
+          "Gradio"
+        ]
       },
       "devops": {
         "title": "DevOps",
-        "items": ["AWS EC2", "AWS RDS", "Docker"]
+        "items": [
+          "AWS EC2",
+          "AWS RDS",
+          "Docker"
+        ]
       },
       "tools": {
         "title": "Tools",
-        "items": ["Git", "GitHub", "IntelliJ IDEA"]
+        "items": [
+          "Git",
+          "GitHub",
+          "IntelliJ IDEA"
+        ]
       }
     }
   },
@@ -400,7 +587,13 @@
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "If you have any questions or would like to talk, feel free to reach out."
+    "subtitle": "If you have any questions or would like to talk, feel free to reach out.",
+    "closing": "A backend developer who follows the whole flow and sees it through.",
+    "resume": "Download résumé",
+    "emailLabel": "Email",
+    "githubLabel": "GitHub",
+    "email": "chuyejin0403@naver.com",
+    "github": "github.com/chuyejinn"
   },
   "footer": {
     "copyright": "Yejin Chu. All rights reserved."
@@ -422,5 +615,242 @@
     "toggleExplorer": "Toggle explorer",
     "closeTab": "Close {name}",
     "backToScroll": "View the default site"
+  },
+  "skillsEducation": {
+    "title": "Skills & Education"
+  },
+  "viz": {
+    "compare": {
+      "title": "Request flow, compared",
+      "before": "Before",
+      "after": "After",
+      "steps": [
+        "Auth filter",
+        "Permission check",
+        "User lookup",
+        "User lookup (duplicate)",
+        "Booking"
+      ],
+      "duplicateIndex": 3,
+      "removed": "Duplicate lookup removed",
+      "total": "Auth processing time",
+      "note": "The request flow traced during analysis. Step widths are not time proportions."
+    },
+    "tests": {
+      "title": "Routine decision tests by weather condition",
+      "cell": "Condition {n}",
+      "passed": "{passed}/{total} matched",
+      "metricsTitle": "7 metrics read from the face photo",
+      "metrics": [
+        "Redness",
+        "Oiliness",
+        "Texture",
+        "Pores",
+        "Blemishes",
+        "Hydration",
+        "Pigmentation"
+      ]
+    },
+    "festival": {
+      "legend": "One dot = one participant (300+)",
+      "facts": [
+        "8 questions",
+        "4 choices each",
+        "16 types"
+      ]
+    },
+    "ot": {
+      "title": "Freshman orientation",
+      "legend": "One dot = one participant · about 320 · 3 days, 2 nights"
+    }
+  },
+  "capabilities": {
+    "title": "Core strengths",
+    "lead": "Each strength comes with the work and the result that show it.",
+    "tabsLabel": "Choose a strength",
+    "items": [
+      {
+        "key": "backend",
+        "title": "Backend API design & deployment",
+        "sub": "Spring Boot · JPA · AWS",
+        "viz": "arch",
+        "vizCaption": "The path a request takes · HOSPIN backend",
+        "figure": "19",
+        "figureLabel": "REST APIs",
+        "evidence": [
+          {
+            "title": "JWT auth",
+            "desc": "Split access by role: patient, doctor, hospital admin.",
+            "tag": "3 roles",
+            "target": "hospin-tasks"
+          },
+          {
+            "title": "Booking & records",
+            "desc": "Built create, read and cancel for bookings, plus medical records.",
+            "tag": "Create·Read·Cancel",
+            "target": "hospin-tasks"
+          },
+          {
+            "title": "Swagger docs",
+            "desc": "Organized the APIs by controller and wired them to the frontend.",
+            "tag": "19 APIs",
+            "target": "hospin-gallery"
+          },
+          {
+            "title": "AWS deployment",
+            "desc": "Deployed the service on EC2 and RDS.",
+            "tag": "EC2·RDS",
+            "target": "hospin-tasks"
+          }
+        ],
+        "arch": {
+          "client": "Client request",
+          "filter": "JWT auth filter",
+          "controllers": "Controllers",
+          "controllerNames": [
+            "reservation",
+            "medical-record",
+            "auth",
+            "admin",
+            "doctor",
+            "department",
+            "ai-recommend"
+          ],
+          "service": "Service · JPA",
+          "db": "MySQL",
+          "host": "AWS EC2",
+          "dbHost": "AWS RDS"
+        }
+      },
+      {
+        "key": "performance",
+        "title": "Request-flow analysis & performance",
+        "sub": "Logs · request tracing",
+        "viz": "ruler",
+        "vizCaption": "Auth processing time · ruler to scale, traced request flow below",
+        "figure": "30%",
+        "figureLabel": "faster authentication",
+        "evidence": [
+          {
+            "title": "Traced the flow",
+            "desc": "Followed the logs from the auth filter through permission checks to booking.",
+            "tag": "Auth → Permission → Booking",
+            "target": "hospin-solving"
+          },
+          {
+            "title": "Found the cause",
+            "desc": "Found where the same user record was looked up repeatedly.",
+            "tag": "Duplicate lookup",
+            "target": "hospin-solving"
+          },
+          {
+            "title": "Fixed the auth flow",
+            "desc": "Removed the duplicate lookups so booking follows auth cleanly.",
+            "tag": "0.7s → 0.5s",
+            "target": "hospin-solving"
+          }
+        ],
+        "ruler": {
+          "before": "Before",
+          "after": "After",
+          "saved": "−0.2s",
+          "unit": "s",
+          "steps": [
+            "Auth filter",
+            "Permission check",
+            "User lookup",
+            "User lookup (duplicate)",
+            "Booking"
+          ],
+          "duplicateIndex": 3
+        }
+      },
+      {
+        "key": "llm",
+        "title": "LLM feature integration",
+        "sub": "OpenAI Tool Calling · Python",
+        "viz": "toolcall",
+        "vizCaption": "How free text becomes a function call · OLIVE YOU",
+        "figure": "4",
+        "figureLabel": "weather & air signals wired in via Tool Calling",
+        "evidence": [
+          {
+            "title": "Free-text locations",
+            "desc": "Turns any typed place name into coordinates and calls the weather function.",
+            "tag": "Tool Calling",
+            "target": "olive_you-tasks"
+          },
+          {
+            "title": "Fixed output format",
+            "desc": "A strict function schema and forced tool choice keep model output well-formed.",
+            "tag": "Function schema",
+            "target": "olive_you-tasks"
+          },
+          {
+            "title": "Skin metrics to symptoms",
+            "desc": "Rules that turn the skin API's 7 metrics into symptoms.",
+            "tag": "7 metrics",
+            "target": "olive_you-tests"
+          },
+          {
+            "title": "Routine decisions",
+            "desc": "Combines symptoms, weather and 7-day patterns into a routine with reasons.",
+            "tag": "10/10 matched",
+            "target": "olive_you-tests"
+          }
+        ],
+        "tool": {
+          "inputLabel": "User input",
+          "input": "Gangnam Station",
+          "model": "gpt-4.1-mini",
+          "callLabel": "Function call",
+          "call": "fetch_weather(lat, lon)",
+          "api": "Open-Meteo",
+          "data": [
+            "Temperature",
+            "Humidity",
+            "UV",
+            "Fine dust"
+          ],
+          "outputLabel": "Result",
+          "output": "Morning · day · night routine"
+        }
+      },
+      {
+        "key": "operation",
+        "title": "Shipping to real users",
+        "sub": "Planning · shipping · on-site operation",
+        "viz": "dots",
+        "vizCaption": "One dot = one participant · festival web app",
+        "figure": "300+",
+        "figureLabel": "participants",
+        "evidence": [
+          {
+            "title": "Festival web app",
+            "desc": "Planned, built, shipped by QR and ran it on site on my own.",
+            "tag": "300+ people",
+            "target": "festival-test"
+          },
+          {
+            "title": "Test design",
+            "desc": "8 festival questions with 4 choices each, scored into 16 types.",
+            "tag": "8 Qs · 16 types",
+            "target": "festival-test"
+          },
+          {
+            "title": "Freshman orientation",
+            "desc": "Managed on-site flow and safety for a 3-day orientation.",
+            "tag": "~320 people",
+            "target": "experience"
+          },
+          {
+            "title": "4 years of student council",
+            "desc": "Grew from deputy manager to president, running operations and coordination.",
+            "tag": "Deputy → President",
+            "target": "experience"
+          }
+        ]
+      }
+    ]
   }
 }

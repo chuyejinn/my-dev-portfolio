@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-06T14:34:40.403Z",
+        "reason": "Claude: used only by the owner's pre-existing VS Code view (/ide, src/app/vscode.css), which imitates an editor and is outside the portfolio type system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-12-06T15:23:23.349Z",
+        "reason": "Claude: system monospace stack used only for the literal function call fetch_weather(lat, lon) in the OLIVE YOU Tool Calling diagram; craft floor allows mono for real code"
+      }
+    ]
+  }
+}

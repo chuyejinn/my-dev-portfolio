@@ -32,7 +32,15 @@
     "education": "학력",
     "contact": "연락처",
     "switchLanguage": "Switch to English",
-    "ideView": "VS Code 화면으로 보기"
+    "ideView": "VS Code 화면으로 보기",
+    "skillsEducation": "기술·학력",
+    "resume": "이력서 PDF",
+    "skip": "본문으로 건너뛰기",
+    "home": "맨 위로",
+    "menu": "메뉴",
+    "darkMode": "다크 모드로 보기",
+    "lightMode": "라이트 모드로 보기",
+    "capabilities": "역량"
   },
   "hero": {
     "name": "추예진",
@@ -63,7 +71,80 @@
         "label": "학생회 운영",
         "detail": "차장부터 회장까지"
       }
-    ]
+    ],
+    "downloadResume": "이력서 PDF 받기",
+    "flowTitle": "HOSPIN 백엔드, 설계에서 배포까지",
+    "flowSource": "HOSPIN · 2025.03–2025.11",
+    "flow": [
+      {
+        "label": "데이터 설계",
+        "value": "MySQL·JPA",
+        "note": "사용자·예약·진료기록 구조",
+        "target": "hospin"
+      },
+      {
+        "label": "REST API",
+        "value": "19개",
+        "note": "인증·예약·진료기록·추천",
+        "target": "hospin-gallery"
+      },
+      {
+        "label": "JWT 인증",
+        "value": "0.7s → 0.5s",
+        "note": "권한 검증 중복 조회 제거",
+        "target": "hospin-solving"
+      },
+      {
+        "label": "예약·진료기록",
+        "value": "생성·조회·취소",
+        "note": "권한별 기능 분리",
+        "target": "hospin-tasks"
+      },
+      {
+        "label": "배포",
+        "value": "EC2·RDS",
+        "note": "AWS 환경 서비스 운영",
+        "target": "hospin-tasks"
+      }
+    ],
+    "core": {
+      "title": "핵심 역량",
+      "hint": "항목을 누르면 근거로 이동합니다",
+      "rows": [
+        {
+          "title": "백엔드 API 설계·배포",
+          "value": "19",
+          "unit": "개 REST API",
+          "source": "HOSPIN",
+          "desc": "데이터 설계부터 JWT 인증·예약 기능, AWS EC2·RDS 배포까지 백엔드를 전담했습니다.",
+          "target": "hospin"
+        },
+        {
+          "title": "요청 흐름 분석·성능 개선",
+          "value": "30%",
+          "unit": "인증 처리 시간 단축",
+          "source": "HOSPIN · 0.7s → 0.5s",
+          "desc": "요청 흐름과 로그를 단계별로 추적해 권한 검증의 중복 사용자 조회를 없앴습니다.",
+          "target": "hospin-solving"
+        },
+        {
+          "title": "LLM 기능 연동",
+          "value": "10/10",
+          "unit": "날씨 조건 루틴 테스트 일치",
+          "source": "OLIVE YOU",
+          "desc": "OpenAI Tool Calling으로 자연어 지역 입력을 날씨·대기질 API 호출로 연결했습니다.",
+          "target": "olive_you"
+        },
+        {
+          "title": "실사용자 서비스 운영",
+          "value": "300+",
+          "unit": "명 참여",
+          "source": "축제 웹 서비스",
+          "desc": "기획부터 개발, QR 배포, 현장 운영까지 혼자 맡아 실제 사용자에게 제공했습니다.",
+          "target": "festival-test"
+        }
+      ]
+    }
   },
   "about": {
     "title": "소개",
@@ -129,12 +210,13 @@
           ],
           "images": []
         }
-      ]
+      ],
+      "lead": "문제가 생긴 지점만 고치기보다, 요청과 데이터가 처리되는 전체 흐름을 먼저 봅니다."
     }
   },
   "experience": {
     "title": "경험",
-    "subtitle": "4년간 학생회 활동을 이어가며 운영과 조율의 경험을 쌓았습니다.",
+    "subtitle": "지금 이어가고 있는 AI 교육 과정과, 4년간의 학생회 활동입니다.",
     "studentCouncil": {
       "name": "공과대학 학생회",
       "period": "4년간 활동",
@@ -172,6 +254,23 @@
       "roles": "역할",
       "activities": "주요 활동",
       "achievements": "성과"
+    },
+    "course": {
+      "name": "NVIDIA AI CAMPUS",
+      "program": "AI코어 엔지니어 AX과정",
+      "status": "진행 중",
+      "period": "2027.04 수료 예정",
+      "desc": "백엔드 개발 경험 위에 AI 기술을 더해, LLM을 실제 서비스 기능으로 연결하는 방법을 배우고 있습니다.",
+      "studyLabel": "학습",
+      "study": [
+        "LLM",
+        "AI Agent",
+        "Computer Vision",
+        "RAG"
+      ],
+      "outputLabel": "결과물",
+      "output": "OLIVE YOU 팀 프로젝트 (4인 · 3일)",
+      "outputTarget": "olive_you"
     }
   },
   "projects": {
@@ -233,7 +332,31 @@
           "/images/projects/hospin/recommend.png",
           "/images/projects/hospin/swagger.png",
           "/images/projects/hospin/recommend-api.png"
-        ]
+        ],
+        "gallery": [
+          {
+            "src": "/images/projects/hospin/swagger.png",
+            "alt": "HOSPIN Swagger 문서 화면. 예약, 진료기록, 인증, AI 추천, 관리자 컨트롤러별 API 목록",
+            "caption": "Swagger 문서 · 19개 REST API를 컨트롤러별로 정리"
+          },
+          {
+            "src": "/images/projects/hospin/recommend-api.png",
+            "alt": "/ai/recommend 엔드포인트에 증상 목록을 보내고 추천 진료과를 응답받는 Swagger 실행 화면",
+            "caption": "/ai/recommend · 증상 목록을 받아 진료과를 추천하는 API"
+          },
+          {
+            "src": "/images/projects/hospin/recommend.png",
+            "alt": "증상을 선택하면 추천 진료과와 예약 연결 버튼이 나오는 서비스 화면",
+            "caption": "서비스 화면 · 진료과 추천에서 예약으로 연결"
+          },
+          {
+            "src": "/images/projects/hospin/reservation.png",
+            "alt": "달력에서 진료 일시를 고르는 온라인 예약 화면",
+            "caption": "서비스 화면 · 단계별 온라인 예약"
+          }
+        ],
+        "keyFigure": "0.7s → 0.5s",
+        "keyLabel": "인증 처리 시간"
       },
       "olive_you": {
         "title": "OLIVE YOU",
@@ -270,10 +393,41 @@
           "/images/projects/olive_you/service-flow.png",
           "/images/projects/olive_you/app-screens-1.png",
           "/images/projects/olive_you/app-screens-2.png"
+        ],
+        "keyFigure": "10/10",
+        "keyLabel": "날씨 조건별 루틴 판단 테스트 일치",
+        "gallery": [
+          {
+            "src": "/images/projects/olive_you/service-flow.png",
+            "alt": "OLIVE YOU 서비스 흐름도. 입력, 분석, 결정, 출력 단계와 내가 맡은 피부 분석, 날씨 조회, 루틴 결정, 모바일 UI 디자인 모듈",
+            "caption": "서비스 흐름 · 내 담당: 피부 분석, 날씨 조회(Tool Calling), 루틴 결정, 모바일 UI"
+          },
+          {
+            "src": "/images/projects/olive_you/app-screens-1.png",
+            "alt": "OLIVE YOU 앱 화면 세 장: 홈 입력, 피부 상태 리포트, 맞춤 루틴",
+            "caption": "앱 화면 ① · 홈 입력 → 피부 상태 → 맞춤 루틴"
+          },
+          {
+            "src": "/images/projects/olive_you/app-screens-2.png",
+            "alt": "OLIVE YOU 앱 화면 두 번째 묶음",
+            "caption": "앱 화면 ②"
+          }
         ]
       }
     },
-    "imageAlt": "{title} 프로젝트 화면 {index}"
+    "imageAlt": "{title} 프로젝트 화면 {index}",
+    "subtitle": "백엔드를 처음부터 배포까지 맡은 프로젝트와, LLM을 서비스 기능으로 연결한 프로젝트입니다.",
+    "labels": {
+      "period": "기간",
+      "role": "역할",
+      "team": "형태",
+      "tech": "기술",
+      "close": "닫기",
+      "prev": "이전 이미지",
+      "next": "다음 이미지",
+      "gallery": "문서와 화면",
+      "slide": "{current} / {total}"
+    }
   },
   "personalProjects": {
     "title": "사이드 프로젝트",
@@ -284,7 +438,12 @@
         "description": "학교 축제 부스 참여자를 위해 직접 기획하고 제작한 성격유형 기반 추천 웹 서비스",
         "role": "기획 · 개발 · 운영",
         "period": "2025.05",
-        "tech": ["Spring Boot", "Thymeleaf", "JavaScript", "Netlify"],
+        "tech": [
+          "Spring Boot",
+          "Thymeleaf",
+          "JavaScript",
+          "Netlify"
+        ],
         "features": [
           "축제 상황 8문항 · 4지선다 응답으로 16가지 유형 결과 추천",
           "QR로 배포해 축제 기간 300명 이상 참여"
@@ -314,7 +473,10 @@
       "techStack": "기술 스택",
       "achievements": "성과",
       "viewGithub": "GitHub에서 프로젝트 보기"
-    }
+    },
+    "figure": "300+",
+    "figureLabel": "축제 기간 QR로 참여한 사람",
+    "figureSource": "2025.05 학교 축제 부스 · QR 배포"
   },
   "skills": {
     "title": "기술",
@@ -322,27 +484,52 @@
     "categories": {
       "backend": {
         "title": "Backend",
-        "items": ["Java 17", "Spring Boot 3", "JPA", "Gradle"]
+        "items": [
+          "Java 17",
+          "Spring Boot 3",
+          "JPA",
+          "Gradle"
+        ]
       },
       "database": {
         "title": "Database",
-        "items": ["MySQL", "H2"]
+        "items": [
+          "MySQL",
+          "H2"
+        ]
       },
       "api": {
         "title": "API & Security",
-        "items": ["REST API", "JWT", "Swagger"]
+        "items": [
+          "REST API",
+          "JWT",
+          "Swagger"
+        ]
       },
       "ai": {
         "title": "AI & LLM",
-        "items": ["OpenAI API", "Tool Calling", "Python", "Gradio"]
+        "items": [
+          "OpenAI API",
+          "Tool Calling",
+          "Python",
+          "Gradio"
+        ]
       },
       "devops": {
         "title": "DevOps",
-        "items": ["AWS EC2", "AWS RDS", "Docker"]
+        "items": [
+          "AWS EC2",
+          "AWS RDS",
+          "Docker"
+        ]
       },
       "tools": {
         "title": "Tools",
-        "items": ["Git", "GitHub", "IntelliJ IDEA"]
+        "items": [
+          "Git",
+          "GitHub",
+          "IntelliJ IDEA"
+        ]
       }
     }
   },
@@ -401,7 +588,13 @@
   },
   "contact": {
     "title": "연락처",
-    "subtitle": "궁금한 점이나 함께 이야기하고 싶은 내용이 있다면 편하게 연락해주세요."
+    "subtitle": "궁금한 점이나 함께 이야기하고 싶은 내용이 있다면 편하게 연락해주세요.",
+    "closing": "서비스 흐름을 이해하고, 끝까지 만들어내는 백엔드 개발자입니다.",
+    "resume": "이력서 PDF 받기",
+    "emailLabel": "이메일",
+    "githubLabel": "GitHub",
+    "email": "chuyejin0403@naver.com",
+    "github": "github.com/chuyejinn"
   },
   "footer": {
     "copyright": "Yejin Chu. All rights reserved."
@@ -423,5 +616,242 @@
     "toggleExplorer": "탐색기 열기/닫기",
     "closeTab": "{name} 닫기",
     "backToScroll": "기본 화면으로 보기"
+  },
+  "skillsEducation": {
+    "title": "기술·학력"
+  },
+  "viz": {
+    "compare": {
+      "title": "요청 흐름 비교",
+      "before": "개선 전",
+      "after": "개선 후",
+      "steps": [
+        "인증 필터",
+        "권한 검증",
+        "사용자 조회",
+        "사용자 조회 (중복)",
+        "예약 처리"
+      ],
+      "duplicateIndex": 3,
+      "removed": "중복 조회 제거",
+      "total": "인증 처리 시간",
+      "note": "분석 과정에서 확인한 요청 흐름입니다. 단계 칸의 폭은 시간 비율이 아닙니다."
+    },
+    "tests": {
+      "title": "날씨 조건별 루틴 판단 테스트",
+      "cell": "조건 {n}",
+      "passed": "{passed}/{total} 일치",
+      "metricsTitle": "피부 사진에서 읽는 7가지 지표",
+      "metrics": [
+        "붉은기",
+        "유분",
+        "피부결",
+        "모공",
+        "잡티",
+        "수분 지표",
+        "색소"
+      ]
+    },
+    "festival": {
+      "legend": "점 하나 = 참여자 1명 (300명 이상)",
+      "facts": [
+        "8문항",
+        "4지선다",
+        "16가지 유형"
+      ]
+    },
+    "ot": {
+      "title": "신입생 OT 참여 규모",
+      "legend": "점 하나 = 참여자 1명 · 약 320명 · 2박 3일"
+    }
+  },
+  "capabilities": {
+    "title": "핵심 역량",
+    "lead": "역량마다 어떤 작업에서, 어떤 결과로 확인했는지 함께 정리했습니다.",
+    "tabsLabel": "역량 선택",
+    "items": [
+      {
+        "key": "backend",
+        "title": "백엔드 API 설계·배포",
+        "sub": "Spring Boot · JPA · AWS",
+        "viz": "arch",
+        "vizCaption": "요청이 지나가는 길 · HOSPIN 백엔드 구조",
+        "figure": "19",
+        "figureLabel": "개 REST API",
+        "evidence": [
+          {
+            "title": "JWT 인증·인가",
+            "desc": "환자·의사·병원 관리자 역할별로 접근 권한을 나눴습니다.",
+            "tag": "역할 3개",
+            "target": "hospin-tasks"
+          },
+          {
+            "title": "예약·진료기록 기능",
+            "desc": "예약 생성·조회·취소와 진료기록 관리를 구현했습니다.",
+            "tag": "생성·조회·취소",
+            "target": "hospin-tasks"
+          },
+          {
+            "title": "Swagger 문서화",
+            "desc": "API를 컨트롤러별로 정리해 프론트엔드와 연동했습니다.",
+            "tag": "API 19개",
+            "target": "hospin-gallery"
+          },
+          {
+            "title": "AWS 배포",
+            "desc": "EC2와 RDS 환경에 서비스를 배포했습니다.",
+            "tag": "EC2·RDS",
+            "target": "hospin-tasks"
+          }
+        ],
+        "arch": {
+          "client": "클라이언트 요청",
+          "filter": "JWT 인증 필터",
+          "controllers": "컨트롤러",
+          "controllerNames": [
+            "reservation",
+            "medical-record",
+            "auth",
+            "admin",
+            "doctor",
+            "department",
+            "ai-recommend"
+          ],
+          "service": "서비스 · JPA",
+          "db": "MySQL",
+          "host": "AWS EC2",
+          "dbHost": "AWS RDS"
+        }
+      },
+      {
+        "key": "performance",
+        "title": "요청 흐름 분석·성능 개선",
+        "sub": "로그 · 요청 흐름 추적",
+        "viz": "ruler",
+        "vizCaption": "인증 처리 시간 · 눈금은 실제 비율, 아래는 추적한 요청 흐름",
+        "figure": "30%",
+        "figureLabel": "인증 처리 시간 단축",
+        "evidence": [
+          {
+            "title": "요청 흐름 추적",
+            "desc": "인증 필터부터 권한 검증, 예약 처리까지 로그를 단계별로 따라갔습니다.",
+            "tag": "인증 → 권한 → 예약",
+            "target": "hospin-solving"
+          },
+          {
+            "title": "원인 확인",
+            "desc": "같은 사용자 정보를 반복 조회하는 지점을 찾았습니다.",
+            "tag": "중복 조회",
+            "target": "hospin-solving"
+          },
+          {
+            "title": "인증 흐름 개선",
+            "desc": "권한 검증의 중복 조회를 없애 예약 로직까지 자연스럽게 이어지게 했습니다.",
+            "tag": "0.7s → 0.5s",
+            "target": "hospin-solving"
+          }
+        ],
+        "ruler": {
+          "before": "개선 전",
+          "after": "개선 후",
+          "saved": "−0.2s",
+          "unit": "초",
+          "steps": [
+            "인증 필터",
+            "권한 검증",
+            "사용자 조회",
+            "사용자 조회 (중복)",
+            "예약 처리"
+          ],
+          "duplicateIndex": 3
+        }
+      },
+      {
+        "key": "llm",
+        "title": "LLM 기능 연동",
+        "sub": "OpenAI Tool Calling · Python",
+        "viz": "toolcall",
+        "vizCaption": "자연어 입력이 함수 호출로 바뀌는 과정 · OLIVE YOU",
+        "figure": "4종",
+        "figureLabel": "날씨·대기질 데이터를 Tool Calling으로 연결",
+        "evidence": [
+          {
+            "title": "자연어 지역 입력",
+            "desc": "자유롭게 입력한 지역명을 위경도로 바꿔 날씨 조회 함수를 호출합니다.",
+            "tag": "Tool Calling",
+            "target": "olive_you-tasks"
+          },
+          {
+            "title": "응답 형식 고정",
+            "desc": "엄격한 함수 스키마와 호출 강제 설정으로 모델 응답을 정해진 형식으로 고정했습니다.",
+            "tag": "함수 스키마",
+            "target": "olive_you-tasks"
+          },
+          {
+            "title": "피부 지표 변환",
+            "desc": "피부 분석 API의 7개 지표를 증상으로 바꾸는 규칙을 만들었습니다.",
+            "tag": "지표 7개",
+            "target": "olive_you-tests"
+          },
+          {
+            "title": "루틴 결정 로직",
+            "desc": "증상·날씨·7일 패턴을 조합해 루틴과 추천 이유를 만듭니다.",
+            "tag": "10/10 일치",
+            "target": "olive_you-tests"
+          }
+        ],
+        "tool": {
+          "inputLabel": "사용자 입력",
+          "input": "강남역",
+          "model": "gpt-4.1-mini",
+          "callLabel": "함수 호출",
+          "call": "fetch_weather(lat, lon)",
+          "api": "Open-Meteo",
+          "data": [
+            "기온",
+            "습도",
+            "자외선",
+            "미세먼지"
+          ],
+          "outputLabel": "결과",
+          "output": "아침 · 낮 · 저녁 루틴"
+        }
+      },
+      {
+        "key": "operation",
+        "title": "실사용자 서비스·운영",
+        "sub": "기획 · 배포 · 현장 운영",
+        "viz": "dots",
+        "vizCaption": "점 하나 = 참여자 1명 · 축제 웹 서비스",
+        "figure": "300+",
+        "figureLabel": "명 참여",
+        "evidence": [
+          {
+            "title": "축제 웹 서비스",
+            "desc": "기획부터 개발, QR 배포, 현장 운영까지 혼자 맡았습니다.",
+            "tag": "300명+",
+            "target": "festival-test"
+          },
+          {
+            "title": "테스트 구성",
+            "desc": "축제 상황 8문항, 4지선다 응답으로 16가지 유형을 계산합니다.",
+            "tag": "8문항 · 16유형",
+            "target": "festival-test"
+          },
+          {
+            "title": "신입생 OT 운영",
+            "desc": "2박 3일 OT의 현장 동선과 안전을 관리했습니다.",
+            "tag": "약 320명",
+            "target": "experience"
+          },
+          {
+            "title": "학생회 4년",
+            "desc": "차장부터 회장까지 역할을 넓히며 운영과 조율을 맡았습니다.",
+            "tag": "차장 → 회장",
+            "target": "experience"
+          }
+        ]
+      }
+    ]
   }
 }

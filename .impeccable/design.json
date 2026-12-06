@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T18:00:00Z",
+  "title": "Design System: Chu Yejin Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Poster White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#808080",
+          "#a6a6a6",
+          "#cfcfcf",
+          "#ececec",
+          "#ffffff"
+        ]
+      },
+      "ground-2": {
+        "role": "neutral",
+        "displayName": "Second Ground",
+        "canonical": "#f4f4f2",
+        "tonalRamp": [
+          "#262625",
+          "#3f3f3d",
+          "#5c5c59",
+          "#7d7d79",
+          "#a2a29e",
+          "#c8c8c4",
+          "#e4e4e1",
+          "#f4f4f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#0e0e0e",
+        "tonalRamp": [
+          "#0e0e0e",
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#808080",
+          "#a6a6a6",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#55554f",
+        "tonalRamp": [
+          "#1c1c1a",
+          "#33332f",
+          "#55554f",
+          "#71716a",
+          "#90908a",
+          "#b2b2ad",
+          "#d4d4d0",
+          "#f0f0ed"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(14 14 14 / 0.16)"
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Poster Black (dark ground)",
+        "canonical": "#0e0e0e"
+      },
+      "ground-2-dark": {
+        "role": "neutral",
+        "displayName": "Second Ground (dark)",
+        "canonical": "#1a1a19"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Warm Paper Ink (dark)",
+        "canonical": "#f2f2ef",
+        "tonalRamp": [
+          "#262625",
+          "#3d3d3b",
+          "#5a5a57",
+          "#7a7a76",
+          "#9d9d98",
+          "#c2c2bd",
+          "#e0e0dc",
+          "#f2f2ef"
+        ]
+      },
+      "ink-soft-dark": {
+        "role": "neutral",
+        "displayName": "Soft Ink (dark)",
+        "canonical": "#a6a6a0"
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "rgb(242 242 239 / 0.18)"
+      },
+      "field": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#f75e27",
+        "tonalRamp": [
+          "#4a1606",
+          "#7a240b",
+          "#a93410",
+          "#d84718",
+          "#f75e27",
+          "#f98557",
+          "#fbb394",
+          "#fee4d9"
+        ]
+      },
+      "on-field": {
+        "role": "neutral",
+        "displayName": "On-Field Black",
+        "canonical": "#0e0e0e"
+      },
+      "on-field-soft": {
+        "role": "neutral",
+        "displayName": "On-Field Soft",
+        "canonical": "#3d1a0a"
+      },
+      "on-field-line": {
+        "role": "neutral",
+        "displayName": "On-Field Hairline",
+        "canonical": "rgb(14 14 14 / 0.28)"
+      },
+      "bar-before": {
+        "role": "neutral",
+        "displayName": "Before Bar",
+        "canonical": "#ffffff"
+      },
+      "bar-after": {
+        "role": "neutral",
+        "displayName": "After Bar",
+        "canonical": "#0e0e0e"
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Sheet Scrim",
+        "canonical": "rgb(14 14 14 / 0.72)"
+      },
+      "overlay-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Scrim (dark)",
+        "canonical": "rgb(0 0 0 / 0.82)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name; side-project number shares the voice; the 404 code is the one exception at up to 6rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; closing statement and sheet title sit beside it."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project row titles."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Hero stats; OT count, test summary, result and key figures step down from it."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Organisation names, side-project and approach titles, hero role line, ladder roles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 34-40em measure, tabular numerals, keep-all word breaking."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Section leads, project descriptions, list rows, ledger values, chips."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Source tags, flow sources, figure and fact labels, footer, header tools. Sentence case."
+      }
+    },
+    "themes": {
+      "default": "dark",
+      "mechanism": "next-themes, class attribute (.dark on html), system preference ignored, choice remembered",
+      "invariant": [
+        "field",
+        "on-field",
+        "on-field-soft",
+        "on-field-line",
+        "bar-before",
+        "bar-after"
+      ]
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for every entrance, wipe and state change."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "The measured-bar draw and the sheet closing."
+      },
+      {
+        "name": "header-in",
+        "value": "translateY(-100%) -> 0, 700ms ease-out",
+        "purpose": "Header slides down on load."
+      },
+      {
+        "name": "rise",
+        "value": "opacity 0, translateY(28px) -> rest, 900ms ease-out, 120/220/320/420ms stagger",
+        "purpose": "Hero name, role, description, actions."
+      },
+      {
+        "name": "field-in",
+        "value": "clip-path inset(0 0 100% 0) -> inset(0), 1000ms ease-out, 200ms delay",
+        "purpose": "Orange flow field reveals top-down."
+      },
+      {
+        "name": "row-in",
+        "value": "opacity 0, translateX(24px) -> rest, 700ms ease-out, 550ms + 80ms stagger",
+        "purpose": "Flow rows slide in after the field."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0, translateY(32px) -> rest, 800ms ease-out on .is-in",
+        "purpose": "Scroll reveal via one IntersectionObserver (threshold 0.12, rootMargin bottom -12%); hidden state only applies under html.js."
+      },
+      {
+        "name": "count-up",
+        "value": "0 -> target over 1400ms, ease-out quart, keeps suffix",
+        "purpose": "Hero stats and side-project number when they enter view."
+      },
+      {
+        "name": "ticker",
+        "value": "translateX(-50%) linear 48s infinite, paused on hover",
+        "purpose": "Tech stack band."
+      },
+      {
+        "name": "wipe-button",
+        "value": "scaleX 0 -> 1 from left, 360ms ease-out",
+        "purpose": "Button and text-link hover."
+      },
+      {
+        "name": "wipe-flow-row",
+        "value": "black slab scaleX from left, 420ms ease-out",
+        "purpose": "Flow row hover/focus."
+      },
+      {
+        "name": "project-row-hover",
+        "value": "10px-radius orange panel, opacity 0 -> 1 over 360ms and scale 0.96 -> 1 over 500ms, ease-out; title +8px, cue rotates 90deg",
+        "purpose": "Project row hover/focus."
+      },
+      {
+        "name": "nav-underline",
+        "value": "scaleX 0 -> 1, grows from left, retracts to right, 300ms",
+        "purpose": "Header section links."
+      },
+      {
+        "name": "sheet",
+        "value": "translateY(100%) -> 0, 560ms ease-out in; 320ms ease-in-out out; scrim fades 300/240ms",
+        "purpose": "Project sheet dialog."
+      },
+      {
+        "name": "theme-change",
+        "value": "background-color/color 300ms ease-out on html",
+        "purpose": "Theme toggle."
+      },
+      {
+        "name": "focus-mode",
+        "value": "filter blur(6px), opacity 0.25, 500ms",
+        "purpose": "Reader-chosen Blur mode on sections not in view."
+      },
+      {
+        "name": "measure",
+        "value": "after-bar width 100% -> 0.5/0.7, 1100ms ease-in-out, 1100ms delay, once",
+        "purpose": "Static auth bars in the hero flow field."
+      },
+      {
+        "name": "section-rule-draw",
+        "value": "1px hairline scaleX(0) -> 1 from left, 1100ms ease-out; title/lead rise 40px over 900ms, lead +150ms",
+        "purpose": "Section heads on scroll."
+      },
+      {
+        "name": "ladder-climb",
+        "value": "1px ink rule scaleX 1200ms, round rungs rise 24px at 0/220/440/660ms",
+        "purpose": "Experience ladder on scroll."
+      },
+      {
+        "name": "dot-fill",
+        "value": "Hairline -> field, scale 0.4 -> 1, 420ms ease-out, 5ms per dot in order, on .is-in",
+        "purpose": "Dot Field: one dot per person (300 festival, 320 OT)."
+      },
+      {
+        "name": "test-pass",
+        "value": "cell outline and check badge -> field, badge scale 0.6 -> 1, 500ms ease-out, 90ms stagger",
+        "purpose": "Test Board checks off in turn."
+      },
+      {
+        "name": "chip-rise",
+        "value": "rise keyframe, 600ms ease-out, 60ms stagger",
+        "purpose": "Metric chips."
+      },
+      {
+        "name": "compare-switch",
+        "value": "duplicate chip collapses (max-width/padding 520ms, opacity 320ms); total bar width 900ms ease-in-out and fill ink -> field 400ms; segment colours 240ms",
+        "purpose": "Before/After Compare toggle."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition removed, smooth scroll off, revealed state forced",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
+        "name": "test-board",
+        "value": "560px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "sheet-facts",
+        "value": "760px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "nav",
+        "value": "960px"
+      },
+      {
+        "name": "lg",
+        "value": "1080px"
+      },
+      {
+        "name": "frame",
+        "value": "1240px"
+      }
+    ],
+    "rules": {
+      "rule": "1px solid var(--ink)",
+      "hair": "1px solid var(--line)",
+      "note": "All rules are 1px; --rule is declared but the ladder draws its own 1px ink line."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink pill, 48px; an orange slab wipes in from the left on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">이력서 받기 <small>PDF</small></a>",
+      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; background: var(--ink, #0e0e0e); color: var(--ground, #ffffff); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; text-decoration: none; border: 1px solid var(--ink, #0e0e0e); border-radius: 999px; overflow: hidden; isolation: isolate; transition: color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--field, #f75e27); transform: scaleX(0); transform-origin: left; transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { color: #0e0e0e; } .ds-btn:hover::before { transform: scaleX(1); } .ds-btn small { font-weight: 600; opacity: 0.7; font-size: 0.8125rem; } .ds-btn:focus-visible { outline: 3px solid var(--field, #f75e27); outline-offset: 3px; }"
+    },
+    {
+      "name": "On-Field Button",
+      "kind": "button",
+      "refersTo": "button-on-field",
+      "description": "Black pill inside orange regions; a white slab wipes in on hover.",
+      "html": "<div class=\"ds-field-wrap\"><a class=\"ds-btn-onfield\" href=\"#\">이력서 받기</a></div>",
+      "css": ".ds-field-wrap { background: #f75e27; padding: 24px; border-radius: 10px; } .ds-btn-onfield { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #0e0e0e; color: #ffffff; font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; text-decoration: none; border: 1px solid #0e0e0e; border-radius: 999px; overflow: hidden; isolation: isolate; transition: color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-onfield::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #ffffff; transform: scaleX(0); transform-origin: left; transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-onfield:hover { color: #0e0e0e; } .ds-btn-onfield:hover::before { transform: scaleX(1); } .ds-btn-onfield:focus-visible { outline: 3px solid #0e0e0e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Bold link with a 2px ink underline; an orange underline sweeps over it on hover.",
+      "html": "<a class=\"ds-textlink\" href=\"#\">GitHub</a>",
+      "css": ".ds-textlink { color: var(--ink, #0e0e0e); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; font-weight: 700; text-decoration: none; padding-bottom: 3px; background-image: linear-gradient(var(--ink, #0e0e0e), var(--ink, #0e0e0e)), linear-gradient(var(--field, #f75e27), var(--field, #f75e27)); background-size: 100% 2px, 0% 2px; background-position: 0 100%, 0 100%; background-repeat: no-repeat; transition: background-size 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-textlink:hover { background-size: 100% 2px, 100% 2px; } .ds-textlink:focus-visible { outline: 3px solid var(--field, #f75e27); outline-offset: 3px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky 64px ground bar closed by a hairline; links gain an orange underline from the left; pill resume button.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-header-name\" href=\"#\">추예진<span>Backend Developer</span></a><nav class=\"ds-nav\"><a href=\"#\">프로젝트</a><a href=\"#\">경험</a><a href=\"#\">연락</a><a class=\"ds-nav-btn\" href=\"#\">이력서</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 0 24px; background: var(--ground, #ffffff); color: var(--ink, #0e0e0e); border-bottom: 1px solid var(--line, rgb(14 14 14 / 0.16)); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; } .ds-header-name { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none; color: inherit; } .ds-header-name span { font-weight: 600; color: var(--ink-soft, #55554f); margin-left: 8px; } .ds-nav { display: flex; align-items: center; gap: 28px; font-weight: 600; font-size: 0.875rem; } .ds-nav a:not(.ds-nav-btn) { position: relative; color: inherit; text-decoration: none; padding-block: 6px; } .ds-nav a:not(.ds-nav-btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--field, #f75e27); transform: scaleX(0); transform-origin: right; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:not(.ds-nav-btn):hover::after { transform: scaleX(1); transform-origin: left; } .ds-nav a:focus-visible { outline: 3px solid var(--field, #f75e27); outline-offset: 3px; } .ds-nav .ds-nav-btn { position: relative; overflow: hidden; isolation: isolate; min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; background: var(--ink, #0e0e0e); color: var(--ground, #ffffff); font-weight: 700; text-decoration: none; border: 1px solid var(--ink, #0e0e0e); border-radius: 999px; transition: color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav .ds-nav-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--field, #f75e27); transform: scaleX(0); transform-origin: left; transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav .ds-nav-btn:hover { color: #0e0e0e; } .ds-nav .ds-nav-btn:hover::before { transform: scaleX(1); }"
+    },
+    {
+      "name": "Chips and Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Outline and filled pill chips; a Second Ground pill track whose pressed segment fills ink (orange in the after state).",
+      "html": "<div class=\"ds-chipset\"><div class=\"ds-seg\"><button aria-pressed=\"false\">개선 전</button><button aria-pressed=\"true\" class=\"is-after\">개선 후</button></div><ul class=\"ds-chips\"><li>Spring Boot</li><li>AWS</li></ul><ul class=\"ds-chips ds-chips--filled\"><li>수분</li><li>유분</li><li>모공</li></ul></div>",
+      "css": ".ds-chipset { display: grid; gap: 14px; justify-items: start; color: var(--ink, #0e0e0e); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; } .ds-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ground-2, #f4f4f2); } .ds-seg button { min-height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 0.875rem; font-weight: 700; color: var(--ink-soft, #55554f); cursor: pointer; transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-seg button[aria-pressed='true'] { background: var(--ink, #0e0e0e); color: var(--ground, #ffffff); } .ds-seg button.is-after[aria-pressed='true'] { background: var(--field, #f75e27); color: #0e0e0e; } .ds-seg button:focus-visible { outline: 3px solid var(--field, #f75e27); outline-offset: 3px; } .ds-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-chips li { padding: 6px 12px; border: 1px solid var(--line, rgb(14 14 14 / 0.16)); border-radius: 999px; font-size: 0.875rem; font-weight: 700; } .ds-chips--filled li { padding: 6px 14px; border: 0; background: var(--ground-2, #f4f4f2); }"
+    },
+    {
+      "name": "Delivery Flow",
+      "kind": "custom",
+      "refersTo": "field-panel",
+      "description": "Signature 10px-radius orange panel: head and equal rows; a black slab sweeps across a row on hover/focus; static auth bars (before white, after black) at true scale.",
+      "html": "<div class=\"ds-flow\"><div class=\"ds-flow-head\"><strong>HOSPIN 백엔드, 설계에서 배포까지</strong><span>HOSPIN · 2025</span></div><a class=\"ds-flow-row\" href=\"#\"><span class=\"ds-flow-step\">2</span><span class=\"ds-flow-label\">REST API<span>인증·예약·진료기록 API</span></span><span class=\"ds-flow-value\">19개</span></a><a class=\"ds-flow-row\" href=\"#\"><span class=\"ds-flow-step\">3</span><span class=\"ds-flow-label\">JWT 인증<span>권한 검증 중복 조회 제거</span></span><span class=\"ds-flow-value\">0.7s → 0.5s</span><span class=\"ds-bars\"><span class=\"ds-bar\"><span>0.7s</span><span class=\"ds-track\"><span class=\"ds-fill ds-fill-before\"></span></span></span><span class=\"ds-bar\"><span>0.5s</span><span class=\"ds-track\"><span class=\"ds-fill ds-fill-after\"></span></span></span></span></a></div>",
+      "css": ".ds-flow { background: #f75e27; color: #0e0e0e; border-radius: 10px; overflow: hidden; font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; font-feature-settings: 'tnum' 1; max-width: 520px; } .ds-flow-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 28px 18px; border-bottom: 1px solid #0e0e0e; font-size: 0.9375rem; font-weight: 800; } .ds-flow-head span { font-size: 0.8125rem; font-weight: 600; color: #3d1a0a; } .ds-flow-row { position: relative; isolation: isolate; display: grid; grid-template-columns: 28px 1fr auto; column-gap: 14px; align-items: baseline; padding: 14px 28px; color: inherit; text-decoration: none; border-bottom: 1px solid rgb(14 14 14 / 0.28); transition: color 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-flow-row:last-child { border-bottom: 0; } .ds-flow-row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #0e0e0e; transform: scaleX(0); transform-origin: left; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-flow-row:hover, .ds-flow-row:focus-visible { color: #ffffff; outline: none; } .ds-flow-row:hover::before, .ds-flow-row:focus-visible::before { transform: scaleX(1); } .ds-flow-step { font-size: 0.8125rem; font-weight: 700; opacity: 0.8; } .ds-flow-label { font-weight: 800; font-size: 0.9375rem; line-height: 1.3; } .ds-flow-label span { display: block; font-weight: 500; font-size: 0.8125rem; opacity: 0.85; margin-top: 2px; } .ds-flow-value { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-flow-row:hover .ds-flow-value { transform: translateX(-6px); } .ds-bars { grid-column: 2 / -1; margin-top: 12px; display: grid; gap: 6px; } .ds-bar { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; } .ds-track { height: 10px; } .ds-fill { display: block; height: 100%; border-radius: 999px; } .ds-fill-before { width: 100%; background: #ffffff; } .ds-fill-after { width: 71.43%; background: #0e0e0e; } .ds-flow-row:hover .ds-fill-after, .ds-flow-row:focus-visible .ds-fill-after { background: #f75e27; }"
+    },
+    {
+      "name": "Dot Field",
+      "kind": "custom",
+      "description": "One dot per person; hairline dots fill orange in order when the field enters view; legend as source tag.",
+      "html": "<figure class=\"ds-dots\"><div class=\"ds-dots-grid\"><span style=\"--i:0\"></span><span style=\"--i:1\"></span><span style=\"--i:2\"></span><span style=\"--i:3\"></span><span style=\"--i:4\"></span><span style=\"--i:5\"></span><span style=\"--i:6\"></span><span style=\"--i:7\"></span><span style=\"--i:8\"></span><span style=\"--i:9\"></span><span style=\"--i:10\"></span><span style=\"--i:11\"></span><span style=\"--i:12\"></span><span style=\"--i:13\"></span><span style=\"--i:14\"></span><span style=\"--i:15\"></span><span style=\"--i:16\"></span><span style=\"--i:17\"></span><span style=\"--i:18\"></span><span style=\"--i:19\"></span><span style=\"--i:20\"></span><span style=\"--i:21\"></span><span style=\"--i:22\"></span><span style=\"--i:23\"></span><span style=\"--i:24\"></span><span style=\"--i:25\"></span><span style=\"--i:26\"></span><span style=\"--i:27\"></span><span style=\"--i:28\"></span><span style=\"--i:29\"></span><span style=\"--i:30\"></span><span style=\"--i:31\"></span><span style=\"--i:32\"></span><span style=\"--i:33\"></span><span style=\"--i:34\"></span><span style=\"--i:35\"></span><span style=\"--i:36\"></span><span style=\"--i:37\"></span><span style=\"--i:38\"></span><span style=\"--i:39\"></span><span style=\"--i:40\"></span><span style=\"--i:41\"></span><span style=\"--i:42\"></span><span style=\"--i:43\"></span><span style=\"--i:44\"></span><span style=\"--i:45\"></span><span style=\"--i:46\"></span><span style=\"--i:47\"></span><span style=\"--i:48\"></span><span style=\"--i:49\"></span><span style=\"--i:50\"></span><span style=\"--i:51\"></span><span style=\"--i:52\"></span><span style=\"--i:53\"></span><span style=\"--i:54\"></span><span style=\"--i:55\"></span><span style=\"--i:56\"></span><span style=\"--i:57\"></span><span style=\"--i:58\"></span><span style=\"--i:59\"></span></div><figcaption>점 하나 = 참가자 1명 · 300명 중 60명 표시</figcaption></figure>",
+      "css": ".ds-dots { margin: 0; max-width: 360px; font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; } .ds-dots-grid { display: grid; grid-template-columns: repeat(auto-fill, 9px); gap: 5px; } .ds-dots-grid span { width: 9px; height: 9px; border-radius: 50%; background: var(--field, #f75e27); animation: ds-dot 420ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 12ms); } @keyframes ds-dot { from { background: var(--line, rgb(14 14 14 / 0.16)); transform: scale(0.4); } } .ds-dots figcaption { margin-top: 10px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-soft, #55554f); } @media (prefers-reduced-motion: reduce) { .ds-dots-grid span { animation: none; } }"
+    },
+    {
+      "name": "Test Board",
+      "kind": "custom",
+      "description": "Ten 6px-radius cells; each passed test checks off in turn with an orange badge and outline; figure-scale summary.",
+      "html": "<div class=\"ds-tests\"><ol><li style=\"--i:0\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 1</span></li><li style=\"--i:1\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 2</span></li><li style=\"--i:2\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 3</span></li><li style=\"--i:3\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 4</span></li><li style=\"--i:4\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 5</span></li><li style=\"--i:5\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 6</span></li><li style=\"--i:6\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 7</span></li><li style=\"--i:7\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 8</span></li><li style=\"--i:8\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 9</span></li><li style=\"--i:9\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>조건 10</span></li></ol><p>10/10 통과</p></div>",
+      "css": ".ds-tests { color: var(--ink, #0e0e0e); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; max-width: 520px; } .ds-tests ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .ds-tests li { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--field, #f75e27); border-radius: 6px; font-size: 0.8125rem; font-weight: 600; animation: ds-cell 500ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms); } .ds-tests svg { width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: var(--field, #f75e27); color: #0e0e0e; animation: ds-check 500ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms); } @keyframes ds-cell { from { border-color: var(--line, rgb(14 14 14 / 0.16)); color: var(--ink-soft, #55554f); } } @keyframes ds-check { from { background: transparent; color: transparent; transform: scale(0.6); } } .ds-tests p { margin: 12px 0 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; } @media (prefers-reduced-motion: reduce) { .ds-tests li, .ds-tests svg { animation: none; } }"
+    },
+    {
+      "name": "Before/After Compare",
+      "kind": "custom",
+      "refersTo": "data-panel",
+      "description": "6px hairline panel: segmented toggle, step chips with the duplicate lookup collapsing, and a to-scale total bar that redraws from ink to orange.",
+      "html": "<div class=\"ds-compare\" data-state=\"before\"><div class=\"ds-compare-head\"><strong>인증 요청 흐름</strong><div class=\"ds-seg\"><button type=\"button\" aria-pressed=\"true\" onclick=\"this.closest('.ds-compare').dataset.state='before';this.setAttribute('aria-pressed','true');this.nextElementSibling.setAttribute('aria-pressed','false')\">개선 전</button><button type=\"button\" aria-pressed=\"false\" onclick=\"this.closest('.ds-compare').dataset.state='after';this.setAttribute('aria-pressed','true');this.previousElementSibling.setAttribute('aria-pressed','false')\">개선 후</button></div></div><ol class=\"ds-steps\"><li>토큰 검증</li><li>사용자 조회</li><li class=\"is-dup\">사용자 재조회</li><li>권한 확인</li></ol><div class=\"ds-total\"><span>전체</span><span class=\"ds-track\"><span></span></span><strong>0.7s → 0.5s</strong></div><p class=\"ds-src\">막대는 실제 비율, 단계 칩은 비율 아님</p></div>",
+      "css": ".ds-compare { max-width: 560px; padding: 24px; border: 1px solid var(--line, rgb(14 14 14 / 0.16)); border-radius: 6px; color: var(--ink, #0e0e0e); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; } .ds-compare-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-weight: 800; } .ds-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ground-2, #f4f4f2); } .ds-seg button { min-height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 0.875rem; font-weight: 700; color: var(--ink-soft, #55554f); cursor: pointer; transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-seg button[aria-pressed='true'] { background: var(--ink, #0e0e0e); color: var(--ground, #ffffff); } .ds-compare[data-state='after'] .ds-seg button[aria-pressed='true'] { background: var(--field, #f75e27); color: #0e0e0e; } .ds-seg button:focus-visible { outline: 3px solid var(--field, #f75e27); outline-offset: 3px; } .ds-steps { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .ds-steps li { max-width: 240px; padding: 8px 14px; border: 1px solid var(--line, rgb(14 14 14 / 0.16)); border-radius: 999px; font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; transition: max-width 520ms cubic-bezier(0.16, 1, 0.3, 1), padding 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), margin 520ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-steps li.is-dup { border: 1px dashed var(--field, #f75e27); } .ds-compare[data-state='after'] .ds-steps li.is-dup { max-width: 0; padding-inline: 0; margin-inline: -4px; border-width: 0; opacity: 0; } .ds-total { margin-top: 16px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; font-size: 0.875rem; font-weight: 700; } .ds-total strong { font-size: 1.125rem; font-weight: 800; } .ds-track { height: 12px; border-radius: 999px; background: var(--ground-2, #f4f4f2); overflow: hidden; } .ds-track span { display: block; height: 100%; width: 100%; border-radius: 999px; background: var(--ink, #0e0e0e); transition: width 900ms cubic-bezier(0.65, 0, 0.35, 1), background-color 400ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-compare[data-state='after'] .ds-track span { width: 71.43%; background: var(--field, #f75e27); } .ds-src { margin: 10px 0 0; font-size: 0.8125rem; font-weight: 600; color: var(--ink-soft, #55554f); }"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "refersTo": "project-row-hover",
+      "description": "Hairline-ruled row that opens the project sheet; a 10px-radius orange panel settles in behind it on hover/focus.",
+      "html": "<a class=\"ds-proj\" href=\"#\"><span class=\"ds-proj-title\">HOSPIN</span><span class=\"ds-proj-body\">반려동물 병원 예약 서비스<small>2025 · 백엔드 · 4인</small></span><span class=\"ds-proj-key\"><strong>19</strong><small>REST API</small></span></a>",
+      "css": ".ds-proj { position: relative; isolation: isolate; display: grid; grid-template-columns: 4fr 5fr 3fr; gap: 24px; align-items: center; margin: 0 24px; padding: 36px 0; border-bottom: 1px solid var(--line, rgb(14 14 14 / 0.16)); color: var(--ink, #0e0e0e); text-decoration: none; font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; } .ds-proj::before { content: ''; position: absolute; inset: 8px -24px; z-index: -1; border-radius: 10px; background: var(--field, #f75e27); opacity: 0; transform: scale(0.96); transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-proj:hover::before, .ds-proj:focus-visible::before { opacity: 1; transform: scale(1); } .ds-proj:hover, .ds-proj:focus-visible { color: #0e0e0e; outline: none; } .ds-proj-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-proj:hover .ds-proj-title { transform: translateX(8px); } .ds-proj-body { font-weight: 500; font-size: 0.9375rem; line-height: 1.6; } .ds-proj-body small, .ds-proj-key small { display: block; margin-top: 10px; font-size: 0.8125rem; font-weight: 600; opacity: 0.75; } .ds-proj-key { justify-self: end; text-align: right; } .ds-proj-key strong { display: block; font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "Headline-scale title beside a soft-ink lead, closed by a 1px hairline that draws left to right on scroll.",
+      "html": "<div class=\"ds-section-head\"><h2>프로젝트</h2><p>한 서비스를 처음부터 배포까지 맡은 프로젝트입니다.</p></div>",
+      "css": ".ds-section-head { position: relative; display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: end; padding-bottom: 24px; color: var(--ink, #0e0e0e); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; } .ds-section-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line, rgb(14 14 14 / 0.16)); transform-origin: left; animation: ds-draw 1100ms cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-draw { from { transform: scaleX(0); } } .ds-section-head h2 { margin: 0; font-size: clamp(1.875rem, 3.4vw, 2.625rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; } .ds-section-head p { margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--ink-soft, #55554f); } @media (prefers-reduced-motion: reduce) { .ds-section-head::after { animation: none; } }"
+    },
+    {
+      "name": "Carousel Controls",
+      "kind": "custom",
+      "description": "6px hairline frame on white, circular hairline prev/next buttons, a counter and an orange pill progress line.",
+      "html": "<div class=\"ds-carousel\"><div class=\"ds-carousel-frame\"></div><div class=\"ds-carousel-nav\"><button aria-label=\"Previous\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 18l-6-6 6-6\"/></svg></button><span>2 / 5</span><button aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M9 18l6-6-6-6\"/></svg></button></div><div class=\"ds-carousel-progress\"><span style=\"width:40%\"></span></div></div>",
+      "css": ".ds-carousel { color: var(--ink, #0e0e0e); font-family: 'Wanted Sans Variable', 'Apple SD Gothic Neo', system-ui, sans-serif; max-width: 480px; } .ds-carousel-frame { aspect-ratio: 16 / 10; background: #ffffff; border: 1px solid var(--line, rgb(14 14 14 / 0.16)); border-radius: 6px; } .ds-carousel-nav { margin-top: 14px; display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-weight: 800; font-size: 0.9375rem; } .ds-carousel-nav span { min-width: 56px; text-align: center; } .ds-carousel-nav button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: none; color: inherit; border: 1px solid var(--line, rgb(14 14 14 / 0.16)); border-radius: 50%; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-carousel-nav button:hover { background: var(--ink, #0e0e0e); color: var(--ground, #ffffff); } .ds-carousel-nav button:focus-visible { outline: 3px solid var(--field, #f75e27); outline-offset: 3px; } .ds-carousel-progress { margin-top: 12px; height: 3px; border-radius: 999px; overflow: hidden; background: var(--line, rgb(14 14 14 / 0.16)); } .ds-carousel-progress span { display: block; height: 100%; background: var(--field, #f75e27); transition: width 400ms cubic-bezier(0.16, 1, 0.3, 1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Measured Poster",
+    "overview": "The page is a Swiss International Style poster on a 12-column grid, printed in three inks: white, black and one warm orange. Persuasion is done by type and by quantities drawn so they can be counted: heavy grotesk names and figures, a field of dots where each dot is one person, a board of checks where each check is one passed test, and a bar drawn to true scale. Every measured figure sits beside its source or basis; the system exists to make claims look measured, not styled.\n\nThe poster has been set in a softer hand. Rules are 1px hairlines, not structural 2px bars; interactive controls are pills; panels, the sheet and the carousel take small radii (6px and 10px); marks are round dots, not squares. The type ramp is moderate (the hero name tops out at 4.25rem, section titles at 2.625rem) inside a 1240px frame with a wide gutter, so the page reads as calm and spacious rather than packed. Surfaces stay flat: depth is a colour region, a hairline, or the sheet scrim.\n\nThe poster prints in two editions. Dark (black ground, warm off-white ink) is the first-visit default; light (white ground, black ink) is one toggle away and remembered. The orange field and everything printed on it are identical in both editions. Motion is part of the print run: the page assembles itself once on load, section heads draw their hairline as they arrive, countable marks fill in order when they enter view, and interaction answers with a solid fill that wipes or settles in.",
+    "keyCharacteristics": [
+      "White or black ground, the opposite as ink, orange regions with black text in both themes.",
+      "One grotesk family (Wanted Sans) in heavy weights with tabular numerals, on a moderate ramp.",
+      "Hairline grid: 1px rules close the header, section heads and rows; no 2px bars.",
+      "Pills for controls, small radii (6px, 10px) for panels, round dot markers; no shadows, no glass.",
+      "Numbers are shown as countable or to-scale marks (dots, checks, step chips, true-scale bars) with their source beside them.",
+      "Entrance motion runs once, is gated on script, and is fully removed under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Region Rule",
+        "body": "Orange is a field, a measured mark, or a transient state; never decoration. It fills a whole block (a panel, the result row, the closing panel), marks a counted unit (a filled dot, a passed check, the removed step, the after state), arrives as an interaction (wipe, underline, focus, selection), or is one of the listed small marks. It is never a static text colour or a decorative border or icon tint on ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Invariant Field Rule",
+        "body": "The orange field does not change with the theme. Text and rules on orange are always On-Field Black; anything that inverts on orange (the flow-row slab, the on-field button) uses fixed black and white, never the theme's ground or ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured Change Rule",
+        "body": "A before/after quantity is drawn at true scale. On orange: before white, after black, side by side; when its flow row inverts to a black slab, the after bar turns orange. On ground: one bar that redraws from full (ink) to its true proportion (orange) when the reader switches to after.",
+        "section": "colors"
+      },
+      {
+        "name": "The Source Rule",
+        "body": "Every measured figure carries its source or basis (0.8125rem, Soft Ink or On-Field Soft) directly beside or beneath it, including every dot field and the compare panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Oversized Element Rule",
+        "body": "Each section has one element clearly above the rest (a name, a section title, a project title, a number); everything else steps down beneath it. Size is moderate; dominance comes from weight and space, not scale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight-Not-Family Rule",
+        "body": "Never introduce a second typeface. Contrast is made with weight 800 against 400 to 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Poster Rule",
+        "body": "Surfaces never lift. No shadow, glass, or gradient fill; separation is a hairline, a colour block, a tint, or the sheet scrim. Blur exists only as the reader's focus mode.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do separate structure with 1px hairlines; keep the 1px Ink rule for the experience ladder only.",
+      "Do make controls and token-like marks pills, data panels 6px and regions 10px.",
+      "Do fill whole regions with Signal Orange (#f75e27) and print everything on it in On-Field Black (#0e0e0e), in both themes.",
+      "Do show a number as something countable or to scale: one dot per person, one check per test, a bar at true proportion.",
+      "Do place a source or basis beside every measured figure and every visualization.",
+      "Do set every heading in Wanted Sans 800 with negative tracking (-0.01em to -0.035em) and keep tabular numerals on.",
+      "Do answer hover with a solid fill that wipes in from an edge (buttons, links, flow rows) or settles in behind a whole row, using the shared ease-out (cubic-bezier(0.16, 1, 0.3, 1)).",
+      "Do gate scroll-reveal hiding on the script flag so content is visible without script, show visualizations in their filled state at rest, and remove all animation and transition under prefers-reduced-motion.",
+      "Do define every new colour for both themes, or make it explicitly theme-invariant like the field."
+    ],
+    "donts": [
+      "Don't add drop shadows, glass, or gradient fills.",
+      "Don't return to 2px structural rules, square corners or square markers.",
+      "Don't wrap prose in cards; use ruled rows. Bordered panels are for data (test cells, the compare) and the sheet's result row.",
+      "Don't use orange as a static text colour or as a decorative border or icon tint on ground; on ground it marks only a counted or changed unit.",
+      "Don't use the theme's ground or ink for text on orange; on-field colours are fixed.",
+      "Don't add a second typeface or uppercase tracked labels.",
+      "Don't add decorative section numbers or counters to section headings or ruled lists; the only index in the system is the step order inside the delivery flow.",
+      "Don't draw a figure that is not to scale as if it were; say so in the source tag (the compare's step chips are not to scale, its bar is).",
+      "Don't let entrance motion repeat on scroll back; each element assembles once."
+    ]
+  }
+}

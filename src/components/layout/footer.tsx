@@ -1,55 +1,14 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
-import { Github, Mail } from 'lucide-react';
 
 export function Footer() {
   const t = useTranslations('footer');
-  const currentYear = new Date().getFullYear();
-
-  const socialLinks = [
-    {
-      icon: Github,
-      href: 'https://github.com/chuyejinn',
-      label: 'GitHub',
-      external: true,
-    },
-    {
-      icon: Mail,
-      href: 'mailto:chuyejin0403@naver.com',
-      label: 'Email',
-      external: false,
-    },
-  ];
 
   return (
-    <footer className='mt-8 p-4'>
-      <div className='liquid-glass mx-auto max-w-7xl'>
-        <div className='px-6 py-6'>
-          <div className='flex flex-col md:flex-row items-center justify-between gap-4'>
-            {/* Copyright */}
-            <p className='text-sm text-muted-foreground'>
-              &copy; {currentYear} {t('copyright')}
-            </p>
-
-            {/* Social Links */}
-            <div className='flex items-center gap-3'>
-              {socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                  className='p-2 rounded-xl liquid-glass-subtle hover:liquid-glass text-muted-foreground hover:text-foreground transition-all'
-                  aria-label={link.label}
-                  
-                >
-                  <link.icon className='h-5 w-5' />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+    <footer className='site-footer'>
+      <div className='frame'>
+        <p>
+          © {new Date().getFullYear()} {t('copyright')}
+        </p>
       </div>
     </footer>
   );

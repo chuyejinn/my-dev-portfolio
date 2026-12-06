@@ -6,11 +6,11 @@ import {
   setRequestLocale,
 } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import Script from 'next/script';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { isLocale, locales } from '@/i18n/config';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { CustomCursor } from '@/components/common/custom-cursor';
-import { geistSans, geistMono } from '@/lib/fonts';
+import { FONT_STYLESHEET } from '@/lib/fonts';
 
 type Props = {
   children: React.ReactNode;
@@ -58,6 +58,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// Marks the page as script-enabled before first paint, so scroll-reveal styles
+// only hide content when the script that reveals it can actually run.
+const JS_FLAG = "document.documentElement.classList.add('js')";
+
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
 
@@ -70,21 +74,23 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <head>
+        <Script id='js-flag' strategy='beforeInteractive'>
+          {JS_FLAG}
+        </Script>
+        <link rel='preconnect' href='https://cdn.jsdelivr.net' crossOrigin='' />
+        <link rel='stylesheet' href={FONT_STYLESHEET} />
+      </head>
+      <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute='class'
-            // 처음 방문은 운영체제 설정과 관계없이 다크 모드 (사용자가 바꾸면 그 선택을 기억)
+            // 처음 방문은 다크 모드 (사용자가 바꾸면 그 선택을 기억)
             defaultTheme='dark'
             enableSystem={false}
             disableTransitionOnChange
           >
-            <TooltipProvider>
-              <CustomCursor />
-              <main>{children}</main>
-            </TooltipProvider>
+            <TooltipProvider>{children}</TooltipProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

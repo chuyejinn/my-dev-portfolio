@@ -1,221 +1,145 @@
 'use client';
 
+import { useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
+import { CodeXml, Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useLocaleSwitch } from '@/lib/use-locale-switch';
-import { Button } from '@/components/ui/button';
-import { Moon, Sun, Menu, X, Globe, CodeXml } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { useTheme } from 'next-themes';
-import { useState } from 'react';
-import { cn } from '@/lib/utils';
 import { useFocusMode } from '@/lib/focus-mode';
+import { RESUME_PATH } from '@/lib/site';
+
+const noopSubscribe = () => () => {};
 
 export function Header() {
   const t = useTranslations('nav');
   const tTheme = useTranslations('theme');
-  const { theme = 'dark', setTheme } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const hero = useTranslations('hero');
+  const { resolvedTheme, setTheme } = useTheme();
   const [focusMode, setFocusMode] = useFocusMode();
-  const {
-    nextLocale,
-    switchLocale,
-    isSwitching: isSwitchingLocale,
-  } = useLocaleSwitch();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { nextLocale, switchLocale, isSwitching } = useLocaleSwitch();
 
-  const navItems = [
-    {
-      href: '#about',
-      label: t('about'),
-    },
-    {
-      href: '#projects',
-      label: t('projects'),
-    },
-    {
-      href: '#personal-projects',
-      label: t('personalProjects'),
-    },
-    {
-      href: '#experience',
-      label: t('experience'),
-    },
-    {
-      href: '#skills',
-      label: t('skills'),
-    },
-    {
-      href: '#education',
-      label: t('education'),
-    },
-    {
-      href: '#contact',
-      label: t('contact'),
-    },
+  // the stored theme is only known in the browser; render the dark default until mounted
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const isDark = mounted ? resolvedTheme !== 'light' : true;
+
+  const links = [
+    { href: '#capabilities', label: t('capabilities') },
+    { href: '#projects', label: t('projects') },
+    { href: '#experience', label: t('experience') },
+    { href: '#skills', label: t('skillsEducation') },
+    { href: '#contact', label: t('contact') },
   ];
 
   return (
-    <motion.header
-      // 첫 진입 시 위에서 내려오며 등장 (히어로 요소들보다 먼저)
-      initial={{ opacity: 0, y: -24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className='fixed top-0 left-0 right-0 z-50 p-4'
-    >
-      <div className='liquid-glass-elevated mx-auto max-w-7xl'>
-        <div className='px-4'>
-          <nav className='flex items-center justify-between h-14'>
-            {/* Logo */}
+    <header className='site-header'>
+      <a className='skip-link' href='#main'>
+        {t('skip')}
+      </a>
+      <div className='frame site-header__inner'>
+        <a href='#top' className='site-header__name' aria-label={t('home')}>
+          {hero('name')}
+          <span>{hero('role')}</span>
+        </a>
+
+        <nav className='site-nav' aria-label={t('menu')}>
+          <div className='site-nav site-nav__links'>
+            {links.map((link) => (
+              <a key={link.href} className='site-nav__link' href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div className='tools'>
             <Link
-              href='/'
-              className='text-xl font-bold gradient-text px-3 py-1 rounded-xl hover:liquid-glass-subtle transition-all whitespace-nowrap'
+              href='/ide'
+              className='tool tool--wide-only'
+              aria-label={t('ideView')}
+              title={t('ideView')}
             >
-              Yejin Chu
+              <CodeXml aria-hidden />
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className='hidden md:flex items-center gap-1 p-1 rounded-xl liquid-glass-subtle'>
-              {navItems.map((item) => (
-                <Button
-                  key={item.href}
-                  variant='ghost'
-                  size='sm'
-                  asChild
-                  className='text-muted-foreground hover:text-foreground rounded-lg'
-                >
-                  <a href={item.href}>{item.label}</a>
-                </Button>
-              ))}
-            </div>
+            <button
+              type='button'
+              className='tool'
+              onClick={() => switchLocale()}
+              disabled={isSwitching}
+              aria-label={t('switchLanguage')}
+              title={t('switchLanguage')}
+            >
+              <Globe aria-hidden />
+              <span lang={nextLocale}>{nextLocale.toUpperCase()}</span>
+            </button>
 
-            {/* Actions */}
-            <div className='flex items-center gap-2'>
-              {/* View Switch: VS Code 형태로 보기 (/ide) */}
-              <Link
-                href='/ide'
-                aria-label={t('ideView')}
-                title={t('ideView')}
-                className='hidden md:flex items-center rounded-xl p-2 text-muted-foreground transition-colors hover:text-foreground hover:liquid-glass-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-              >
-                <CodeXml aria-hidden className='h-4 w-4' />
-              </Link>
+            <button
+              type='button'
+              role='switch'
+              className='tool'
+              aria-checked={focusMode}
+              aria-label={tTheme('focusMode')}
+              title={tTheme('focusMode')}
+              onClick={() => setFocusMode(!focusMode)}
+            >
+              <span>Blur</span>
+              <span className='switch' aria-hidden />
+            </button>
 
-              {/* Language Switch: 지구본 + 바꿀 언어 */}
-              <button
-                type='button'
-                onClick={() => switchLocale()}
-                aria-label={t('switchLanguage')}
-                title={t('switchLanguage')}
-                disabled={isSwitchingLocale}
-                className='flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground hover:liquid-glass-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60'
-              >
-                <Globe
-                  aria-hidden
-                  className={cn(
-                    'h-4 w-4 transition-transform duration-500',
-                    isSwitchingLocale && 'rotate-180'
-                  )}
-                />
-                <span lang={nextLocale} className='uppercase'>
-                  {nextLocale}
-                </span>
-              </button>
+            <button
+              type='button'
+              className='tool'
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              aria-label={isDark ? t('lightMode') : t('darkMode')}
+              title={isDark ? t('lightMode') : t('darkMode')}
+            >
+              {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+            </button>
 
-              {/* Focus Mode (Blur) Toggle */}
-              <button
-                type='button'
-                role='switch'
-                aria-checked={focusMode}
-                aria-label={tTheme('focusMode')}
-                title={tTheme('focusMode')}
-                onClick={() => setFocusMode(!focusMode)}
-                className='group flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:liquid-glass-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-              >
-                <span className='hidden sm:inline'>Blur</span>
-                <span
-                  aria-hidden
-                  className={cn(
-                    'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-300',
-                    focusMode
-                      ? 'border-transparent bg-point shadow-[0_0_10px_color-mix(in_srgb,var(--gradient-mid)_55%,transparent)]'
-                      : 'border-border bg-muted'
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'absolute left-0.5 h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform duration-300',
-                      focusMode ? 'translate-x-4' : 'translate-x-0'
-                    )}
-                  />
-                </span>
-              </button>
-
-              {/* Theme Toggle */}
-              <Button
-                variant='ghost'
-                size='icon'
-                onClick={() => {
-                  setTheme(theme === 'dark' ? 'light' : 'dark');
-                }}
-                className='text-muted-foreground hover:text-foreground rounded-xl hover:liquid-glass-subtle'
-              >
-                {theme === 'dark' ? (
-                  <Sun className='h-4 w-4' />
-                ) : (
-                  <Moon className='h-4 w-4' />
-                )}
-
-                <span className='sr-only'>
-                  {theme === 'dark' ? tTheme('light') : tTheme('dark')}
-                </span>
-              </Button>
-
-              {/* Mobile Menu Toggle */}
-              <Button
-                variant='ghost'
-                size='icon'
-                className='md:hidden text-muted-foreground hover:text-foreground rounded-xl hover:liquid-glass-subtle'
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? (
-                  <X className='h-5 w-5' />
-                ) : (
-                  <Menu className='h-5 w-5' />
-                )}
-              </Button>
-            </div>
-          </nav>
-
-          {/* Mobile Menu */}
-          <div
-            className={cn(
-              'md:hidden overflow-hidden transition-all duration-300',
-              mobileMenuOpen ? 'max-h-96 pb-4' : 'max-h-0'
-            )}
-          >
-            <div className='flex flex-col gap-1 mt-2'>
-              {navItems.map((item) => (
-                <Button
-                  key={item.href}
-                  variant='ghost'
-                  size='sm'
-                  asChild
-                  className='justify-start text-muted-foreground hover:text-foreground rounded-xl hover:liquid-glass-subtle'
-                >
-                  <a
-                    href={item.href}
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                </Button>
-              ))}
-            </div>
+            <button
+              type='button'
+              className='tool menu-button'
+              aria-expanded={menuOpen}
+              aria-controls='mobile-menu'
+              aria-label={t('menu')}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+            </button>
           </div>
-        </div>
+
+          <a className='btn btn--sm' href={RESUME_PATH} download>
+            {t('resume')}
+          </a>
+        </nav>
       </div>
-    </motion.header>
+
+      <div
+        id='mobile-menu'
+        className='mobile-menu frame'
+        data-open={menuOpen}
+        hidden={!menuOpen}
+      >
+        <ul>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={RESUME_PATH} download onClick={() => setMenuOpen(false)}>
+              {t('resume')}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
   );
 }
