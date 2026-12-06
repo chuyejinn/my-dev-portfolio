@@ -7,7 +7,7 @@ import { CodeXml, Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useLocaleSwitch } from '@/lib/use-locale-switch';
 import { useFocusMode } from '@/lib/focus-mode';
-import { RESUME_PATH } from '@/lib/site';
+import { RESUME_AVAILABLE, RESUME_PATH } from '@/lib/site';
 
 const noopSubscribe = () => () => {};
 
@@ -24,7 +24,7 @@ export function Header() {
   const mounted = useSyncExternalStore(
     noopSubscribe,
     () => true,
-    () => false,
+    () => false
   );
   const isDark = mounted ? resolvedTheme !== 'light' : true;
 
@@ -113,9 +113,11 @@ export function Header() {
             </button>
           </div>
 
-          <a className='btn btn--sm' href={RESUME_PATH} download>
-            {t('resume')}
-          </a>
+          {RESUME_AVAILABLE && (
+            <a className='btn btn--sm' href={RESUME_PATH} download>
+              {t('resume')}
+            </a>
+          )}
         </nav>
       </div>
 
@@ -133,11 +135,13 @@ export function Header() {
               </a>
             </li>
           ))}
-          <li>
-            <a href={RESUME_PATH} download onClick={() => setMenuOpen(false)}>
-              {t('resume')}
-            </a>
-          </li>
+          {RESUME_AVAILABLE && (
+            <li>
+              <a href={RESUME_PATH} download onClick={() => setMenuOpen(false)}>
+                {t('resume')}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </header>

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { EMAIL, GITHUB_URL, RESUME_PATH } from '@/lib/site';
+import { EMAIL, GITHUB_URL, RESUME_AVAILABLE, RESUME_PATH } from '@/lib/site';
 
 export function Contact() {
   const t = useTranslations('contact');
@@ -18,10 +18,12 @@ export function Contact() {
           {t('subtitle')}
         </p>
         <div className='closing__actions'>
-          <a className='btn btn--on-field' href={RESUME_PATH} download>
-            {t('resume')}
-            <small>PDF</small>
-          </a>
+          {RESUME_AVAILABLE && (
+            <a className='btn btn--on-field' href={RESUME_PATH} download>
+              {t('resume')}
+              <small>PDF</small>
+            </a>
+          )}
           <a className='closing__link' href={`mailto:${EMAIL}`}>
             <span>{t('emailLabel')}</span>
             <strong className='textlink'>{t('email')}</strong>
