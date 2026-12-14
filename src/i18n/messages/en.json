@@ -523,6 +523,7 @@
           "overview": "An app I planned for studying by ear on my intercity bus commute, without looking at the screen. Upload a lecture PDF and it builds a listening and quiz plan sized to the ride.\n\nI owned planning, deployment and operations. Another trainee built the must-have features in 2 days (Dec 9 to 10) from my spec alone. I then took it back, added 8 features with an AI coding tool, and deployed it on Dec 15.",
           "tasks": [
             "Wrote the PRD and SPEC: feature IDs, priorities, acceptance criteria, screen flow",
+            "Planned the lock screen quiz: answer without looking, using the media buttons (next is O, previous is X) or a single earbud tap",
             "Chose a \"I'm on board\" button plus public bus positions instead of phone GPS",
             "Added 8 features with an AI coding tool (tired mode, route registration, get-off and transfer alerts, and more)",
             "Decided the fixes for 6 problems found by using the app myself",
@@ -545,6 +546,11 @@
             "src": "/images/projects/busmate/screens-quiz.png",
             "alt": "Three BUSMATE app screens (in Korean). Eye-mode quiz with four large answer tiles, this week's record with study time and accuracy, and settings for voice, quiz mode, route and textbook",
             "caption": "App screens · eye-mode quiz, this week's record, settings"
+          },
+          {
+            "src": "/images/projects/busmate/lock-screen-quiz.png",
+            "alt": "BUSMATE lock screen quiz design mock (in Korean). On the lock screen media widget, next track answers O and previous track answers X, and a single earbud tap also answers",
+            "caption": "Lock screen quiz · next track is O, previous is X, or one earbud tap (design mock)"
           },
           {
             "src": "/images/projects/busmate/numbers.png",
