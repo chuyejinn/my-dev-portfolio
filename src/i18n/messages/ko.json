@@ -466,18 +466,33 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/git_navigator/web-home.png",
-            "alt": "Git 네비게이터 홈 화면. 이어서 하기 진행률과 하고 싶은 일 카드 목록",
-            "caption": "홈 · 하고 싶은 일을 고르면 단계별 안내 시작"
+            "src": "/images/projects/git_navigator/architecture.png",
+            "alt": "Git 네비게이터 시스템 아키텍처. 웹사이트와 VS Code 확장이 Vercel 함수 /api/ask를 거쳐 Supabase와 OpenAI로 이어지는 구조",
+            "caption": "시스템 아키텍처 · AI 질문은 항상 서버 한 곳을 거침"
           },
           {
-            "src": "/images/projects/git_navigator/web-map.png",
-            "alt": "코드가 지나가는 네 장소와 8개 상황 순서를 보여주는 Git 지도 화면",
-            "caption": "나의 Git 지도 · 큰 그림과 지금 내 위치"
+            "src": "/images/projects/git_navigator/service-flow.png",
+            "alt": "Git 네비게이터 서비스 흐름 5단계: 막힌 곳 말하기, 단계별 안내, 확인, AI 질문, 완료와 다음 길",
+            "caption": "서비스 흐름 · 막힌 곳에서 다음 명령어까지 5단계"
           },
           {
-            "src": "/images/projects/git_navigator/web-compare.png",
-            "alt": "commit과 push처럼 헷갈리는 용어 쌍을 비교하는 카드와 OX 퀴즈 화면",
+            "src": "/images/projects/git_navigator/screen-home.png",
+            "alt": "Git 네비게이터 홈 화면. 막힌 상황 검색 칸, 이어서 하기 진행률, 8개 상황 순서를 보여 주는 나의 Git 지도",
+            "caption": "홈 · 막힌 상황 검색과 나의 Git 지도"
+          },
+          {
+            "src": "/images/projects/git_navigator/screen-search.png",
+            "alt": "push가 rejected 된다고 검색하자 고친 코드 다시 올리기 5단계와 git pull, git push 명령어를 찾아 준 화면",
+            "caption": "상황 검색 · 에러 문구로 맞는 길 찾기"
+          },
+          {
+            "src": "/images/projects/git_navigator/screen-guide.png",
+            "alt": "고친 코드 다시 올리기 안내의 1단계 화면. 진행 단계 표시, 코드가 있는 장소, git status 명령어와 복사 버튼",
+            "caption": "단계별 안내 · 명령어와 쉬운 설명을 한 단계씩"
+          },
+          {
+            "src": "/images/projects/git_navigator/screen-compare.png",
+            "alt": "커밋과 푸시를 항목별로 나란히 비교한 표와 OX 퀴즈가 있는 용어 비교 화면",
             "caption": "용어 비교 · 헷갈리는 8쌍과 OX 퀴즈"
           }
         ],

@@ -12,7 +12,7 @@ type Labels = { prev: string; next: string; slide: (current: number, total: numb
 const SIZES: Record<string, { width: number; height: number }> = {
   hospin: { width: 2216, height: 1248 },
   olive_you: { width: 1920, height: 1080 },
-  git_navigator: { width: 1280, height: 800 },
+  git_navigator: { width: 1920, height: 1080 },
 };
 
 function sizeFor(src: string) {
