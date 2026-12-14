@@ -466,34 +466,29 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/git_navigator/architecture.png",
-            "alt": "Git 네비게이터 시스템 아키텍처. 웹사이트와 VS Code 확장이 Vercel 함수 /api/ask를 거쳐 Supabase와 OpenAI로 이어지는 구조",
+            "src": "/images/projects/git_navigator/system-architecture.png",
+            "alt": "Git 네비게이터 시스템 아키텍처. 웹사이트와 VS Code 확장이 Vercel 함수 /api/ask를 거쳐 Supabase, OpenAI, GitHub OAuth로 이어지는 구조",
             "caption": "시스템 아키텍처 · AI 질문은 항상 서버 한 곳을 거침"
           },
           {
-            "src": "/images/projects/git_navigator/service-flow.png",
-            "alt": "Git 네비게이터 서비스 흐름 5단계: 막힌 곳 말하기, 단계별 안내, 확인, AI 질문, 완료와 다음 길",
-            "caption": "서비스 흐름 · 막힌 곳에서 다음 명령어까지 5단계"
+            "src": "/images/projects/git_navigator/request-flow.png",
+            "alt": "AI 질문 요청 처리 흐름 5단계: 입력 검증, 설정과 본인 확인, 한도 예약, RAG와 OpenAI 호출, 답변 기록. 단계마다 실패 시 돌려주는 상태 코드와 하루 한도 표시",
+            "caption": "요청 처리 흐름 · OpenAI를 부르기 전에 한도를 예약하고 실패는 단계별로 차단"
           },
           {
-            "src": "/images/projects/git_navigator/screen-home.png",
-            "alt": "Git 네비게이터 홈 화면. 막힌 상황 검색 칸, 이어서 하기 진행률, 8개 상황 순서를 보여 주는 나의 Git 지도",
-            "caption": "홈 · 막힌 상황 검색과 나의 Git 지도"
+            "src": "/images/projects/git_navigator/vscode-extension.png",
+            "alt": "VS Code 확장 화면 두 개. 폴더 상태를 읽어 고친 코드 다시 올리기를 추천하는 화면과, 명령어를 터미널에 넣는 단계 안내 화면",
+            "caption": "VS Code 확장 · 폴더의 Git 상태를 읽고 지금 할 일 추천"
           },
           {
-            "src": "/images/projects/git_navigator/screen-search.png",
+            "src": "/images/projects/git_navigator/live-search.png",
             "alt": "push가 rejected 된다고 검색하자 고친 코드 다시 올리기 5단계와 git pull, git push 명령어를 찾아 준 화면",
             "caption": "상황 검색 · 에러 문구로 맞는 길 찾기"
           },
           {
-            "src": "/images/projects/git_navigator/screen-guide.png",
+            "src": "/images/projects/git_navigator/live-guide.png",
             "alt": "고친 코드 다시 올리기 안내의 1단계 화면. 진행 단계 표시, 코드가 있는 장소, git status 명령어와 복사 버튼",
             "caption": "단계별 안내 · 명령어와 쉬운 설명을 한 단계씩"
-          },
-          {
-            "src": "/images/projects/git_navigator/screen-compare.png",
-            "alt": "커밋과 푸시를 항목별로 나란히 비교한 표와 OX 퀴즈가 있는 용어 비교 화면",
-            "caption": "용어 비교 · 헷갈리는 8쌍과 OX 퀴즈"
           }
         ],
         "keyFigure": "111",

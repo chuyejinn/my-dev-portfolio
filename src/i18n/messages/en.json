@@ -465,34 +465,29 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/git_navigator/architecture.png",
-            "alt": "Git Navigator system architecture: the website and VS Code extension go through the Vercel function /api/ask to reach Supabase and OpenAI",
+            "src": "/images/projects/git_navigator/system-architecture.png",
+            "alt": "Git Navigator system architecture: the website and VS Code extension go through the Vercel function /api/ask to reach Supabase, OpenAI and GitHub OAuth",
             "caption": "System architecture · AI questions always pass through one server"
           },
           {
-            "src": "/images/projects/git_navigator/service-flow.png",
-            "alt": "Git Navigator service flow in 5 steps: describe the problem, step-by-step guide, check, ask AI, finish and continue",
-            "caption": "Service flow · 5 steps from stuck to the next command"
+            "src": "/images/projects/git_navigator/request-flow.png",
+            "alt": "AI question request flow in 5 stages: input validation, config and identity check, quota reservation, RAG and OpenAI call, answer logging, with the status code returned when each stage fails and the daily limits",
+            "caption": "Request flow · Quota is reserved before OpenAI is called, and failures are stopped stage by stage"
           },
           {
-            "src": "/images/projects/git_navigator/screen-home.png",
-            "alt": "Git Navigator home screen with a situation search box, a resume-progress ring, and a Git map of 8 situations",
-            "caption": "Home · Situation search and my Git map"
+            "src": "/images/projects/git_navigator/vscode-extension.png",
+            "alt": "Two VS Code extension screens: one recommending the next task from the folder state, and one step guide that inserts the command into the terminal",
+            "caption": "VS Code extension · Reads the folder Git state and recommends the next step"
           },
           {
-            "src": "/images/projects/git_navigator/screen-search.png",
+            "src": "/images/projects/git_navigator/live-search.png",
             "alt": "Searching for a rejected push returns the 5-step guide for pushing edited code, with git pull and git push commands",
             "caption": "Situation search · Finding the right path from an error message"
           },
           {
-            "src": "/images/projects/git_navigator/screen-guide.png",
+            "src": "/images/projects/git_navigator/live-guide.png",
             "alt": "Step 1 of the guide for pushing edited code, showing the step tracker, where the code currently is, and the git status command with a copy button",
             "caption": "Step-by-step guide · One command and plain explanation at a time"
-          },
-          {
-            "src": "/images/projects/git_navigator/screen-compare.png",
-            "alt": "Term comparison screen with a side-by-side table for commit and push and an O/X quiz",
-            "caption": "Term comparison · 8 confusing pairs and an O/X quiz"
           }
         ],
         "keyFigure": "111",
