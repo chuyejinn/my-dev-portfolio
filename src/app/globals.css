@@ -3130,3 +3130,10 @@ html.focus-mode main section:not([data-focus-active]) {
     transform: none !important;
   }
 }
+
+/* project dialog: live service + GitHub links side by side */
+.dialog__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

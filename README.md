@@ -34,7 +34,7 @@ Spring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연�
 - **Hero** — 이름, 직무(Backend Developer × LLM), 소개, 이력서·GitHub·Email
 - **핵심 역량** — 백엔드 API 설계·배포, 요청 흐름 분석·성능 개선, LLM 기능 연동, 실사용자 서비스·운영
 - **개발 방식** — 문제를 대하는 방식 두 가지
-- **프로젝트** — HOSPIN, OLIVE YOU
+- **프로젝트** — HOSPIN, OLIVE YOU, Git 네비게이터
 - **사이드 프로젝트** — 축제 성격유형 추천 웹 서비스
 - **경험** — NVIDIA AI CAMPUS (AI코어 엔지니어 AX과정, 진행 중), 4년간의 공과대학 학생회 활동
 - **기술 · 학력 · 자격** — 기술 스택, 전공과 수강 과목(과목 보기), 자격증
@@ -53,6 +53,12 @@ Spring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연�
 - OpenAI Tool Calling으로 자연어 지역 입력을 날씨·대기질 API 호출로 연결
 - 피부 분석 API의 7개 지표를 증상으로 바꾸고, 날씨·피부·개인 패턴으로 루틴 결정 (10개 조건 10/10 검증)
 - Gradio 기반 모바일 반응형 UI 디자인
+
+### Git 네비게이터 — Git 입문자를 위한 길찾기 서비스 (개인 프로젝트, 5일)
+
+- 하고 싶은 일을 고르면 명령어를 단계별로 안내하는 웹 서비스와 VS Code 확장 (React, Vercel Functions, OpenAI API, Supabase)
+- OpenAI 호출 전에 DB에서 한도를 예약하는 비용 방어와 fail closed 처리, 간단한 RAG
+- 자동 테스트 111개, GitHub Actions CI, VS Code 마켓플레이스 배포
 
 ### 축제 성격유형 추천 웹 서비스 — 사이드 프로젝트
 
