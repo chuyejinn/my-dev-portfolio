@@ -502,8 +502,8 @@
         "title": "BUSMATE",
         "description": "A commute study AI agent (PWA): upload a lecture PDF and it plans listening and answer-by-ear quizzes around today's bus ride, your condition and the questions you got wrong",
         "role": "Planning (PM) · Deployment · Operations",
-        "period": "2026.12",
-        "teamSize": "Planned by me · built by one developer and an AI coding tool",
+        "period": "2026.12.09 - 12.10 · 2 days",
+        "teamSize": "Team project · 2 people · AI pair programming",
         "tech": [
           "React",
           "Vite PWA",
@@ -516,33 +516,46 @@
           "Railway"
         ],
         "achievements": [
-          "Another developer built and deployed the must-have features in 2 days from the PRD and SPEC alone",
-          "97 decisions recorded with a number and a reason (DEC-001 to 097)"
+          "Must-have features built by another developer in 2 days from my spec alone",
+          "97 decisions recorded, server memory from over 2GB to about 180MB"
         ],
         "detail": {
-          "overview": "This service started from my own commute by intercity bus between Pangyo and Incheon, and the feeling that the time on the bus was wasted. Reading a screen on a shaking bus is hard, so I planned an app where you upload a whole lecture PDF, get a plan that fits the ride exactly, and listen and answer by ear without looking at the screen.\n\nMy role was planning, deployment and operations. I defined the problem and wrote the PRD and SPEC. The must-have features were built in 2 days by another bootcamp trainee, working only from my documents as a cross-development assignment. I then took the project back, had an AI coding tool finish the remaining 8 features, connected the public data API, deployed it, and decided what to fix by using it myself. I wrote almost none of the code directly.",
+          "overview": "An app I planned for studying by ear on my intercity bus commute, without looking at the screen. Upload a lecture PDF and it builds a listening and quiz plan sized to the ride.\n\nI owned planning, deployment and operations. Another trainee built the must-have features in 2 days (Dec 9 to 10) from my spec alone. I then took it back, added 8 features with an AI coding tool, and deployed it on Dec 15.",
           "tasks": [
-            "Wrote the PRD and SPEC with feature IDs, Must/Should priorities, acceptance criteria and screen flow, detailed enough to build without contacting me",
-            "Set the differentiators: a whole lecture PDF instead of photos, a plan sized to the ride, segments matched to stops and transfers, listening and answering by ear",
-            "Chose how to know the location: a \"I'm on board\" button plus public bus positions instead of phone GPS (no privacy burden, works on the web)",
-            "Finished the remaining 8 features with an AI coding tool: time-of-day mode, tired mode, route registration, get-off and transfer alerts, streaks, follow my bus, route missions, retrying wrong answers",
-            "Decided the fixes for 6 problems found by using it: show stop direction by terminal name and warn on a mismatch, show the script as text in eye mode, pick units on the home screen",
-            "Applied for and connected the TAGO bus position, route and arrival APIs from the Korean public data portal",
-            "Deployed with GitHub, Railway (server) and Vercel (frontend), keeping API keys only in server environment variables",
-            "When the planned AI model was not available on my account, tested which models worked before switching instead of guessing"
+            "Wrote the PRD and SPEC: feature IDs, priorities, acceptance criteria, screen flow",
+            "Planned the lock screen quiz: answer without looking, using the media buttons (next is O, previous is X) or a single earbud tap",
+            "Chose a \"I'm on board\" button plus public bus positions instead of phone GPS",
+            "Added 8 features with an AI coding tool (tired mode, route registration, get-off and transfer alerts, and more)",
+            "Decided the fixes for 6 problems found by using the app myself",
+            "Applied for and connected the public bus API, deployed on Railway and Vercel"
           ],
           "problemSolving": {
-            "problem": "When I deployed to a free server on my own account, the server kept restarting and the app was unusable.",
-            "analysis": "At startup the server loaded the embedding model for textbook search (bge-m3, over 2GB) into memory. The options were a paid plan, a smaller local model, or moving embeddings to an external API.",
-            "solution": "I chose not to pay a fixed cost for a personal app and picked the option of sending textbook embeddings to the OpenAI API, switched by one environment variable. Local development stayed the same, and the trade-offs (textbook content leaves the server, search quality not compared) are written in the decision log (DEC-097).",
-            "result": "Server memory dropped from over 2GB to about 180MB, and the service runs within the free tier."
+            "problem": "On a free server, the deployed server kept shutting down.",
+            "analysis": "The cause was loading the textbook search model (over 2GB) into server memory.",
+            "solution": "Instead of a paid plan, I decided to move textbook embeddings to an external API.",
+            "result": "Memory went from over 2GB to about 180MB, running within the free tier."
           }
         },
         "gallery": [
           {
-            "src": "/images/projects/busmate/app-screens.png",
-            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit for the ride; listening on the bus, showing stops left until the transfer; this week's record with study time and accuracy",
-            "caption": "App screens · home, listening on the bus, this week's record"
+            "src": "/images/projects/busmate/screens-listen.png",
+            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit; ear-mode listening with the screen off; eye-mode listening that also shows the script as text",
+            "caption": "App screens · home, ear-mode listening, eye-mode listening"
+          },
+          {
+            "src": "/images/projects/busmate/screens-quiz.png",
+            "alt": "Three BUSMATE app screens (in Korean). Eye-mode quiz with four large answer tiles, this week's record with study time and accuracy, and settings for voice, quiz mode, route and textbook",
+            "caption": "App screens · eye-mode quiz, this week's record, settings"
+          },
+          {
+            "src": "/images/projects/busmate/lock-screen-quiz.png",
+            "alt": "BUSMATE lock screen quiz design mock (in Korean). On the lock screen media widget, next track answers O and previous track answers X, and a single earbud tap also answers",
+            "caption": "Lock screen quiz · next track is O, previous is X, or one earbud tap (design mock)"
+          },
+          {
+            "src": "/images/projects/busmate/numbers.png",
+            "alt": "BUSMATE in numbers (labels in Korean). Built in 2 days from the spec alone, 8 added features, 6 problems fixed, 97 decisions recorded, server memory from over 2GB to 180MB; planning, finishing and deployment by me, must-have implementation by one developer",
+            "caption": "In numbers · 2 days, 8 features, 6 fixes, 97 decisions, 2GB → 180MB"
           },
           {
             "src": "/images/projects/busmate/architecture.png",
@@ -553,15 +566,11 @@
             "src": "/images/projects/busmate/service-flow.png",
             "alt": "BUSMATE service flow in 8 steps (labels in Korean): upload textbook, register route, pick condition and unit, AI builds the plan, listen, quiz, transfer and get-off alerts, summary and records",
             "caption": "Service flow · from uploading the textbook to getting off the bus"
-          },
-          {
-            "src": "/images/projects/busmate/process-role.png",
-            "alt": "BUSMATE process and roles in 4 steps (labels in Korean): my planning, 2 days of cross-development by another trainee, finishing with an AI coding tool, my deployment and operations",
-            "caption": "Process and roles · who did what"
           }
         ],
         "keyFigure": "97",
-        "keyLabel": "Decisions recorded with reasons · from planning to deployment"
+        "keyLabel": "Decisions recorded with a number and a reason",
+        "github": "https://github.com/chuyejinn/busmate"
       }
     },
     "imageAlt": "{title} project screenshot {index}",
