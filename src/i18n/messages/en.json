@@ -457,6 +457,7 @@
             "result": "Shared Wi-Fi users no longer block each other, and a service-wide cap of 100 questions a day and 1,000 a month puts a ceiling on cost."
           }
         },
+        "github": "https://github.com/chuyejinn/git-navigator",
         "demo": "https://git-navigator-hazel.vercel.app",
         "video": {
           "src": "/videos/projects/git_navigator/promo.mp4",
