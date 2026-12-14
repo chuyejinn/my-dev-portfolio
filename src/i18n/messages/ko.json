@@ -458,6 +458,7 @@
             "result": "공용 와이파이에서도 서로 막지 않게 되었고, 서비스 전체 하루 100번·한 달 1000번 한도로 비용 상한을 두었습니다."
           }
         },
+        "github": "https://github.com/chuyejinn/git-navigator",
         "demo": "https://git-navigator-hazel.vercel.app",
         "video": {
           "src": "/videos/projects/git_navigator/promo.mp4",
