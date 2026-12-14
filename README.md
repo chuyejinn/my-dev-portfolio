@@ -34,7 +34,7 @@ Spring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연�
 - **Hero** — 이름, 직무(Backend Developer × LLM), 소개, 이력서·GitHub·Email
 - **핵심 역량** — 백엔드 API 설계·배포, 요청 흐름 분석·성능 개선, LLM 기능 연동, 실사용자 서비스·운영
 - **개발 방식** — 문제를 대하는 방식 두 가지
-- **프로젝트** — HOSPIN, OLIVE YOU, Git 네비게이터
+- **프로젝트** — HOSPIN, OLIVE YOU, Git 네비게이터, BUSMATE
 - **사이드 프로젝트** — 축제 성격유형 추천 웹 서비스
 - **경험** — NVIDIA AI CAMPUS (AI코어 엔지니어 AX과정, 진행 중), 4년간의 공과대학 학생회 활동
 - **기술 · 학력 · 자격** — 기술 스택, 전공과 수강 과목(과목 보기), 자격증
