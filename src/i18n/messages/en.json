@@ -458,6 +458,11 @@
           }
         },
         "demo": "https://git-navigator-hazel.vercel.app",
+        "video": {
+          "src": "/videos/projects/git_navigator/promo.mp4",
+          "poster": "/images/projects/git_navigator/promo-poster.jpg",
+          "label": "Git Navigator promo video showing error search, step-by-step guides, AI questions, and the VS Code extension"
+        },
         "gallery": [
           {
             "src": "/images/projects/git_navigator/web-home.png",
@@ -490,7 +495,8 @@
       "prev": "Previous image",
       "next": "Next image",
       "gallery": "Docs and screens",
-      "slide": "{current} / {total}"
+      "slide": "{current} / {total}",
+      "video": "Promo video"
     }
   },
   "personalProjects": {

@@ -18,6 +18,7 @@ type ProjectDetail = {
   tech: string[];
   github?: string;
   demo?: string;
+  video?: { src: string; poster: string; label: string };
   gallery?: GalleryImage[];
   detail: {
     overview: string;
@@ -238,6 +239,29 @@ export function ProjectDialog() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+              </section>
+            )}
+
+            {project.video && (
+              <section
+                id={`${active}-video`}
+                className='block'
+                aria-labelledby={`${active}-video-title`}
+              >
+                <h3 id={`${active}-video-title`} className='block__title'>
+                  {labels('video')}
+                </h3>
+                <video
+                  key={active}
+                  className='dialog__video'
+                  controls
+                  playsInline
+                  preload='none'
+                  poster={project.video.poster}
+                  aria-label={project.video.label}
+                >
+                  <source src={project.video.src} type='video/mp4' />
+                </video>
               </section>
             )}
 

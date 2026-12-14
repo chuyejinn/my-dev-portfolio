@@ -459,6 +459,11 @@
           }
         },
         "demo": "https://git-navigator-hazel.vercel.app",
+        "video": {
+          "src": "/videos/projects/git_navigator/promo.mp4",
+          "poster": "/images/projects/git_navigator/promo-poster.jpg",
+          "label": "Git 네비게이터 홍보 영상. 에러 문구로 길 찾기, 단계별 안내, AI 질문, VS Code 확장을 차례로 보여 줌"
+        },
         "gallery": [
           {
             "src": "/images/projects/git_navigator/web-home.png",
@@ -491,7 +496,8 @@
       "prev": "이전 이미지",
       "next": "다음 이미지",
       "gallery": "문서와 화면",
-      "slide": "{current} / {total}"
+      "slide": "{current} / {total}",
+      "video": "홍보 영상"
     }
   },
   "personalProjects": {
