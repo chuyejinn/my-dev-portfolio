@@ -503,7 +503,7 @@
         "description": "A commute study AI agent (PWA): upload a lecture PDF and it plans listening and answer-by-ear quizzes around today's bus ride, your condition and the questions you got wrong",
         "role": "Planning (PM) · Deployment · Operations",
         "period": "2026.12.09 - 12.10 · 2 days",
-        "teamSize": "Planned by me · built by one developer and an AI coding tool",
+        "teamSize": "Team project · 2 people · AI pair programming",
         "tech": [
           "React",
           "Vite PWA",
@@ -537,9 +537,14 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/busmate/app-screens.png",
-            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit for the ride; listening on the bus, showing stops left until the transfer; this week's record with study time and accuracy",
-            "caption": "App screens · home, listening on the bus, this week's record"
+            "src": "/images/projects/busmate/screens-listen.png",
+            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit; ear-mode listening with the screen off; eye-mode listening that also shows the script as text",
+            "caption": "App screens · home, ear-mode listening, eye-mode listening"
+          },
+          {
+            "src": "/images/projects/busmate/screens-quiz.png",
+            "alt": "Three BUSMATE app screens (in Korean). Eye-mode quiz with four large answer tiles, this week's record with study time and accuracy, and settings for voice, quiz mode, route and textbook",
+            "caption": "App screens · eye-mode quiz, this week's record, settings"
           },
           {
             "src": "/images/projects/busmate/numbers.png",

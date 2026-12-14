@@ -504,7 +504,7 @@
         "description": "수업 PDF를 올리면 오늘 버스 이동 시간, 컨디션, 틀렸던 문제에 맞춰 듣기와 귀로 푸는 퀴즈 계획을 짜 주는 출퇴근 공부 AI 에이전트 (PWA)",
         "role": "기획(PM) · 배포 · 운영",
         "period": "2026.12.09 - 12.10 · 2일",
-        "teamSize": "기획 본인 · 구현은 개발자 1명과 AI 코딩 도구",
+        "teamSize": "팀 프로젝트 · 2인 · AI 페어 프로그래밍",
         "tech": [
           "React",
           "Vite PWA",
@@ -538,9 +538,14 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/busmate/app-screens.png",
-            "alt": "BUSMATE 앱 화면 세 개. 이동 시간과 컨디션, 공부할 단원을 고르는 홈, 환승할 곳까지 남은 정류장을 보여 주는 버스 안 듣기, 공부 시간과 정답률을 보여 주는 이번 주 기록",
-            "caption": "앱 화면 · 홈, 버스 안 듣기, 이번 주 기록"
+            "src": "/images/projects/busmate/screens-listen.png",
+            "alt": "BUSMATE 앱 화면 세 개. 컨디션과 단원을 고르는 홈, 화면을 끄고 이어폰으로 듣는 귀 모드 듣기, 듣는 내용을 글로도 보여 주는 눈 모드 듣기",
+            "caption": "앱 화면 · 홈, 귀 모드 듣기, 눈 모드 듣기"
+          },
+          {
+            "src": "/images/projects/busmate/screens-quiz.png",
+            "alt": "BUSMATE 앱 화면 세 개. 네 칸 중 하나를 크게 누르는 눈 모드 퀴즈, 공부 시간과 정답률을 보여 주는 이번 주 기록, 목소리와 퀴즈 방식, 노선, 교재를 고르는 설정",
+            "caption": "앱 화면 · 눈 모드 퀴즈, 이번 주 기록, 설정"
           },
           {
             "src": "/images/projects/busmate/numbers.png",
