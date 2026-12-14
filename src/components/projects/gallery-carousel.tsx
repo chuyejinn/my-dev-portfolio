@@ -13,11 +13,13 @@ const SIZES: Record<string, { width: number; height: number }> = {
   hospin: { width: 2216, height: 1248 },
   olive_you: { width: 1920, height: 1080 },
   git_navigator: { width: 1920, height: 1080 },
+  busmate: { width: 1920, height: 1200 },
 };
 
 function sizeFor(src: string) {
   if (src.includes('/olive_you/')) return SIZES.olive_you;
   if (src.includes('/git_navigator/')) return SIZES.git_navigator;
+  if (src.includes('/busmate/')) return SIZES.busmate;
   return SIZES.hospin;
 }
 

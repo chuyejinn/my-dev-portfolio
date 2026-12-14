@@ -497,10 +497,75 @@
         ],
         "keyFigure": "111",
         "keyLabel": "Automated tests passing · web and VS Code extension"
+      },
+      "busmate": {
+        "title": "BUSMATE",
+        "description": "A commute study AI agent (PWA): upload a lecture PDF and it plans listening and answer-by-ear quizzes around today's bus ride, your condition and the questions you got wrong",
+        "role": "Planning (PM) · Deployment · Operations",
+        "period": "2026.12",
+        "teamSize": "Planned by me · built by one developer and an AI coding tool",
+        "tech": [
+          "React",
+          "Vite PWA",
+          "FastAPI",
+          "SQLite",
+          "Chroma",
+          "OpenAI API (LLM · TTS · embeddings)",
+          "TAGO public bus API",
+          "Vercel",
+          "Railway"
+        ],
+        "achievements": [
+          "Another developer built and deployed the must-have features in 2 days from the PRD and SPEC alone",
+          "97 decisions recorded with a number and a reason (DEC-001 to 097)"
+        ],
+        "detail": {
+          "overview": "This service started from my own commute by intercity bus between Pangyo and Incheon, and the feeling that the time on the bus was wasted. Reading a screen on a shaking bus is hard, so I planned an app where you upload a whole lecture PDF, get a plan that fits the ride exactly, and listen and answer by ear without looking at the screen.\n\nMy role was planning, deployment and operations. I defined the problem and wrote the PRD and SPEC. The must-have features were built in 2 days by another bootcamp trainee, working only from my documents as a cross-development assignment. I then took the project back, had an AI coding tool finish the remaining 8 features, connected the public data API, deployed it, and decided what to fix by using it myself. I wrote almost none of the code directly.",
+          "tasks": [
+            "Wrote the PRD and SPEC with feature IDs, Must/Should priorities, acceptance criteria and screen flow, detailed enough to build without contacting me",
+            "Set the differentiators: a whole lecture PDF instead of photos, a plan sized to the ride, segments matched to stops and transfers, listening and answering by ear",
+            "Chose how to know the location: a \"I'm on board\" button plus public bus positions instead of phone GPS (no privacy burden, works on the web)",
+            "Finished the remaining 8 features with an AI coding tool: time-of-day mode, tired mode, route registration, get-off and transfer alerts, streaks, follow my bus, route missions, retrying wrong answers",
+            "Decided the fixes for 6 problems found by using it: show stop direction by terminal name and warn on a mismatch, show the script as text in eye mode, pick units on the home screen",
+            "Applied for and connected the TAGO bus position, route and arrival APIs from the Korean public data portal",
+            "Deployed with GitHub, Railway (server) and Vercel (frontend), keeping API keys only in server environment variables",
+            "When the planned AI model was not available on my account, tested which models worked before switching instead of guessing"
+          ],
+          "problemSolving": {
+            "problem": "When I deployed to a free server on my own account, the server kept restarting and the app was unusable.",
+            "analysis": "At startup the server loaded the embedding model for textbook search (bge-m3, over 2GB) into memory. The options were a paid plan, a smaller local model, or moving embeddings to an external API.",
+            "solution": "I chose not to pay a fixed cost for a personal app and picked the option of sending textbook embeddings to the OpenAI API, switched by one environment variable. Local development stayed the same, and the trade-offs (textbook content leaves the server, search quality not compared) are written in the decision log (DEC-097).",
+            "result": "Server memory dropped from over 2GB to about 180MB, and the service runs within the free tier."
+          }
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/busmate/app-screens.png",
+            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit for the ride; listening on the bus, showing stops left until the transfer; this week's record with study time and accuracy",
+            "caption": "App screens · home, listening on the bus, this week's record"
+          },
+          {
+            "src": "/images/projects/busmate/architecture.png",
+            "alt": "BUSMATE architecture (labels in Korean). An iPhone home screen web app talks to a React frontend on Vercel and a FastAPI server on Railway, which calls OpenAI and the public bus API. API keys stay on the server",
+            "caption": "Architecture · frontend on Vercel, server on Railway, API keys only on the server"
+          },
+          {
+            "src": "/images/projects/busmate/service-flow.png",
+            "alt": "BUSMATE service flow in 8 steps (labels in Korean): upload textbook, register route, pick condition and unit, AI builds the plan, listen, quiz, transfer and get-off alerts, summary and records",
+            "caption": "Service flow · from uploading the textbook to getting off the bus"
+          },
+          {
+            "src": "/images/projects/busmate/process-role.png",
+            "alt": "BUSMATE process and roles in 4 steps (labels in Korean): my planning, 2 days of cross-development by another trainee, finishing with an AI coding tool, my deployment and operations",
+            "caption": "Process and roles · who did what"
+          }
+        ],
+        "keyFigure": "97",
+        "keyLabel": "Decisions recorded with reasons · from planning to deployment"
       }
     },
     "imageAlt": "{title} project screenshot {index}",
-    "subtitle": "One project where I owned the backend from design to deployment, one where I turned an LLM into a working feature, and an AI service I planned and shipped on my own.",
+    "subtitle": "One project where I owned the backend from design to deployment, one where I turned an LLM into a working feature, an AI service I planned and shipped on my own, and a service I specified, handed off for implementation and took to deployment.",
     "labels": {
       "period": "Period",
       "role": "Role",

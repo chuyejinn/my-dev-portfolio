@@ -9,6 +9,7 @@ export const PROJECT_KEYS = [
   'hospin',
   'olive_you',
   'git_navigator',
+  'busmate',
   'festival-test',
 ] as const;
 export type ProjectKey = (typeof PROJECT_KEYS)[number];
