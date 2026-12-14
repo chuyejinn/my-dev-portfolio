@@ -12,7 +12,7 @@ type ProjectRow = {
   keyLabel: string;
 };
 
-const KEYS = ['hospin', 'olive_you'] as const;
+const KEYS = ['hospin', 'olive_you', 'git_navigator'] as const;
 
 export function Projects() {
   const t = useTranslations('projects');

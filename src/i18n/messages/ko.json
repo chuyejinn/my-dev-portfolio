@@ -287,7 +287,8 @@
       "analysis": "분석",
       "solution": "개선",
       "result": "결과",
-      "viewGithub": "GitHub에서 프로젝트 보기"
+      "viewGithub": "GitHub에서 프로젝트 보기",
+      "viewDemo": "서비스 바로 가기"
     },
     "items": {
       "hospin": {
@@ -414,10 +415,93 @@
             "caption": "앱 화면 · 홈, 피부 리포트, 하루 루틴, 7일 기록"
           }
         ]
+      },
+      "git_navigator": {
+        "title": "Git 네비게이터",
+        "description": "Git을 처음 쓰는 사람이 하고 싶은 일을 고르면 따라 칠 명령어를 단계별로 안내하고, 막히면 AI에게 물어볼 수 있는 웹 서비스와 VS Code 확장",
+        "role": "기획 · 설계 · 개발 · 배포 전담",
+        "period": "2026.12 · 3일",
+        "teamSize": "개인 프로젝트 · AI 페어 프로그래밍",
+        "tech": [
+          "TypeScript",
+          "React 19",
+          "Vite",
+          "Vercel Functions",
+          "OpenAI API",
+          "Supabase (PostgreSQL)",
+          "VS Code Extension API",
+          "Vitest",
+          "GitHub Actions"
+        ],
+        "achievements": [
+          "웹사이트 배포, VS Code 마켓플레이스에 확장 1.0.1 배포",
+          "자동 테스트 111개 통과, PR마다 GitHub Actions로 테스트와 빌드 실행"
+        ],
+        "detail": {
+          "overview": "수업에서 Git을 배워도 과제를 올리려면 \"지금 뭘 쳐야 하지?\"에서 멈추는 문제에서 출발한 서비스입니다. 하고 싶은 일 8가지 중 하나를 고르면 명령어를 순서대로 쉬운 말로 안내하고, 막히면 지금 단계를 알고 있는 AI에게 질문할 수 있습니다.\n\nPRD와 SPEC 작성부터 서버리스 API, 사용량 제한 DB 설계, VS Code 확장, 배포까지 혼자 맡았고, Claude와 페어 프로그래밍으로 개발했습니다. 결정은 직접 내리고, AI가 쓴 코드도 테스트와 CI를 통과해야 합쳤습니다.",
+          "tasks": [
+            "막힌 상황이나 에러 문구를 그대로 검색하면 맞는 길을 찾아 주는 상황 검색, 8가지 상황 단계 안내, 용어 비교 8쌍과 OX 퀴즈를 \"조별과제 보고서\" 비유 하나로 통일",
+            "기록을 지우는 위험한 명령어는 빨간 경고와 한 번 더 확인, 명령어 칸과 설명을 분리해 복사 실수 방지",
+            "OpenAI 호출을 Vercel 서버리스 함수(/api/ask)로 감싸 API 키를 서버에만 두는 구조 설계",
+            "OpenAI를 부르기 전에 Supabase 함수가 한도를 세고 자리를 예약하는 비용 방어 구현 (기기·로그인·IP·서비스 전체 하루·한 달 한도)",
+            "DB나 키 확인이 실패하면 질문을 막는 fail closed 처리, 기록은 IP·기기 번호를 해시로만 저장",
+            "질문과 비슷한 사이트 안내 3개를 단어 겹침 점수로 찾아 근거로 붙이는 간단한 RAG로 엉뚱한 답 줄이기",
+            "VS Code 확장: 내장 Git API로 브랜치·변경 파일·ahead/behind·충돌을 읽어 지금 할 일을 추천하는 순수 함수와 테스트",
+            "확장 보안: GitHub 토큰은 공식 서버에만 전송, 터미널에는 안내 명령어와 똑같은 것만 넣고 Enter는 사용자가 누름",
+            "GitHub OAuth 로그인(서명 쿠키), 웹과 확장이 같은 JSON 콘텐츠를 읽도록 구성",
+            "연습 폴더에서 처음부터 끝까지 직접 따라 하며 찾은 문제(조용한 성공 안내, 예시 커밋 번호, vim 탈출) 수정"
+          ],
+          "problemSolving": {
+            "problem": "하루 AI 질문 수를 IP로 세었더니, 학교처럼 같은 와이파이를 쓰는 여러 명이 한도를 나눠 써서 한 사람이 다른 사람을 막는 문제가 있었습니다.",
+            "analysis": "직접 질문하다가 발견했고, IP는 사람이 아니라 네트워크를 가리킨다는 점이 원인이었습니다. 반대로 IP 제한을 없애면 비용 폭주를 막을 장치가 사라졌습니다.",
+            "solution": "브라우저와 확장마다 무작위 기기 번호를 만들어 사람 단위로 세고, IP는 넓은 안전장치로 남겼습니다. 로그인하면 계정 단위로 더 많이 허용하고, 서비스 전체 한도를 따로 두었습니다.",
+            "result": "공용 와이파이에서도 서로 막지 않게 되었고, 서비스 전체 하루 100번·한 달 1000번 한도로 비용 상한을 두었습니다."
+          }
+        },
+        "demo": "https://git-navigator-hazel.vercel.app",
+        "video": {
+          "src": "/videos/projects/git_navigator/promo.mp4",
+          "poster": "/images/projects/git_navigator/promo-poster.jpg",
+          "label": "Git 네비게이터 홍보 영상. 에러 문구로 길 찾기, 단계별 안내, AI 질문, VS Code 확장을 차례로 보여 줌"
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/git_navigator/architecture-overview.png",
+            "alt": "Git 네비게이터 시스템 아키텍처. 웹사이트와 VS Code 확장이 Vercel 함수 /api/ask를 거쳐 Supabase, OpenAI, GitHub OAuth로 이어지는 구조",
+            "caption": "시스템 아키텍처 · AI 질문은 항상 서버 한 곳을 거침"
+          },
+          {
+            "src": "/images/projects/git_navigator/request-flow.png",
+            "alt": "AI 질문 요청 처리 흐름 5단계: 입력 검증, 설정과 본인 확인, 한도 예약, RAG와 OpenAI 호출, 답변 기록. 단계마다 실패 시 돌려주는 상태 코드와 하루 한도 표시",
+            "caption": "요청 처리 흐름 · OpenAI를 부르기 전에 한도를 예약하고 실패는 단계별로 차단"
+          },
+          {
+            "src": "/images/projects/git_navigator/live-ask.png",
+            "alt": "AI 질문 화면. push가 rejected 된다는 질문에 먼저 git pull로 최신본을 받고 다시 git push 하라고 조별과제 비유와 복사 버튼이 달린 명령어로 답한 모습",
+            "caption": "AI 질문 · 사이트 안내를 근거로 쉬운 말과 명령어로 답변"
+          },
+          {
+            "src": "/images/projects/git_navigator/vscode-extension.png",
+            "alt": "VS Code 확장 화면 두 개. 폴더 상태를 읽어 고친 코드 다시 올리기를 추천하는 화면과, 명령어를 터미널에 넣는 단계 안내 화면",
+            "caption": "VS Code 확장 · 폴더의 Git 상태를 읽고 지금 할 일 추천"
+          },
+          {
+            "src": "/images/projects/git_navigator/live-search.png",
+            "alt": "push가 rejected 된다고 검색하자 고친 코드 다시 올리기 5단계와 git pull, git push 명령어를 찾아 준 화면",
+            "caption": "상황 검색 · 에러 문구로 맞는 길 찾기"
+          },
+          {
+            "src": "/images/projects/git_navigator/live-guide.png",
+            "alt": "고친 코드 다시 올리기 안내의 1단계 화면. 진행 단계 표시, 코드가 있는 장소, git status 명령어와 복사 버튼",
+            "caption": "단계별 안내 · 명령어와 쉬운 설명을 한 단계씩"
+          }
+        ],
+        "keyFigure": "111",
+        "keyLabel": "자동 테스트 통과 · 웹과 VS Code 확장"
       }
     },
     "imageAlt": "{title} 프로젝트 화면 {index}",
-    "subtitle": "백엔드를 처음부터 배포까지 맡은 프로젝트와, LLM을 서비스 기능으로 연결한 프로젝트입니다.",
+    "subtitle": "백엔드를 처음부터 배포까지 맡은 프로젝트, LLM을 서비스 기능으로 연결한 프로젝트, 그리고 혼자 기획부터 배포까지 끝낸 AI 서비스입니다.",
     "labels": {
       "period": "기간",
       "role": "역할",
@@ -427,7 +511,8 @@
       "prev": "이전 이미지",
       "next": "다음 이미지",
       "gallery": "문서와 화면",
-      "slide": "{current} / {total}"
+      "slide": "{current} / {total}",
+      "video": "홍보 영상"
     }
   },
   "personalProjects": {

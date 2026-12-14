@@ -5,5 +5,10 @@ export const GITHUB_URL = 'https://github.com/chuyejinn';
 export const EMAIL = 'chuyejin403@gmail.com';
 
 /** Project keys that open in the detail dialog via the URL hash (#key or #key-section). */
-export const PROJECT_KEYS = ['hospin', 'olive_you', 'festival-test'] as const;
+export const PROJECT_KEYS = [
+  'hospin',
+  'olive_you',
+  'git_navigator',
+  'festival-test',
+] as const;
 export type ProjectKey = (typeof PROJECT_KEYS)[number];

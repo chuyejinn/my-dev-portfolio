@@ -286,7 +286,8 @@
       "analysis": "Analysis",
       "solution": "Solution",
       "result": "Result",
-      "viewGithub": "View project on GitHub"
+      "viewGithub": "View project on GitHub",
+      "viewDemo": "Open the live service"
     },
     "items": {
       "hospin": {
@@ -413,10 +414,93 @@
             "caption": "App screens · home, skin report, daily routine, 7-day log"
           }
         ]
+      },
+      "git_navigator": {
+        "title": "Git Navigator",
+        "description": "A web service and VS Code extension for Git beginners: pick what you want to do, follow the commands step by step, and ask an AI when you get stuck",
+        "role": "Planning · Design · Development · Deployment",
+        "period": "2026.12 · 3 days",
+        "teamSize": "Solo project · AI pair programming",
+        "tech": [
+          "TypeScript",
+          "React 19",
+          "Vite",
+          "Vercel Functions",
+          "OpenAI API",
+          "Supabase (PostgreSQL)",
+          "VS Code Extension API",
+          "Vitest",
+          "GitHub Actions"
+        ],
+        "achievements": [
+          "Website deployed; VS Code extension 1.0.1 published on the Marketplace",
+          "111 automated tests passing, with tests and builds run on every PR via GitHub Actions"
+        ],
+        "detail": {
+          "overview": "Students learn Git in class, then freeze at \"what do I type now?\" when submitting an assignment. Git Navigator starts from the situation: pick one of 8 goals and it walks you through the commands in plain language, and an AI that knows your current step answers when you get stuck.\n\nI handled everything from the PRD and spec to the serverless API, the usage-limit database design, the VS Code extension and deployment, pair programming with Claude. I made the decisions, and AI-written code was merged only after passing tests and CI.",
+          "tasks": [
+            "Situation search that takes a pasted error message, step-by-step guides for 8 situations, and 8 term comparisons with O/X quizzes, all explained through one \"group report\" analogy",
+            "Destructive commands carry a red warning and a second confirmation; commands and explanations sit in separate boxes to prevent copy mistakes",
+            "Wrapped OpenAI calls in a Vercel serverless function (/api/ask) so API keys live only on the server",
+            "Cost defense: a Supabase function counts and reserves quota before OpenAI is called (per device, login, IP, and service-wide daily and monthly caps)",
+            "Fail closed when the database or keys cannot be verified; logs store only hashed IPs and device IDs",
+            "Lightweight RAG that attaches the 3 most similar site guides by word-overlap scoring, keeping answers grounded",
+            "VS Code extension: reads branch, changes, ahead/behind and conflicts through the built-in Git API and recommends the next step via a tested pure function",
+            "Extension security: GitHub tokens go only to the official server, and the terminal receives only the exact guided command, with Enter left to the user",
+            "GitHub OAuth sign-in with signed cookies; the website and extension share the same JSON content",
+            "Walked through every flow in a practice repo and fixed what tripped me up (silent-success notes, sample commit hashes, exiting vim)"
+          ],
+          "problemSolving": {
+            "problem": "Counting daily AI questions by IP meant people on the same Wi-Fi, like a campus network, shared one quota and blocked each other.",
+            "analysis": "I found it while using the service myself: an IP identifies a network, not a person. But dropping the IP limit would remove the guard against runaway cost.",
+            "solution": "Each browser and extension gets a random device ID so limits are counted per person, with IP kept as a broad safety net. Signed-in users get a higher per-account limit, and a separate service-wide cap sits on top.",
+            "result": "Shared Wi-Fi users no longer block each other, and a service-wide cap of 100 questions a day and 1,000 a month puts a ceiling on cost."
+          }
+        },
+        "demo": "https://git-navigator-hazel.vercel.app",
+        "video": {
+          "src": "/videos/projects/git_navigator/promo.mp4",
+          "poster": "/images/projects/git_navigator/promo-poster.jpg",
+          "label": "Git Navigator promo video showing error search, step-by-step guides, AI questions, and the VS Code extension"
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/git_navigator/architecture-overview.png",
+            "alt": "Git Navigator system architecture: the website and VS Code extension go through the Vercel function /api/ask to reach Supabase, OpenAI and GitHub OAuth",
+            "caption": "System architecture · AI questions always pass through one server"
+          },
+          {
+            "src": "/images/projects/git_navigator/request-flow.png",
+            "alt": "AI question request flow in 5 stages: input validation, config and identity check, quota reservation, RAG and OpenAI call, answer logging, with the status code returned when each stage fails and the daily limits",
+            "caption": "Request flow · Quota is reserved before OpenAI is called, and failures are stopped stage by stage"
+          },
+          {
+            "src": "/images/projects/git_navigator/live-ask.png",
+            "alt": "AI question screen: asked about a rejected push, it answers in plain language to run git pull first and then git push, with copyable command blocks",
+            "caption": "AI question · Grounded in the site guides, answered in plain language with commands"
+          },
+          {
+            "src": "/images/projects/git_navigator/vscode-extension.png",
+            "alt": "Two VS Code extension screens: one recommending the next task from the folder state, and one step guide that inserts the command into the terminal",
+            "caption": "VS Code extension · Reads the folder Git state and recommends the next step"
+          },
+          {
+            "src": "/images/projects/git_navigator/live-search.png",
+            "alt": "Searching for a rejected push returns the 5-step guide for pushing edited code, with git pull and git push commands",
+            "caption": "Situation search · Finding the right path from an error message"
+          },
+          {
+            "src": "/images/projects/git_navigator/live-guide.png",
+            "alt": "Step 1 of the guide for pushing edited code, showing the step tracker, where the code currently is, and the git status command with a copy button",
+            "caption": "Step-by-step guide · One command and plain explanation at a time"
+          }
+        ],
+        "keyFigure": "111",
+        "keyLabel": "Automated tests passing · web and VS Code extension"
       }
     },
     "imageAlt": "{title} project screenshot {index}",
-    "subtitle": "One project where I owned the backend from design to deployment, and one where I turned an LLM into a working feature.",
+    "subtitle": "One project where I owned the backend from design to deployment, one where I turned an LLM into a working feature, and an AI service I planned and shipped on my own.",
     "labels": {
       "period": "Period",
       "role": "Role",
@@ -426,7 +510,8 @@
       "prev": "Previous image",
       "next": "Next image",
       "gallery": "Docs and screens",
-      "slide": "{current} / {total}"
+      "slide": "{current} / {total}",
+      "video": "Promo video"
     }
   },
   "personalProjects": {

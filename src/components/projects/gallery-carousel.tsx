@@ -12,10 +12,13 @@ type Labels = { prev: string; next: string; slide: (current: number, total: numb
 const SIZES: Record<string, { width: number; height: number }> = {
   hospin: { width: 2216, height: 1248 },
   olive_you: { width: 1920, height: 1080 },
+  git_navigator: { width: 1920, height: 1080 },
 };
 
 function sizeFor(src: string) {
-  return src.includes('/olive_you/') ? SIZES.olive_you : SIZES.hospin;
+  if (src.includes('/olive_you/')) return SIZES.olive_you;
+  if (src.includes('/git_navigator/')) return SIZES.git_navigator;
+  return SIZES.hospin;
 }
 
 /** Swipe, drag, arrow buttons or ← → keys; one image at a time with its caption. */

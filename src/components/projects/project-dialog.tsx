@@ -17,6 +17,8 @@ type ProjectDetail = {
   teamSize?: string;
   tech: string[];
   github?: string;
+  demo?: string;
+  video?: { src: string; poster: string; label: string };
   gallery?: GalleryImage[];
   detail: {
     overview: string;
@@ -187,12 +189,14 @@ export function ProjectDialog() {
                   <div className='solving__row solving__row--result on-field'>
                     <dt className='solving__key'>{modal('result')}</dt>
                     <dd>
-                      <span className='solving__figure'>0.7s → 0.5s</span>
+                      {active === 'hospin' && (
+                        <span className='solving__figure'>0.7s → 0.5s</span>
+                      )}
                       {solving.result}
                     </dd>
                   </div>
                 </dl>
-                <AuthCompare />
+                {active === 'hospin' && <AuthCompare />}
               </section>
             )}
 
@@ -238,6 +242,29 @@ export function ProjectDialog() {
               </section>
             )}
 
+            {project.video && (
+              <section
+                id={`${active}-video`}
+                className='block'
+                aria-labelledby={`${active}-video-title`}
+              >
+                <h3 id={`${active}-video-title`} className='block__title'>
+                  {labels('video')}
+                </h3>
+                <video
+                  key={active}
+                  className='dialog__video'
+                  controls
+                  playsInline
+                  preload='none'
+                  poster={project.video.poster}
+                  aria-label={project.video.label}
+                >
+                  <source src={project.video.src} type='video/mp4' />
+                </video>
+              </section>
+            )}
+
             {images.length > 0 && (
               <section
                 id={`${active}-gallery`}
@@ -260,16 +287,28 @@ export function ProjectDialog() {
               </section>
             )}
 
-            {project.github && (
-              <p className='block'>
-                <a
-                  className='btn'
-                  href={project.github}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  {modal('viewGithub')}
-                </a>
+            {(project.demo || project.github) && (
+              <p className='block dialog__links'>
+                {project.demo && (
+                  <a
+                    className='btn'
+                    href={project.demo}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    {modal('viewDemo')}
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    className='btn'
+                    href={project.github}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    {modal('viewGithub')}
+                  </a>
+                )}
               </p>
             )}
           </div>

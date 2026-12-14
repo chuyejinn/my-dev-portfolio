@@ -3130,3 +3130,19 @@ html.focus-mode main section:not([data-focus-active]) {
     transform: none !important;
   }
 }
+
+/* project dialog: live service + GitHub links side by side */
+.dialog__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dialog__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-md);
+  border: var(--hair);
+  background: #000000;
+}
