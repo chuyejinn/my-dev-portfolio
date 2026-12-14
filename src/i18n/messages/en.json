@@ -419,7 +419,7 @@
         "title": "Git Navigator",
         "description": "A web service and VS Code extension for Git beginners: pick what you want to do, follow the commands step by step, and ask an AI when you get stuck",
         "role": "Planning · Design · Development · Deployment",
-        "period": "2026.12 · 5 days",
+        "period": "2026.12 · 3 days",
         "teamSize": "Solo project · AI pair programming",
         "tech": [
           "TypeScript",
@@ -465,7 +465,7 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/git_navigator/system-architecture.png",
+            "src": "/images/projects/git_navigator/architecture-overview.png",
             "alt": "Git Navigator system architecture: the website and VS Code extension go through the Vercel function /api/ask to reach Supabase, OpenAI and GitHub OAuth",
             "caption": "System architecture · AI questions always pass through one server"
           },

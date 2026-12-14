@@ -54,7 +54,7 @@ Spring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연�
 - 피부 분석 API의 7개 지표를 증상으로 바꾸고, 날씨·피부·개인 패턴으로 루틴 결정 (10개 조건 10/10 검증)
 - Gradio 기반 모바일 반응형 UI 디자인
 
-### Git 네비게이터 — Git 입문자를 위한 길찾기 서비스 (개인 프로젝트, 5일)
+### Git 네비게이터 — Git 입문자를 위한 길찾기 서비스 (개인 프로젝트, 3일)
 
 - 하고 싶은 일을 고르면 명령어를 단계별로 안내하는 웹 서비스와 VS Code 확장 (React, Vercel Functions, OpenAI API, Supabase)
 - OpenAI 호출 전에 DB에서 한도를 예약하는 비용 방어와 fail closed 처리, 간단한 RAG

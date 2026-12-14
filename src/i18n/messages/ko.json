@@ -420,7 +420,7 @@
         "title": "Git 네비게이터",
         "description": "Git을 처음 쓰는 사람이 하고 싶은 일을 고르면 따라 칠 명령어를 단계별로 안내하고, 막히면 AI에게 물어볼 수 있는 웹 서비스와 VS Code 확장",
         "role": "기획 · 설계 · 개발 · 배포 전담",
-        "period": "2026.12 · 5일",
+        "period": "2026.12 · 3일",
         "teamSize": "개인 프로젝트 · AI 페어 프로그래밍",
         "tech": [
           "TypeScript",
@@ -466,7 +466,7 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/git_navigator/system-architecture.png",
+            "src": "/images/projects/git_navigator/architecture-overview.png",
             "alt": "Git 네비게이터 시스템 아키텍처. 웹사이트와 VS Code 확장이 Vercel 함수 /api/ask를 거쳐 Supabase, OpenAI, GitHub OAuth로 이어지는 구조",
             "caption": "시스템 아키텍처 · AI 질문은 항상 서버 한 곳을 거침"
           },
