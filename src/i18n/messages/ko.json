@@ -476,6 +476,11 @@
             "caption": "요청 처리 흐름 · OpenAI를 부르기 전에 한도를 예약하고 실패는 단계별로 차단"
           },
           {
+            "src": "/images/projects/git_navigator/live-ask.png",
+            "alt": "AI 질문 화면. push가 rejected 된다는 질문에 먼저 git pull로 최신본을 받고 다시 git push 하라고 조별과제 비유와 복사 버튼이 달린 명령어로 답한 모습",
+            "caption": "AI 질문 · 사이트 안내를 근거로 쉬운 말과 명령어로 답변"
+          },
+          {
             "src": "/images/projects/git_navigator/vscode-extension.png",
             "alt": "VS Code 확장 화면 두 개. 폴더 상태를 읽어 고친 코드 다시 올리기를 추천하는 화면과, 명령어를 터미널에 넣는 단계 안내 화면",
             "caption": "VS Code 확장 · 폴더의 Git 상태를 읽고 지금 할 일 추천"

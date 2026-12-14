@@ -475,6 +475,11 @@
             "caption": "Request flow · Quota is reserved before OpenAI is called, and failures are stopped stage by stage"
           },
           {
+            "src": "/images/projects/git_navigator/live-ask.png",
+            "alt": "AI question screen: asked about a rejected push, it answers in plain language to run git pull first and then git push, with copyable command blocks",
+            "caption": "AI question · Grounded in the site guides, answered in plain language with commands"
+          },
+          {
             "src": "/images/projects/git_navigator/vscode-extension.png",
             "alt": "Two VS Code extension screens: one recommending the next task from the folder state, and one step guide that inserts the command into the terminal",
             "caption": "VS Code extension · Reads the folder Git state and recommends the next step"
