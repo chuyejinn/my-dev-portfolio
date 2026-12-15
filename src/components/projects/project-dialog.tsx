@@ -20,6 +20,7 @@ type ProjectDetail = {
   demo?: string;
   video?: { src: string; poster: string; label: string };
   gallery?: GalleryImage[];
+  stats?: { value: string; label: string; detail?: string }[];
   detail: {
     overview: string;
     tasks: string[];
@@ -130,6 +131,20 @@ export function ProjectDialog() {
             <p id={`${active}-desc`} className='dialog__desc'>
               {project.description}
             </p>
+
+            {project.stats && (
+              <dl className='stats'>
+                {project.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <dd className='stats__value'>{stat.value}</dd>
+                    <dt className='stats__label'>{stat.label}</dt>
+                    {stat.detail && (
+                      <dd className='stats__detail'>{stat.detail}</dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <dl className='facts'>
               <div>
