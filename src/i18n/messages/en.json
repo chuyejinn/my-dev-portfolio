@@ -524,23 +524,18 @@
         "stats": [
           {
             "value": "2 days",
-            "label": "Must-haves built from my spec alone"
+            "label": "Must-haves built from my spec alone",
+            "detail": "Dec 9 to 10, 2026, handed over as documents only"
           },
           {
             "value": "10",
-            "label": "Features added after handover"
-          },
-          {
-            "value": "6",
-            "label": "Problems fixed from my own use"
+            "label": "Features added after handover",
+            "detail": "Lock-screen quiz, Notion import, live traffic and more"
           },
           {
             "value": "99",
-            "label": "Decisions recorded with reasons"
-          },
-          {
-            "value": "180MB",
-            "label": "Server memory (from over 2GB)"
+            "label": "Decisions recorded with reasons",
+            "detail": "DEC-001 to 099, public in the repository"
           }
         ],
         "detail": {

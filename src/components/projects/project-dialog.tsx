@@ -20,7 +20,7 @@ type ProjectDetail = {
   demo?: string;
   video?: { src: string; poster: string; label: string };
   gallery?: GalleryImage[];
-  stats?: { value: string; label: string }[];
+  stats?: { value: string; label: string; detail?: string }[];
   detail: {
     overview: string;
     tasks: string[];
@@ -138,6 +138,9 @@ export function ProjectDialog() {
                   <div key={stat.label}>
                     <dd className='stats__value'>{stat.value}</dd>
                     <dt className='stats__label'>{stat.label}</dt>
+                    {stat.detail && (
+                      <dd className='stats__detail'>{stat.detail}</dd>
+                    )}
                   </div>
                 ))}
               </dl>
