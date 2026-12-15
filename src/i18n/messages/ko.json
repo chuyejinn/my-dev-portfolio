@@ -514,20 +514,22 @@
           "Chroma",
           "OpenAI API (LLM · TTS · 임베딩)",
           "공공데이터 TAGO 버스 API",
+          "Notion API",
           "Vercel",
           "Railway"
         ],
         "achievements": [
           "기획서만으로 다른 개발자가 2일 만에 필수 기능 구현",
-          "결정 97건 기록, 서버 메모리 2GB 이상 → 약 180MB"
+          "결정 99건 기록, 서버 메모리 2GB 이상 → 약 180MB"
         ],
         "detail": {
-          "overview": "시외버스 통학 시간에 화면을 보지 않고 귀로 공부하도록 기획한 앱입니다. 수업 PDF를 올리면 이동 시간에 맞춰 듣기와 퀴즈 계획을 짜 줍니다.\n\n저는 기획과 배포·운영을 맡았습니다. 필수 기능은 다른 교육생 개발자가 제 기획서만 보고 2일(12.09~12.10) 동안 구현했고, 이후 제가 이어받아 AI 코딩 도구로 기능 8개를 더해 12.15에 배포했습니다.",
+          "overview": "시외버스 통학 시간에 화면을 보지 않고 귀로 공부하도록 기획한 앱입니다. 수업 PDF나 노션 페이지를 넣으면 이동 시간에 맞춰 듣기와 퀴즈 계획을 짜 줍니다.\n\n저는 기획과 배포·운영을 맡았습니다. 필수 기능은 다른 교육생 개발자가 제 기획서만 보고 2일(12.09~12.10) 동안 구현했고, 이후 제가 이어받아 AI 코딩 도구로 기능 8개를 더해 12.15에 배포했습니다. 같은 날 실제 버스에서 써 보고 필요한 기능 2개를 더 넣었습니다.",
           "tasks": [
             "PRD·SPEC 작성: 기능 ID, 우선순위, 인수 기준, 화면 흐름",
             "잠금화면 퀴즈 기획: 재생 버튼(다음 곡 O, 이전 곡 X)과 이어폰 한 번 톡으로 화면을 보지 않고 답하기",
             "폰 GPS 대신 \"탔어요\" 버튼과 공공 버스 위치로 따라가도록 결정",
-            "AI 코딩 도구로 기능 8개 추가 (피곤 모드, 노선 등록, 하차·환승 알림 등)",
+            "AI 코딩 도구로 기능 10개 추가 (피곤 모드, 노선 등록, 하차·환승 알림 등 8개와 버스에서 써 본 뒤 2개)",
+            "버스에서 써 보고 결정한 2가지: 노션 페이지 주소로 교재 가져오기, 버스의 오늘 속도로 남은 시간과 계획 다시 계산하기",
             "직접 써 보며 찾은 문제 6건의 해결 방향 결정",
             "공공데이터 버스 API 신청·연결, Railway·Vercel 배포"
           ],
@@ -540,14 +542,19 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/busmate/screens-listen.png",
-            "alt": "BUSMATE 앱 화면 세 개. 컨디션과 단원을 고르는 홈, 화면을 끄고 이어폰으로 듣는 귀 모드 듣기, 듣는 내용을 글로도 보여 주는 눈 모드 듣기",
+            "src": "/images/projects/busmate/screens-1-v2.png",
+            "alt": "BUSMATE 앱 화면 세 개. 컨디션과 단원을 고르는 홈, 내 버스를 따라가며 이어폰으로 듣는 귀 모드 듣기, 듣는 내용을 글로도 보여 주는 눈 모드 듣기",
             "caption": "앱 화면 · 홈, 귀 모드 듣기, 눈 모드 듣기"
           },
           {
-            "src": "/images/projects/busmate/screens-quiz.png",
+            "src": "/images/projects/busmate/screens-2-v2.png",
             "alt": "BUSMATE 앱 화면 세 개. 네 칸 중 하나를 크게 누르는 눈 모드 퀴즈, 공부 시간과 정답률을 보여 주는 이번 주 기록, 목소리와 퀴즈 방식, 노선, 교재를 고르는 설정",
             "caption": "앱 화면 · 눈 모드 퀴즈, 이번 주 기록, 설정"
+          },
+          {
+            "src": "/images/projects/busmate/screens-3.png",
+            "alt": "BUSMATE 앱 화면 세 개. PDF와 노션 페이지가 함께 있는 교재 목록, 노션 페이지 주소를 붙여 넣어 가져오는 화면, 틀린 개념을 다시 푸는 오답 노트",
+            "caption": "앱 화면 · 교재(PDF와 노션), 노션 추가하기, 오답 노트"
           },
           {
             "src": "/images/projects/busmate/lock-screen-quiz.png",
@@ -555,22 +562,22 @@
             "caption": "잠금화면 퀴즈 · 다음 곡은 O, 이전 곡은 X, 이어폰 한 번 톡 (화면 시안)"
           },
           {
-            "src": "/images/projects/busmate/numbers.png",
-            "alt": "BUSMATE 숫자 요약. 기획서만으로 2일 만에 구현, 추가 기능 8개, 고친 문제 6건, 결정 기록 97건, 서버 메모리 2GB 이상에서 180MB, 기획·마무리·배포는 본인, 필수 구현은 개발자 1명",
-            "caption": "숫자로 보기 · 2일, 8개, 6건, 97건, 2GB → 180MB"
+            "src": "/images/projects/busmate/numbers-v2.png",
+            "alt": "BUSMATE 숫자 요약. 기획서만으로 2일 만에 구현, 추가 기능 10개, 고친 문제 6건, 결정 기록 99건, 서버 메모리 2GB 이상에서 180MB, 기획·마무리·배포는 본인, 필수 구현은 개발자 1명",
+            "caption": "숫자로 보기 · 2일, 10개, 6건, 99건, 2GB → 180MB"
           },
           {
-            "src": "/images/projects/busmate/architecture.png",
-            "alt": "BUSMATE 아키텍처. 아이폰 홈 화면 웹 앱이 Vercel의 React 화면과 Railway의 FastAPI 서버와 통신하고, 서버가 OpenAI와 공공 버스 API를 부르는 구조. API 키는 서버에만 보관",
+            "src": "/images/projects/busmate/architecture-v2.png",
+            "alt": "BUSMATE 아키텍처. 아이폰 홈 화면 웹 앱이 Vercel의 React 화면과 Railway의 FastAPI 서버와 통신하고, 서버가 Notion, OpenAI, 공공 버스 API를 부르는 구조. API 키는 서버에만 보관",
             "caption": "아키텍처 · 화면은 Vercel, 서버는 Railway, API 키는 서버에만"
           },
           {
-            "src": "/images/projects/busmate/service-flow.png",
-            "alt": "BUSMATE 서비스 흐름 8단계: 교재 올리기, 노선 등록, 컨디션과 단원 고르기, AI가 계획 만들기, 귀로 듣기, 퀴즈 풀기, 환승과 하차 알림, 정리와 기록",
-            "caption": "서비스 흐름 · 교재를 올리는 순간부터 버스에서 내릴 때까지"
+            "src": "/images/projects/busmate/service-flow-v2.png",
+            "alt": "BUSMATE 서비스 흐름 8단계: 교재 넣기(PDF 또는 노션), 노선 등록, 컨디션과 단원 고르기, AI가 계획 만들기, 귀로 듣기, 퀴즈 풀기, 환승과 하차 알림, 정리와 기록",
+            "caption": "서비스 흐름 · 교재를 넣는 순간부터 버스에서 내릴 때까지"
           }
         ],
-        "keyFigure": "97",
+        "keyFigure": "99",
         "keyLabel": "번호와 이유를 붙여 남긴 결정 기록",
         "github": "https://github.com/chuyejinn/busmate"
       }
