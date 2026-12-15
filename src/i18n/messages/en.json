@@ -521,6 +521,28 @@
           "Must-have features built by another developer in 2 days from my spec alone",
           "99 decisions recorded, server memory from over 2GB to about 180MB"
         ],
+        "stats": [
+          {
+            "value": "2 days",
+            "label": "Must-haves built from my spec alone"
+          },
+          {
+            "value": "10",
+            "label": "Features added after handover"
+          },
+          {
+            "value": "6",
+            "label": "Problems fixed from my own use"
+          },
+          {
+            "value": "99",
+            "label": "Decisions recorded with reasons"
+          },
+          {
+            "value": "180MB",
+            "label": "Server memory (from over 2GB)"
+          }
+        ],
         "detail": {
           "overview": "An app I planned for studying by ear on my intercity bus commute, without looking at the screen. Add a lecture PDF or a Notion page and it builds a listening and quiz plan sized to the ride.\n\nI owned planning, deployment and operations. Another trainee built the must-have features in 2 days (Dec 9 to 10) from my spec alone. I then took it back, added 8 features with an AI coding tool, and deployed it on Dec 15. The same day I used it on a real bus ride and added 2 more features it showed I needed.",
           "tasks": [
