@@ -513,20 +513,22 @@
           "Chroma",
           "OpenAI API (LLM · TTS · embeddings)",
           "TAGO public bus API",
+          "Notion API",
           "Vercel",
           "Railway"
         ],
         "achievements": [
           "Must-have features built by another developer in 2 days from my spec alone",
-          "97 decisions recorded, server memory from over 2GB to about 180MB"
+          "99 decisions recorded, server memory from over 2GB to about 180MB"
         ],
         "detail": {
-          "overview": "An app I planned for studying by ear on my intercity bus commute, without looking at the screen. Upload a lecture PDF and it builds a listening and quiz plan sized to the ride.\n\nI owned planning, deployment and operations. Another trainee built the must-have features in 2 days (Dec 9 to 10) from my spec alone. I then took it back, added 8 features with an AI coding tool, and deployed it on Dec 15.",
+          "overview": "An app I planned for studying by ear on my intercity bus commute, without looking at the screen. Add a lecture PDF or a Notion page and it builds a listening and quiz plan sized to the ride.\n\nI owned planning, deployment and operations. Another trainee built the must-have features in 2 days (Dec 9 to 10) from my spec alone. I then took it back, added 8 features with an AI coding tool, and deployed it on Dec 15. The same day I used it on a real bus ride and added 2 more features it showed I needed.",
           "tasks": [
             "Wrote the PRD and SPEC: feature IDs, priorities, acceptance criteria, screen flow",
             "Planned the lock screen quiz: answer without looking, using the media buttons (next is O, previous is X) or a single earbud tap",
             "Chose a \"I'm on board\" button plus public bus positions instead of phone GPS",
-            "Added 8 features with an AI coding tool (tired mode, route registration, get-off and transfer alerts, and more)",
+            "Added 10 features with an AI coding tool (8 such as tired mode, route registration and get-off and transfer alerts, plus 2 after riding with it)",
+            "Two decisions from using it on the bus: import a Notion page as study material by its URL, and recalculate remaining time and the plan from the bus's speed today",
             "Decided the fixes for 6 problems found by using the app myself",
             "Applied for and connected the public bus API, deployed on Railway and Vercel"
           ],
@@ -539,14 +541,19 @@
         },
         "gallery": [
           {
-            "src": "/images/projects/busmate/screens-listen.png",
-            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit; ear-mode listening with the screen off; eye-mode listening that also shows the script as text",
+            "src": "/images/projects/busmate/screens-1-v2.png",
+            "alt": "Three BUSMATE app screens (in Korean). Home, where you pick condition and unit; ear-mode listening while the app follows your bus; eye-mode listening that also shows the script as text",
             "caption": "App screens · home, ear-mode listening, eye-mode listening"
           },
           {
-            "src": "/images/projects/busmate/screens-quiz.png",
+            "src": "/images/projects/busmate/screens-2-v2.png",
             "alt": "Three BUSMATE app screens (in Korean). Eye-mode quiz with four large answer tiles, this week's record with study time and accuracy, and settings for voice, quiz mode, route and textbook",
             "caption": "App screens · eye-mode quiz, this week's record, settings"
+          },
+          {
+            "src": "/images/projects/busmate/screens-3.png",
+            "alt": "Three BUSMATE app screens (in Korean). Study material list with a PDF and a Notion page, the sheet for importing a Notion page by pasting its URL, and the wrong-answer notes",
+            "caption": "App screens · materials (PDF and Notion), add from Notion, wrong-answer notes"
           },
           {
             "src": "/images/projects/busmate/lock-screen-quiz.png",
@@ -554,22 +561,22 @@
             "caption": "Lock screen quiz · next track is O, previous is X, or one earbud tap (design mock)"
           },
           {
-            "src": "/images/projects/busmate/numbers.png",
-            "alt": "BUSMATE in numbers (labels in Korean). Built in 2 days from the spec alone, 8 added features, 6 problems fixed, 97 decisions recorded, server memory from over 2GB to 180MB; planning, finishing and deployment by me, must-have implementation by one developer",
-            "caption": "In numbers · 2 days, 8 features, 6 fixes, 97 decisions, 2GB → 180MB"
+            "src": "/images/projects/busmate/numbers-v2.png",
+            "alt": "BUSMATE in numbers (labels in Korean). Built in 2 days from the spec alone, 10 added features, 6 problems fixed, 99 decisions recorded, server memory from over 2GB to 180MB; planning, finishing and deployment by me, must-have implementation by one developer",
+            "caption": "In numbers · 2 days, 10 features, 6 fixes, 99 decisions, 2GB → 180MB"
           },
           {
-            "src": "/images/projects/busmate/architecture.png",
-            "alt": "BUSMATE architecture (labels in Korean). An iPhone home screen web app talks to a React frontend on Vercel and a FastAPI server on Railway, which calls OpenAI and the public bus API. API keys stay on the server",
+            "src": "/images/projects/busmate/architecture-v2.png",
+            "alt": "BUSMATE architecture (labels in Korean). An iPhone home screen web app talks to a React frontend on Vercel and a FastAPI server on Railway, which calls Notion, OpenAI and the public bus API. API keys stay on the server",
             "caption": "Architecture · frontend on Vercel, server on Railway, API keys only on the server"
           },
           {
-            "src": "/images/projects/busmate/service-flow.png",
-            "alt": "BUSMATE service flow in 8 steps (labels in Korean): upload textbook, register route, pick condition and unit, AI builds the plan, listen, quiz, transfer and get-off alerts, summary and records",
-            "caption": "Service flow · from uploading the textbook to getting off the bus"
+            "src": "/images/projects/busmate/service-flow-v2.png",
+            "alt": "BUSMATE service flow in 8 steps (labels in Korean): add study material (PDF or Notion), register route, pick condition and unit, AI builds the plan, listen, quiz, transfer and get-off alerts, summary and records",
+            "caption": "Service flow · from adding study material to getting off the bus"
           }
         ],
-        "keyFigure": "97",
+        "keyFigure": "99",
         "keyLabel": "Decisions recorded with a number and a reason",
         "github": "https://github.com/chuyejinn/busmate"
       }
