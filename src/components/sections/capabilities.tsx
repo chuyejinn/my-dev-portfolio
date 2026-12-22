@@ -14,14 +14,7 @@ type Arch = {
   host: string;
   dbHost: string;
 };
-type Ruler = {
-  before: string;
-  after: string;
-  saved: string;
-  unit: string;
-  steps: string[];
-  duplicateIndex: number;
-};
+type Trace = { steps: string[]; removedIndex: number };
 type Tool = {
   inputLabel: string;
   input: string;
@@ -38,10 +31,10 @@ type Capability = {
   key: string;
   title: string;
   sub: string;
-  viz: 'arch' | 'ruler' | 'toolcall' | 'dots';
+  viz: 'arch' | 'trace' | 'toolcall' | 'dots';
   vizCaption: string;
   arch?: Arch;
-  ruler?: Ruler;
+  trace?: Trace;
   tool?: Tool;
   figure: string;
   figureLabel: string;
@@ -137,8 +130,8 @@ export function Capabilities() {
                 {current.viz === 'arch' && current.arch && (
                   <ArchFlow arch={current.arch} />
                 )}
-                {current.viz === 'ruler' && current.ruler && (
-                  <TimeRuler ruler={current.ruler} />
+                {current.viz === 'trace' && current.trace && (
+                  <TraceSteps trace={current.trace} />
                 )}
                 {current.viz === 'toolcall' && current.tool && (
                   <ToolCall tool={current.tool} />
@@ -211,46 +204,20 @@ function ArchFlow({ arch }: { arch: Arch }) {
   );
 }
 
-const RULER_TICKS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7];
-
-/**
- * A 0–0.7s ruler: the fill stops at 0.5s and the cut 0.2s is hatched out,
- * with the traced request flow underneath (the duplicate lookup struck out).
- */
-function TimeRuler({ ruler }: { ruler: Ruler }) {
+/** The traced request, step by step, with the removed step struck out. */
+function TraceSteps({ trace }: { trace: Trace }) {
   return (
-    <div className='ruler' aria-hidden='true'>
-      <div className='ruler__bar'>
-        <span className='ruler__fill' />
-        <span className='ruler__cut'>
-          <span>{ruler.saved}</span>
-        </span>
-        <span className='ruler__mark ruler__mark--after'>
-          {ruler.after} 0.5{ruler.unit}
-        </span>
-        <span className='ruler__mark ruler__mark--before'>
-          {ruler.before} 0.7{ruler.unit}
-        </span>
-      </div>
-      <div className='ruler__ticks'>
-        {RULER_TICKS.map((tick) => (
-          <span key={tick} style={{ left: `${(tick / 0.7) * 100}%` }}>
-            {tick}
-          </span>
-        ))}
-      </div>
-      <ol className='ruler__steps'>
-        {ruler.steps.map((step, i) => (
-          <li
-            key={step}
-            className={i === ruler.duplicateIndex ? 'is-cut' : undefined}
-            style={{ '--i': i } as React.CSSProperties}
-          >
-            {step}
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol className='trace' aria-hidden='true'>
+      {trace.steps.map((step, i) => (
+        <li
+          key={step}
+          className={i === trace.removedIndex ? 'is-cut' : undefined}
+          style={{ '--i': i } as React.CSSProperties}
+        >
+          {step}
+        </li>
+      ))}
+    </ol>
   );
 }
 

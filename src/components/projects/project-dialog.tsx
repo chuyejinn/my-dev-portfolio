@@ -189,9 +189,6 @@ export function ProjectDialog() {
                   <div className='solving__row solving__row--result on-field'>
                     <dt className='solving__key'>{modal('result')}</dt>
                     <dd>
-                      {active === 'hospin' && (
-                        <span className='solving__figure'>0.7s → 0.5s</span>
-                      )}
                       {solving.result}
                     </dd>
                   </div>

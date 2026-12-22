@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 
 /**
  * HOSPIN: toggle the traced request flow between before and after the fix.
- * The total bar is to scale (0.5 / 0.7); the step chips are not.
  */
 export function AuthCompare() {
   const t = useTranslations('viz.compare');
@@ -50,13 +49,6 @@ export function AuthCompare() {
         {after ? t('removed') : ' '}
       </p>
 
-      <div className='compare__total'>
-        <span className='compare__label'>{t('total')}</span>
-        <span className='compare__track'>
-          <span className='compare__fill' />
-        </span>
-        <span className='compare__value'>{after ? '0.5s' : '0.7s'}</span>
-      </div>
       <p className='source-tag'>{t('note')}</p>
     </div>
   );
