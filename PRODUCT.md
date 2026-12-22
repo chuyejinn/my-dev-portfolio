@@ -21,7 +21,7 @@ This is the personal portfolio of Yejin Chu (추예진), an entry-level backend 
 
 ## Positioning
 
-The lead message is **end-to-end delivery experience**. On HOSPIN, she owned the backend alone: data model, 19 REST APIs, JWT role-based auth for patients, doctors, and hospital admins, booking and records, and deployment on AWS EC2/RDS. She then traced the request flow and cut auth processing time from 0.7s to 0.5s (about 30%).
+The lead message is **end-to-end delivery experience**. On HOSPIN, she owned the backend alone: data model, REST APIs, JWT login with admin approval, booking and records, rule-based department recommendation, and deployment on AWS EC2/RDS. She then traced the request flow through logs and removed a user DB lookup the auth filter repeated on every request.
 
 Three supporting threads:
 
@@ -53,7 +53,7 @@ Three supporting threads:
 
 ## Evidence on Hand
 
-- **HOSPIN** (2025.03–2025.11, team project, backend owner): 19 APIs, auth time 0.7s → 0.5s. Screenshots are in `public/images/projects/hospin/` (`recommend.png`, `recommend-api.png`, `reservation.png`, `swagger.png`).
+- **HOSPIN** (2025.03–2025.11, team project, backend owner): sole backend, design to deployment; repeated auth-filter DB lookup removed. Screenshots are in `public/images/projects/hospin/` (`recommend.png`, `recommend-api.png`, `reservation.png`, `swagger.png`).
 - **OLIVE YOU** (2026.11, 3 days, 4-person team): service-flow diagram and app screens in `public/images/projects/olive_you/`; repo https://github.com/chuyejinn/olive_you.
 - **Festival personality-type web service** (2025.05; later refactored with Spring Boot and regression tests): she planned, built, and ran it herself, distributed it by QR code at the school festival, and drew 300+ participants. No screenshots exist yet.
 - **Engineering college student council** (the school name is intentionally not shown on the site) (2022–2025, 차장 → 국장 → 부회장 → 회장): ran a 3-day freshman orientation for about 320 people and events with 15–20 clubs, and handled budgets and settlement reports.

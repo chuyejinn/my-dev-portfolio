@@ -12,7 +12,7 @@ This brief covers the single-page portfolio home at `src/app/[locale]/page.tsx` 
 
 ## Audience, job, proof
 - **Audience:** recruiters who skim for about 60 seconds, and backend interviewers who read closely. Both are described in PRODUCT.md.
-- **Proof:** HOSPIN. She owned the backend alone: 19 REST APIs, JWT role-based auth, booking and records, and deployment on EC2/RDS. Auth processing time went from 0.7s to 0.5s.
+- **Proof:** HOSPIN. She owned the backend alone: data design, JWT login, booking and records, and deployment on EC2/RDS. She traced the request flow and removed a repeated user DB lookup.
 - **Constraints:**
   - No playful or light tone.
   - Not flat or bland.

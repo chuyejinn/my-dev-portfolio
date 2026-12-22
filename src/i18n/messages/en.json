@@ -62,9 +62,9 @@
         "detail": "Festival web app participants"
       },
       {
-        "value": "30%",
-        "label": "Faster authentication",
-        "detail": "0.7s → 0.5s"
+        "value": "Solo",
+        "label": "HOSPIN backend",
+        "detail": "From data design to AWS deployment"
       },
       {
         "value": "4 yrs",
@@ -84,20 +84,20 @@
       },
       {
         "label": "REST API",
-        "value": "19",
+        "value": "8 controllers",
         "note": "Auth, booking, records, recommendation",
         "target": "hospin-gallery"
       },
       {
         "label": "JWT auth",
-        "value": "0.7s → 0.5s",
-        "note": "Removed duplicate permission lookups",
+        "value": "Token only",
+        "note": "Removed the filter's user DB lookup",
         "target": "hospin-solving"
       },
       {
         "label": "Booking & records",
         "value": "Create·Read·Cancel",
-        "note": "Features split by role",
+        "note": "Patients matched by name and phone",
         "target": "hospin-tasks"
       },
       {
@@ -113,18 +113,18 @@
       "rows": [
         {
           "title": "Backend API design & deployment",
-          "value": "19",
-          "unit": "REST APIs",
+          "value": "Solo",
+          "unit": "from design to deployment",
           "source": "HOSPIN",
-          "desc": "Owned the backend from data design through JWT auth and booking to deployment on AWS EC2·RDS.",
+          "desc": "Sole owner of the backend: data design, login, booking and recommendation APIs, and deployment on AWS EC2·RDS.",
           "target": "hospin"
         },
         {
-          "title": "Request-flow analysis & performance",
-          "value": "30%",
-          "unit": "faster authentication",
-          "source": "HOSPIN · 0.7s → 0.5s",
-          "desc": "Traced requests and logs step by step and removed duplicate user lookups in permission checks.",
+          "title": "Request-flow analysis & problem solving",
+          "value": "Log tracing",
+          "unit": "from auth to booking",
+          "source": "HOSPIN",
+          "desc": "Followed the logs from the auth filter to booking and removed a user DB lookup repeated on every request.",
           "target": "hospin-solving"
         },
         {
@@ -155,8 +155,8 @@
         "company": "HOSPIN",
         "description": "Owned the backend of a medical web service, from design and implementation to deployment",
         "metrics": [
-          "Built 19 APIs covering authentication, reservations, and medical records",
-          "REST APIs and data processing with Spring Boot"
+          "Designed the data model and REST APIs and deployed them on AWS EC2 and RDS",
+          "Built a rule-based recommendation API that keeps symptom-to-department links in the database"
         ]
       },
       "ai": {
@@ -171,10 +171,10 @@
       "problemSolving": {
         "title": "Analyzing & Improving Service Flows",
         "company": "Problem Solving",
-        "description": "Traced the full request flow from authentication to reservation handling to fix a bottleneck",
+        "description": "Traced the full request flow from authentication to reservation handling to find and fix the cause",
         "metrics": [
-          "Removed duplicate user lookups during authorization checks",
-          "Cut authentication time from 0.7s to 0.5s (about 30% faster)"
+          "Removed the user DB lookup the auth filter repeated on every request",
+          "Separated the reservation API from login, matching patients by name and phone"
         ]
       },
       "project": {
@@ -307,24 +307,24 @@
           "AWS RDS"
         ],
         "achievements": [
-          "Built 19 APIs covering authentication, reservations, and medical records",
-          "Cut authentication time from 0.7s to 0.5s (about 30% faster)"
+          "Sole backend developer, from data design to AWS deployment",
+          "Traced the request flow through logs and removed a repeated DB lookup in the auth filter"
         ],
         "detail": {
-          "overview": "A medical web service that recommends the right department from a user's symptoms and carries them through to a hospital reservation.\n\nAs the sole backend developer, I handled everything from data modeling to REST APIs, JWT authentication and authorization, the reservation feature, and AWS deployment.",
+          "overview": "A medical web service that recommends the right department from a user's symptoms and carries them through to a hospital reservation.\n\nAs the sole backend developer, I handled everything from data modeling to REST APIs, JWT login, the reservation feature, and AWS deployment.",
           "tasks": [
-            "JWT-based login with role-based authentication and authorization for patients, doctors, and hospital admins",
-            "Creating, viewing, and canceling reservations, plus medical record management",
-            "Doctor and department lookup, and approval/rejection by hospital admins",
-            "Department recommendations based on user symptoms",
-            "Designed and implemented 19 REST APIs",
+            "JWT login with BCrypt password hashing, and an approval step that blocks admins from logging in until approved",
+            "Creating, viewing, and canceling reservations, finding patients by name and phone or registering them if new",
+            "Creating, viewing, editing, and deleting medical records, plus doctor and department lookup",
+            "Rule-based department recommendations, with symptom-to-department links kept in a database table",
+            "REST API design and Swagger documentation",
             "Deployed the service on AWS EC2 and RDS"
           ],
           "problemSolving": {
-            "problem": "When authorization and the reservation feature ran together, reservation requests were not completing as expected.",
-            "analysis": "I traced the request flow and logs step by step, from the authentication filter through authorization to reservation handling, and found that the same user data was being fetched repeatedly.",
-            "solution": "I removed the duplicate lookups in the authorization step and reworked the authentication flow so the reservation logic follows on cleanly after authentication.",
-            "result": "Authentication time dropped from 0.7s to 0.5s, about a 30% improvement."
+            "problem": "Login worked, but requests were blocked where the token was checked for permissions, so they never reached the reservation and medical record features.",
+            "analysis": "I logged and followed each step from the authentication filter through the permission check to reservation handling. The token already carried the email and role, yet the filter fetched the user from the database again on every request.",
+            "solution": "I changed the filter to rely only on what the token carries. I also separated reservations from login, redesigning them to find a patient by name and phone number or register a new one.",
+            "result": "The repeated DB lookup in the auth filter is gone, and the reservation API goes from identifying the patient to saving the booking in one flow, logged in or not."
           }
         },
         "github": "https://github.com/chuyejinn",
@@ -336,9 +336,9 @@
         ],
         "gallery": [
           {
-            "src": "/images/projects/hospin/swagger.png",
-            "alt": "HOSPIN Swagger docs listing APIs by controller: reservations, medical records, auth, AI recommendation, admin",
-            "caption": "Swagger docs · 19 REST APIs grouped by controller"
+            "src": "/images/projects/hospin/recommend.png",
+            "alt": "Service screen where choosing symptoms shows a recommended department and a booking button",
+            "caption": "Service screen · from recommendation to booking"
           },
           {
             "src": "/images/projects/hospin/recommend-api.png",
@@ -346,18 +346,18 @@
             "caption": "/ai/recommend · recommends a department from symptoms"
           },
           {
-            "src": "/images/projects/hospin/recommend.png",
-            "alt": "Service screen where choosing symptoms shows a recommended department and a booking button",
-            "caption": "Service screen · from recommendation to booking"
-          },
-          {
             "src": "/images/projects/hospin/reservation.png",
             "alt": "Online booking screen with a calendar for picking a visit time",
             "caption": "Service screen · step-by-step online booking"
+          },
+          {
+            "src": "/images/projects/hospin/swagger.png",
+            "alt": "HOSPIN Swagger docs listing APIs by controller: reservations, medical records, auth, AI recommendation, admin",
+            "caption": "Swagger docs · REST APIs grouped by controller"
           }
         ],
-        "keyFigure": "0.7s → 0.5s",
-        "keyLabel": "Auth processing time"
+        "keyFigure": "Design → Deploy",
+        "keyLabel": "Sole backend developer"
       },
       "olive_you": {
         "title": "OLIVE YOU",
@@ -794,15 +794,13 @@
       "after": "After",
       "steps": [
         "Auth filter",
-        "Permission check",
-        "User lookup",
-        "User lookup (duplicate)",
+        "Token check",
+        "User DB lookup",
         "Booking"
       ],
-      "duplicateIndex": 3,
-      "removed": "Duplicate lookup removed",
-      "total": "Auth processing time",
-      "note": "The request flow traced during analysis. Step widths are not time proportions."
+      "duplicateIndex": 2,
+      "removed": "The filter's user DB lookup removed",
+      "note": "The request flow confirmed from code and logs."
     },
     "tests": {
       "title": "Routine decision tests by weather condition",
@@ -843,25 +841,25 @@
         "sub": "Spring Boot · JPA · AWS",
         "viz": "arch",
         "vizCaption": "The path a request takes · HOSPIN backend",
-        "figure": "19",
-        "figureLabel": "REST APIs",
+        "figure": "Solo",
+        "figureLabel": "from data design to AWS deployment",
         "evidence": [
           {
-            "title": "JWT auth",
-            "desc": "Split access by role: patient, doctor, hospital admin.",
-            "tag": "3 roles",
+            "title": "JWT login & admin approval",
+            "desc": "Stored passwords with BCrypt and blocked admins from logging in until approved.",
+            "tag": "JWT·BCrypt",
             "target": "hospin-tasks"
           },
           {
-            "title": "Booking & records",
-            "desc": "Built create, read and cancel for bookings, plus medical records.",
-            "tag": "Create·Read·Cancel",
+            "title": "Booking",
+            "desc": "Normalizes the phone number to find the patient, registers new ones, then saves the booking.",
+            "tag": "Find or register",
             "target": "hospin-tasks"
           },
           {
-            "title": "Swagger docs",
-            "desc": "Organized the APIs by controller and wired them to the frontend.",
-            "tag": "19 APIs",
+            "title": "Symptom-based recommendation",
+            "desc": "Keeps symptom-to-department links in a DB table and recommends the department with the most matches.",
+            "tag": "Rule-based",
             "target": "hospin-gallery"
           },
           {
@@ -891,13 +889,13 @@
         }
       },
       {
-        "key": "performance",
-        "title": "Request-flow analysis & performance",
+        "key": "problem-solving",
+        "title": "Request-flow analysis & problem solving",
         "sub": "Logs · request tracing",
-        "viz": "ruler",
-        "vizCaption": "Auth processing time · ruler to scale, traced request flow below",
-        "figure": "30%",
-        "figureLabel": "faster authentication",
+        "viz": "trace",
+        "vizCaption": "The traced request flow · the dashed step was removed",
+        "figure": "Log tracing",
+        "figureLabel": "from the auth filter to a saved booking",
         "evidence": [
           {
             "title": "Traced the flow",
@@ -907,30 +905,25 @@
           },
           {
             "title": "Found the cause",
-            "desc": "Found where the same user record was looked up repeatedly.",
-            "tag": "Duplicate lookup",
+            "desc": "Found the user being fetched from the DB on every request, though the token already had the data.",
+            "tag": "Repeated lookup",
             "target": "hospin-solving"
           },
           {
-            "title": "Fixed the auth flow",
-            "desc": "Removed the duplicate lookups so booking follows auth cleanly.",
-            "tag": "0.7s → 0.5s",
+            "title": "Redesigned the flow",
+            "desc": "The filter now checks only the token, and booking works from name and phone.",
+            "tag": "Auth and booking split",
             "target": "hospin-solving"
           }
         ],
-        "ruler": {
-          "before": "Before",
-          "after": "After",
-          "saved": "−0.2s",
-          "unit": "s",
+        "trace": {
           "steps": [
             "Auth filter",
-            "Permission check",
-            "User lookup",
-            "User lookup (duplicate)",
+            "Token check",
+            "User DB lookup",
             "Booking"
           ],
-          "duplicateIndex": 3
+          "removedIndex": 2
         }
       },
       {
