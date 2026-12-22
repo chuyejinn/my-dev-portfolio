@@ -434,7 +434,7 @@
         ],
         "achievements": [
           "Website deployed; VS Code extension 1.0.1 published on the Marketplace",
-          "111 automated tests passing, with tests and builds run on every PR via GitHub Actions"
+          "111 automated feature and security tests passing with Vitest, with tests and builds run on every PR via GitHub Actions"
         ],
         "detail": {
           "overview": "Students learn Git in class, then freeze at \"what do I type now?\" when submitting an assignment. Git Navigator starts from the situation: pick one of 8 goals and it walks you through the commands in plain language, and an AI that knows your current step answers when you get stuck.\n\nI handled everything from the PRD and spec to the serverless API, the usage-limit database design, the VS Code extension and deployment, pair programming with Claude. I made the decisions, and AI-written code was merged only after passing tests and CI.",
@@ -497,7 +497,7 @@
           }
         ],
         "keyFigure": "111",
-        "keyLabel": "Automated tests passing · web and VS Code extension"
+        "keyLabel": "Automated feature and security tests passing (Vitest)"
       },
       "busmate": {
         "title": "BUSMATE",

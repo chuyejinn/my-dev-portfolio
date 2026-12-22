@@ -58,7 +58,7 @@ Spring Boot로 안정적인 API를 만들고, LLM을 서비스 기능으로 연�
 
 - 하고 싶은 일을 고르면 명령어를 단계별로 안내하는 웹 서비스와 VS Code 확장 (React, Vercel Functions, OpenAI API, Supabase)
 - OpenAI 호출 전에 DB에서 한도를 예약하는 비용 방어와 fail closed 처리, 간단한 RAG
-- 자동 테스트 111개, GitHub Actions CI, VS Code 마켓플레이스 배포
+- Vitest 기반 기능 및 보안 자동화 테스트 111개 통과, GitHub Actions CI, VS Code 마켓플레이스 배포
 
 ### 축제 성격유형 추천 웹 서비스 — 사이드 프로젝트
 
